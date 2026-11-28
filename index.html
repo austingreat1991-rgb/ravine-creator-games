@@ -831,6 +831,16 @@ button.actrow:hover{background:var(--sf2)}
 .lcount{display:block;font-size:12px;color:var(--tx3);font-family:var(--mono);margin-top:3px}
 .labout summary{cursor:pointer;font-size:13px;color:var(--tx3);list-style:none}.labout summary::-webkit-details-marker{display:none}
 .labout summary:hover{color:var(--tx)}.labout p{font-size:13px;color:var(--tx2);margin:6px 0 0;max-width:420px;text-align:right}
+/* Nov 28: angle playbook from the Notion library. Opens under the heading, full width. */
+.lres{flex-wrap:wrap}
+.lpush{font-size:13px;color:var(--tx2);margin:6px 0 0;max-width:68ch}.lpush b{color:var(--tx)}.lpush .linkbtn{background:none;border:0;padding:0;color:var(--o);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.lplay summary{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--o);border:1px solid var(--line,rgba(255,255,255,.12));border-radius:999px;padding:6px 12px}
+.lplay summary::after{content:"+";font-family:var(--mono)}.lplay[open] summary::after{content:"−"}
+.lplay[open]{flex-basis:100%;order:3}
+.lplay-b{margin-top:10px;background:var(--s1,rgba(255,255,255,.03));border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px;padding:14px 16px;max-width:760px}
+.lplay .lplay-b p{text-align:left;max-width:68ch;margin:0 0 6px}.lplay .lplay-b p.lplay-tag{color:var(--tx);font-weight:600}
+.lplay-b .rsteps{margin:10px 0}.lplay-b h4{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--tx3);margin:10px 0 6px}
+.lplay-hooks{margin:0 0 10px;padding-left:18px;font-size:13px;color:var(--tx2)}.lplay-hooks li{margin:3px 0}
 /* featured */
 .lfeat{margin:0 0 26px}
 .lfeat-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -2188,7 +2198,7 @@ input::placeholder,textarea::placeholder{color:var(--tx3)}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261127-190500";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261128-121500";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -4384,6 +4394,9 @@ route('broll',async()=>{ await loadRef();
    v2 (Oct 19): photo rail, one sticky toolbar + filter sheet, quieter cards, Videos / Hooks / CTAs, two-column viewer. */
 'use strict';
 const ANGLES=[
+ ['🎄 Christmas Gifting','Christmas Gifting','Film the gift. For the hunter, the shooter and the guy who has everything.','#3FBF6F','christmas'],
+ ['🏷️ Black Friday / Deal','Black Friday / Deal','Lead with the offer. Sale videos that drive orders.','#FF4D4D','deal'],
+ ['🟠 Blaze Orange','Blaze Orange','The new colorway. Show it in the field.','#FF8A1F','blaze'],
  ['🎯 Range Day','Range Day','For anyone who shoots.','#FF6E20','range'],
  ['🦌 Hunting','Hunting','Deer, turkey, hogs, predators.','#B8743A','hunting'],
  ['🎁 Gifting','Gifting','Shopping for the hunter in your life.','#E86A9A','gifting'],
@@ -4395,6 +4408,23 @@ const ANGLES=[
  ['🏆 Competition','Competition','Matches and PRS.','#FFD166','competition'],
 ];
 /* 5th column = cover photo key → ph/angle-<key>.jpg (a frame from an approved Ravine video, cropped 16:10, chosen by hand Oct 19) */
+/* Nov 28 (Austin): angle breakdowns from the Notion Ravine Angle Library. [who it's for, the pain, steps, hooks from the library] */
+const ANGLE_PLAY={
+ '🎄 Christmas Gifting':[null,null,['Speak to the gift buyer: partners, family and friends shopping for someone who hunts or shoots.','Open with a specific gifting problem: the hunter who already has everything, or a useful stocking stuffer.','Show the actual Field Ops Pro earbuds, case, gift wrapping and a genuine reaction or practical reason to choose them.','Close with a clear next step and the current verified holiday offer or shipping guidance.'],[]],
+ '🏷️ Black Friday / Deal':[null,null,['Target viewers who already know the product and are ready to decide.','Open with the current verified offer or a price objection, without inventing savings or deadlines.','Show the Field Ops Pro earbuds, case and a concrete use case that supports the value.','Close with one clear action to check the current deal. Confirm terms before filming.'],[]],
+ '🟠 Blaze Orange':[null,null,['Show the Blaze Orange colorway in a real hunting, range or everyday context.','Open with a colorway reveal or a practical reason you like the orange finish.','Capture close-ups of the earbuds and case, then show how they fit into your gear.','Close with a clear next step. Verify availability and the current offer before mentioning either.'],[]],
+ '🎯 Range Day':['Anyone who shoots, from the weekend plinker to the guy at the range every Saturday.','Bulky muffs that are hot, squeeze your head, bump your cheek weld, and come off every time someone talks.',['Show the range setup before the sales pitch.','Demonstrate the fit, size or comfort difference with your own gear.','Use a real range routine, then close with one clear next step.'],["If you shoot pew-pews and you're still going to the range wearing this, what are you even doing?","You upgraded your gun, your optic, and your trigger. But you're still using the same old ear pro.","This is why you're missing. Not your trigger. This!"]],
+ '🦌 Hunting':['Deer, turkey, hog, and predator hunters.','Missing the sounds that matter (a twig snap, a grunt, the crash after the shot) and muffs that hit the stock.',['Open on a familiar moment from a real hunt or your preparation.','Show the practical gear problem, then the product in use.','Keep the story yours. Do not promise better shooting or hunting results.'],["Hunting isn't a seeing sport, it's a hearing sport, and most of y'all are playing it deaf.","You ever have a deer bust you because you couldn't hear it coming?","There's about five things all you hunters lie about, and don't even try to act innocent."]],
+ '🎁 Gifting':['Wives, girlfriends, and kids shopping for the hunter or shooter in their life.',"He's impossible to shop for and won't buy himself nice things.",['Talk to the person buying the gift, not only the person using it.','Show the case, earbuds and a genuine reaction or practical reason to choose them.','Make the occasion specific. Check the current offer before filming a sale CTA.'],["He won't buy himself nice things, so I bought them for him.","If your husband's gun safe looks like this, but his hearing protection still looks like this, he needs this.","Don't buy these if you're looking for another useless gift."]],
+ '👷 Blue Collar':['Job sites, factories, power tools, and mowing.','Foam plugs that fall out, and pulling protection off every time the foreman talks.',['Start with one specific job, tool or daily routine.','Show how the product fits alongside the gear you actually use.','Describe your experience. Follow workplace requirements and the current product brief.'],["Every job site has that one guy who says, I've been doing this for 20 years, my hearing's fine.","Anybody working in the factory knows this setup.","I wear AirPods on the job site. I wear orange foam plugs on the job site. I wear Ravine."]],
+ '🦆 Duck Season':['Duck and goose hunters.','Cold, wet, long days in the blind, and hearing the birds before your buddy does.',['Establish the blind, water or waterfowl gear immediately.','Build around one real frustration with your usual setup.','Show the fit and controls. Confirm weather-resistance claims in the current brief.'],["Duck season is coming and if you're still wearing this big earmuff, we need to talk.","I used to duck hunt with these bulky head-crushing bricks.","Quack, hold on, stop scrolling, I refuse to believe this is real."]],
+ '👴 Older Guys':['The guys who shot for decades without ear pro, and the people who love them.',"They've done it their way for 40 years and need a good reason to try something new.",['Use a true story about your own gear or routine.','Make the upgrade tangible: size, fit, comfort or controls.','Keep the humor personal. Avoid promises about treating or reversing hearing loss.'],["We did a lot of stupid things in the 80s, and one of them was not using hearing protection.","46 years in a factory and 35 as a cop. My ears have heard things.","We interrupt your regularly scheduled programming."]],
+ '🔊 Everyday Loud':['Race days, concerts, fireworks, running, and anywhere loud.',"Loud places where you still want to hear the people you're with.",['Pick one real setting, such as a race or concert.','Show the situation before listing features.','Use only supported product claims. Do not position the product as a medical treatment.'],["If you've ever left a NASCAR race with your ears ringing, we need to talk.","I know these are made for hunters and shooters, but hear me out.","My son begged me to go to his favorite concert..."]],
+ '👩 Women Who Shoot':['Women at the range or in the woods.',"Muffs over glasses and earrings, muffs that get in the way, and guys who assume she's not the shooter.",['Lead with your own perspective at the range or in the field.','Show a specific fit or comfort detail rather than a broad feature list.','Use the routine, outfit and language that feel natural to you.'],["Wait, you're telling me I'm a woman and I have these, but you don't?","I hate going to the range. I hate having to wear these because I wear glasses.","I didn't realize how terrible earmuffs are for hunting until I switched."]],
+ '🏆 Competition':['Rifle matches, pistol matches, and competition shooters.','Hundreds of rounds a day, other shooters firing next to you, and needing to hear your team.',['Show a real match-day routine or gear decision.','Demonstrate the fit and a practical detail you can personally speak to.','Keep comparisons factual and follow the range or match rules.'],["The worst thing you can bring to a rifle match is cheap ear protection.","If you compete in rifle shooting, here are the top 5 things to look for in hearing protection."]],
+};
+const FUNNELS=[['TOF','Top of funnel','New to Ravine'],['MOF','Middle of funnel','Comparing options'],['BOF','Bottom of funnel','Ready to buy']];
+const CAMPAIGNS=['🎄 Christmas Gifting','🏷️ Black Friday / Deal','🟠 Blaze Orange'];
 const SETTINGS=['🎯 Range','🌲 Hunting','🦆 Waterfowl','🔨 Work & Yard','🏡 Everyday','📦 Any'];
 const FORMATS=['Talking Head','Faceless / B-roll VO','This vs That','Skit','Story Time','Humor','Reverse Psychology','Tier List','Listicle','Split Screen','Explainer','Unboxing / Test','Game / Quiz','Interview','AI','Music / Song','Spanish'];
 const SORTS=[['mix','Mixed up'],['spend','Highest ad spend'],['hook','Best 3s hook rate'],['watch','Longest watch (seconds)'],['ctr','Best video CTR'],['new','Newest'],['old','Oldest']];
@@ -4417,13 +4447,13 @@ const pct1=v=>v==null?'—':Number(v).toFixed(1)+'%';
 const secs=v=>v==null?'—':Number(v).toFixed(1)+'s';
 const dur=v=>v==null?'':Math.round(v)+'s';
 const recentCut=()=>{ const d=new Date(); d.setDate(d.getDate()-RECENT_DAYS); return d.toISOString().slice(0,10); };
-const libLS=()=>{ const u=S.ui; return {a:u.la||'All',s:u.ls||'All',f:u.lf||'All',q:u.lq||'',co:!!u.lco,ran:!!u.lran,sv:!!u.lsv,nw:!!u.lnew,sort:u.lsort||'mix',view:u.lview||'grid',ct:u.lct||'All'}; };
-const nFilters=st=>[st.s!=='All',st.f!=='All',st.co,st.ran,st.sv,st.nw].filter(Boolean).length;
+const libLS=()=>{ const u=S.ui; return {a:u.la||'All',s:u.ls||'All',f:u.lf||'All',q:u.lq||'',co:!!u.lco,ran:!!u.lran,sv:!!u.lsv,nw:!!u.lnew,sort:u.lsort||'mix',view:u.lview||'grid',ct:u.lct||'All',fu:u.lfu||'All',cp:u.lcp||'All'}; };
+const nFilters=st=>[st.s!=='All',st.f!=='All',st.fu!=='All',st.cp!=='All',st.co,st.ran,st.sv,st.nw].filter(Boolean).length;
 
-function libFilterWith(st){ const {a,s,f,q,co,ran,sv,nw,view,ct}=st; const saved=libSaved(); const qq=q.trim().toLowerCase(); const SC=window.ANGLE_SCRIPTS||null; const cut=recentCut();
-  return LIB().videos.filter(v=>(a==='All'||v.a===a)&&(s==='All'||v.s===s)&&(f==='All'||(v.f||[]).includes(f))&&(!co||v.co)&&(!ran||v.sp>=50)&&(!sv||saved.has(v.id))&&(!nw||(v.d&&v.d>=cut))
+function libFilterWith(st){ const {a,s,f,q,co,ran,sv,nw,view,ct}=st; const fu=st.fu||'All', cp=st.cp||'All'; const saved=libSaved(); const qq=q.trim().toLowerCase(); const SC=window.ANGLE_SCRIPTS||null; const cut=recentCut();
+  return LIB().videos.filter(v=>(a==='All'||v.a===a)&&(s==='All'||v.s===s)&&(f==='All'||(v.f||[]).includes(f))&&(fu==='All'||v.fu===fu)&&(cp==='All'||(v.cp||[]).includes(cp))&&(!co||v.co)&&(!ran||v.sp>=50)&&(!sv||saved.has(v.id))&&(!nw||(v.d&&v.d>=cut))
     &&(view!=='cta'||(v.ct&&(ct==='All'||(v.cty||[]).includes(ct))))&&(view!=='list'||v.h)
-    &&(!qq||(v.h+' '+(v.ct||'')+' '+v.w+' '+v.c+' '+v.t+' '+(v.f||[]).join(' ')+' '+(SC&&SC[v.id]||'')).toLowerCase().includes(qq))); }
+    &&(!qq||(v.h+' '+(v.ct||'')+' '+v.w+' '+v.c+' '+v.t+' '+(v.f||[]).join(' ')+' '+(v.cp||[]).join(' ')+' '+(v.cn||'')+' '+(SC&&SC[v.id]||'')).toLowerCase().includes(qq))); }
 function libFilter(){ return libFilterWith(libLS()); }
 function libSort(L,sort=libLS().sort){ const n=x=>x==null?-1:Number(x); const rel=x=>x.sp>=50?1:0;
   const by={mix:(x,y)=>x.o-y.o, spend:(x,y)=>n(y.sp)-n(x.sp)||x.o-y.o, hook:(x,y)=>rel(y)-rel(x)||n(y.hr)-n(x.hr)||n(y.sp)-n(x.sp), watch:(x,y)=>rel(y)-rel(x)||n(y.ws)-n(x.ws)||n(y.sp)-n(x.sp), ctr:(x,y)=>rel(y)-rel(x)||n(y.ctr)-n(x.ctr)||n(y.sp)-n(x.sp), new:(x,y)=>(y.d||'').localeCompare(x.d||'')||x.o-y.o, old:(x,y)=>(x.d||'').localeCompare(y.d||'')||x.o-y.o}[sort]||((x,y)=>x.o-y.o);
@@ -4439,16 +4469,16 @@ function libList(){ return libSpread(libSort(libFilter())); }
 
 /* ---------- page ---------- */
 route('library',async(p)=>{ await loadLib(); const D=LIB(); const M=D.meta||{};
-  if(p.a&&(p.a==='All'||angleOf(p.a))) S.ui.la=p.a; if(p.f&&(p.f==='All'||FORMATS.includes(p.f))) S.ui.lf=p.f;   // Oct 24: quests link straight to a format (AI) if(p.view&&VIEWS.some(v=>v[0]===p.view)) S.ui.lview=p.view;
+  if(p.a&&(p.a==='All'||angleOf(p.a))) S.ui.la=p.a; if(p.f&&(p.f==='All'||FORMATS.includes(p.f))) S.ui.lf=p.f; if(p.fu&&(p.fu==='All'||FUNNELS.some(x=>x[0]===p.fu))) S.ui.lfu=p.fu; if(p.cp&&(p.cp==='All'||CAMPAIGNS.includes(p.cp))) S.ui.lcp=p.cp;   // Oct 24: quests link straight to a format (AI) if(p.view&&VIEWS.some(v=>v[0]===p.view)) S.ui.lview=p.view;
   if(p.id){ const v=D.videos.find(x=>x.id===p.id); if(v) setTimeout(()=>openLibVideo(v.id),80); }
   S.ui.lpage=1; saveUI(); const st=libLS(); const saved=libSaved();
   setTimeout(()=>{ libRail(); libToolbar(); libGrid(); libRestoreScroll(); },0);
-  const upd=M.metrics_at?fmt.dt(M.metrics_at):'';
+  const upd=(M.notion_at||M.metrics_at)?fmt.dt(M.notion_at||M.metrics_at):'';
   return `<div class="lib">
   <header class="lhead">
-   <div class="lhead-l"><div class="eyebrow">Create</div><h1>Angle Library</h1><p class="lsub">Find a structure. Film your own version.</p>
+   <div class="lhead-l"><div class="eyebrow">Create</div><h1>Angle Library</h1><p class="lsub">Find a structure. Film your own version.</p><p class="lpush"><b>Christmas push:</b> aim for about 70% gifting videos (Christmas Gifting and Gifting) and 30% bottom of funnel deal videos. <button class="linkbtn" onclick="libSet({la:'🎄 Christmas Gifting',lfu:'All',lcp:'All'})">See Christmas Gifting</button></p>
     <div class="lmeta"><span>${(M.n||0).toLocaleString()} videos</span><i>·</i><span>${(M.ran||0).toLocaleString()} ad tested</span><i>·</i><span>${M.coached||0} coached</span>
-     <details class="linfo"><summary aria-label="About these numbers">${ico('info',14)}</summary><div class="linfo-pop"><b>What the numbers are</b><p>${M.creators||0} creators. Ad numbers come from Trybe and cover each video's ads, all time. <b>3s hook rate</b>: share of impressions that watched past 3 seconds. <b>Avg watch</b>: seconds and share of the video. <b>Video CTR</b>: link clicks per impression for the whole ad. Sales and earnings are never shown.</p><p class="mini">Ad numbers updated ${upd||'—'}. Library refreshed ${M.at?fmt.dt(M.at):'—'}. A new approval can show before its ad numbers exist.</p></div></details></div>
+     <details class="linfo"><summary aria-label="About these numbers">${ico('info',14)}</summary><div class="linfo-pop"><b>What the numbers are</b><p>${M.creators||0} creators. Videos, angles, funnel and campaign tags come from the Ravine Angle Library in Notion. Ad numbers come from Trybe: older videos cover each video's ads all time, and videos added Nov 27 cover Oct 18 to Nov 26. <b>3s hook rate</b>: share of impressions that watched past 3 seconds. <b>Avg watch</b>: seconds and share of the video. <b>Video CTR</b>: link clicks per impression for the whole ad. Sales and earnings are never shown.</p><p class="mini">Ad numbers updated ${upd||'—'}. Library refreshed ${M.at?fmt.dt(M.at):'—'}. A new approval can show before its ad numbers exist.</p></div></details></div>
    </div>
    <div class="lhead-r"><button id="lsavedbtn" class="btn gh sm" onclick="libSet({lsv:!S.ui.lsv})" aria-pressed="${st.sv}">${ico('star',14)} Saved (${saved.size})</button><span class="lupd">Updated ${esc(upd)}</span></div>
   </header>
@@ -4467,7 +4497,7 @@ route('library',async(p)=>{ await loadLib(); const D=LIB(); const M=D.meta||{};
 
 /* state changes. keep:true re-renders only the results (typing); otherwise toolbar + results */
 window.libSet=(patch,{keep=false}={})=>{ Object.assign(S.ui,patch); S.ui.lpage=1; saveUI(); if(!keep){ libToolbar(); } else { libActive(); } libRail(); libGrid(); };
-window.libReset=()=>{ Object.assign(S.ui,{la:'All',ls:'All',lf:'All',lq:'',lco:false,lran:false,lsv:false,lnew:false,lsort:'mix',lct:'All',lpage:1}); saveUI(); const i=$('#lsrow input'); if(i) i.value=''; libRail(); libToolbar(); libGrid(); };
+window.libReset=()=>{ Object.assign(S.ui,{la:'All',ls:'All',lf:'All',lq:'',lco:false,lran:false,lsv:false,lnew:false,lsort:'mix',lct:'All',lfu:'All',lcp:'All',lpage:1}); saveUI(); const i=$('#lsrow input'); if(i) i.value=''; libRail(); libToolbar(); libGrid(); };
 window.libView=(view)=>{ const cur=libLS().view; if(cur===view) return; S.ui.lsc=S.ui.lsc||{}; S.ui.lsc[cur]=window.scrollY; S.ui.lview=view; S.ui.lpage=1; saveUI(); libToolbar(); libGrid(); libRestoreScroll(); };
 function libRestoreScroll(){ const y=(S.ui.lsc||{})[libLS().view]; if(y!=null) requestAnimationFrame(()=>window.scrollTo({top:y})); }
 
@@ -4488,6 +4518,8 @@ window.libToolbar=()=>{ const t=$('#ltool'); if(!t) return; const st=libLS(); co
    <button class="licon lsbtn ${st.q?'dot':''}" aria-label="Search" aria-expanded="${srow?!srow.hidden:false}" onclick="libToggleSearch()">${ico('search',18)}</button>
    <select class="lsel" aria-label="Setting" onchange="libSet({ls:this.value})"><option value="All">Any setting</option>${SETTINGS.map(s=>`<option value="${esc(s)}" ${st.s===s?'selected':''}>${esc(plain(s))}</option>`).join('')}</select>
    <select class="lsel" aria-label="Format" onchange="libSet({lf:this.value})"><option value="All">Any format</option>${FORMATS.map(f=>`<option ${st.f===f?'selected':''}>${esc(f)}</option>`).join('')}</select>
+   <select class="lsel" aria-label="Funnel" onchange="libSet({lfu:this.value})"><option value="All">Any funnel</option>${FUNNELS.map(([k,l])=>`<option value="${k}" ${st.fu===k?'selected':''}>${k} · ${l.replace(' of funnel','')}</option>`).join('')}</select>
+   <select class="lsel" aria-label="Campaign" onchange="libSet({lcp:this.value})"><option value="All">Any campaign</option>${CAMPAIGNS.map(c=>`<option value="${esc(c)}" ${st.cp===c?'selected':''}>${esc(plain(c))}</option>`).join('')}</select>
    <select class="lsel" aria-label="Sort" onchange="libSet({lsort:this.value})">${SORTS.map(([k,l])=>`<option value="${k}" ${st.sort===k?'selected':''}>${l}</option>`).join('')}</select>
    <button id="lfbtn" class="btn gh sm lfbtn ${n?'has':''}" onclick="libOpenSheet()" aria-haspopup="dialog">${ico('gear',14)} <span>Filters</span>${n?` <b>${n}</b>`:''}</button>`;
   const sb=$('#lsavedbtn'); if(sb) sb.setAttribute('aria-pressed',st.sv);
@@ -4496,20 +4528,20 @@ window.libToggleSearch=()=>{ const r=$('#lsrow'); if(!r) return; r.hidden=!r.hid
 function libActive(){ const w=$('#lactive'); if(!w) return; const st=libLS(); const chips=[];
   const chip=(l,patch)=>chips.push(`<button class="lchip" onclick='libSet(${JSON.stringify(patch)})'>${esc(l)} ${ico('x',12)}</button>`);
   if(st.q) chip(`“${st.q.length>24?st.q.slice(0,24)+'…':st.q}”`,{lq:''});
-  if(st.s!=='All') chip(plain(st.s),{ls:'All'}); if(st.f!=='All') chip(st.f,{lf:'All'});
+  if(st.s!=='All') chip(plain(st.s),{ls:'All'}); if(st.f!=='All') chip(st.f,{lf:'All'}); if(st.fu!=='All') chip(st.fu,{lfu:'All'}); if(st.cp!=='All') chip(plain(st.cp),{lcp:'All'});
   if(st.co) chip('Coached',{lco:false}); if(st.ran) chip('Ad tested',{lran:false}); if(st.sv) chip('Saved',{lsv:false}); if(st.nw) chip('Recently added',{lnew:false});
   if(st.view==='cta'&&st.ct!=='All') chip('Close: '+(CTA_TYPES.find(x=>x[0]===st.ct)||[])[1],{lct:'All'});
   if(st.sort!=='mix') chip((SORTS.find(x=>x[0]===st.sort)||[])[1],{lsort:'mix'});
   w.innerHTML=chips.length?chips.join('')+`<button class="lchip clear" onclick="libReset()">Clear all</button>`:''; w.hidden=!chips.length; }
 
 let LDRAFT=null, LSHEET_FOCUS=null;
-window.libOpenSheet=()=>{ const sh=$('#lsheet'); if(!sh) return; const st=libLS(); LDRAFT={s:st.s,f:st.f,sort:st.sort,co:st.co,ran:st.ran,sv:st.sv,nw:st.nw,ct:st.ct,fq:''}; LSHEET_FOCUS=document.activeElement; sh.hidden=false; document.body.style.overflow='hidden'; libSheetRender(); requestAnimationFrame(()=>{ sh.classList.add('open'); const f=sh.querySelector('.lsheet-close'); if(f) f.focus(); }); try{ history.pushState({lsheet:1},''); }catch(e){} };
-function libCloseSheet(apply){ const sh=$('#lsheet'); if(!sh||sh.hidden) return; if(apply&&LDRAFT){ Object.assign(S.ui,{ls:LDRAFT.s,lf:LDRAFT.f,lsort:LDRAFT.sort,lco:LDRAFT.co,lran:LDRAFT.ran,lsv:LDRAFT.sv,lnew:LDRAFT.nw,lct:LDRAFT.ct,lpage:1}); saveUI(); }
+window.libOpenSheet=()=>{ const sh=$('#lsheet'); if(!sh) return; const st=libLS(); LDRAFT={s:st.s,f:st.f,fu:st.fu,cp:st.cp,sort:st.sort,co:st.co,ran:st.ran,sv:st.sv,nw:st.nw,ct:st.ct,fq:''}; LSHEET_FOCUS=document.activeElement; sh.hidden=false; document.body.style.overflow='hidden'; libSheetRender(); requestAnimationFrame(()=>{ sh.classList.add('open'); const f=sh.querySelector('.lsheet-close'); if(f) f.focus(); }); try{ history.pushState({lsheet:1},''); }catch(e){} };
+function libCloseSheet(apply){ const sh=$('#lsheet'); if(!sh||sh.hidden) return; if(apply&&LDRAFT){ Object.assign(S.ui,{ls:LDRAFT.s,lf:LDRAFT.f,lfu:LDRAFT.fu,lcp:LDRAFT.cp,lsort:LDRAFT.sort,lco:LDRAFT.co,lran:LDRAFT.ran,lsv:LDRAFT.sv,lnew:LDRAFT.nw,lct:LDRAFT.ct,lpage:1}); saveUI(); }
   sh.classList.remove('open'); document.body.style.overflow=''; setTimeout(()=>{ sh.hidden=true; sh.innerHTML=''; },220); LDRAFT=null; if(history.state&&history.state.lsheet){ LIB_SKIP_POP=true; history.back(); }
   libToolbar(); libGrid(); const f=LSHEET_FOCUS||$('#lfbtn'); if(f&&f.focus) f.focus(); LSHEET_FOCUS=null; }
 window.libSheetApply=()=>libCloseSheet(true); window.libSheetCancel=()=>libCloseSheet(false);
 window.libDraft=(patch)=>{ Object.assign(LDRAFT,patch); libSheetRender(); };
-function libSheetRender(){ const sh=$('#lsheet'); if(!sh||!LDRAFT) return; const d=LDRAFT; const st=libLS(); const n=libFilterWith({...st,s:d.s,f:d.f,co:d.co,ran:d.ran,sv:d.sv,nw:d.nw,ct:d.ct}).length; const saved=libSaved().size; const cut=recentCut(); const hasRecent=LIB().videos.some(v=>v.d&&v.d>=cut);
+function libSheetRender(){ const sh=$('#lsheet'); if(!sh||!LDRAFT) return; const d=LDRAFT; const st=libLS(); const n=libFilterWith({...st,s:d.s,f:d.f,fu:d.fu,cp:d.cp,co:d.co,ran:d.ran,sv:d.sv,nw:d.nw,ct:d.ct}).length; const saved=libSaved().size; const cut=recentCut(); const hasRecent=LIB().videos.some(v=>v.d&&v.d>=cut);
   const fq=d.fq.trim().toLowerCase(); const fmts=FORMATS.filter(f=>!fq||f.toLowerCase().includes(fq));
   const tog=(k,l,sub)=>`<button class="ltog" role="switch" aria-checked="${!!d[k]}" onclick="libDraft({${k}:${!d[k]}})"><span><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span><i></i></button>`;
   const noun=st.view==='cta'?'closes':st.view==='list'?'hooks':'videos';
@@ -4518,11 +4550,13 @@ function libSheetRender(){ const sh=$('#lsheet'); if(!sh||!LDRAFT) return; const
    <div class="lsheet-body">
     <section class="mob-only"><h4>Setting</h4><div class="lopts">${['All',...SETTINGS].map(s=>`<button class="lopt ${d.s===s?'on':''}" aria-pressed="${d.s===s}" onclick="libDraft({s:'${esc(s)}'})">${s==='All'?'Any':esc(plain(s))}</button>`).join('')}</div></section>
     <section class="mob-only"><h4>Format</h4><input type="search" class="lfq" placeholder="Find a format" value="${esc(d.fq)}" oninput="LDRAFT.fq=this.value;libSheetRender();const i=document.querySelector('#lsheet .lfq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}"><div class="lopts">${(fq?[]:['All']).concat(fmts).map(f=>`<button class="lopt ${d.f===f?'on':''}" aria-pressed="${d.f===f}" onclick="libDraft({f:'${esc(f)}'})">${f==='All'?'Any':esc(f)}</button>`).join('')||'<span class="mini">No format matches.</span>'}</div></section>
+    <section><h4>Funnel</h4><div class="lopts">${[['All','Any'],...FUNNELS.map(([k,l])=>[k,k+' · '+l.replace(' of funnel','')])].map(([k,l])=>`<button class="lopt ${d.fu===k?'on':''}" aria-pressed="${d.fu===k}" onclick="libDraft({fu:'${k}'})">${esc(l)}</button>`).join('')}</div><p class="mini">TOF: new to Ravine. MOF: comparing options. BOF: ready to buy.</p></section>
+    <section><h4>Campaign</h4><div class="lopts">${['All',...CAMPAIGNS].map(c=>`<button class="lopt ${d.cp===c?'on':''}" aria-pressed="${d.cp===c}" onclick="libDraft({cp:'${esc(c)}'})">${c==='All'?'Any':esc(plain(c))}</button>`).join('')}</div></section>
     <section class="mob-only"><h4>Sort</h4><div class="lopts col">${SORTS.map(([k,l])=>`<button class="lopt ${d.sort===k?'on':''}" role="radio" aria-checked="${d.sort===k}" onclick="libDraft({sort:'${k}'})">${l}</button>`).join('')}</div></section>
     ${st.view==='cta'?`<section><h4>Type of close</h4><div class="lopts">${[['All','Any'],...CTA_TYPES].map(([k,l])=>`<button class="lopt ${d.ct===k?'on':''}" aria-pressed="${d.ct===k}" onclick="libDraft({ct:'${k}'})">${l}</button>`).join('')}</div></section>`:''}
     <section><h4>Show only</h4>${tog('co','Coached','Hand-reviewed, with coach notes')}${tog('ran','Ad tested','$50 or more in ad spend')}${tog('sv',`Saved${saved?` (${saved})`:''}`,'Saved on this device')}${hasRecent?tog('nw','Recently added',`Approved in the last ${RECENT_DAYS} days. New approvals may have no ad history yet.`):''}</section>
    </div>
-   <footer><button class="btn gh" onclick="libDraft({s:'All',f:'All',sort:'mix',co:false,ran:false,sv:false,nw:false,ct:'All'})">Reset</button><button class="btn" onclick="libSheetApply()">Show ${n.toLocaleString()} ${noun}</button></footer></div>`; }
+   <footer><button class="btn gh" onclick="libDraft({s:'All',f:'All',fu:'All',cp:'All',sort:'mix',co:false,ran:false,sv:false,nw:false,ct:'All'})">Reset</button><button class="btn" onclick="libSheetApply()">Show ${n.toLocaleString()} ${noun}</button></footer></div>`; }
 let LIB_SKIP_POP=false;
 window.addEventListener('popstate',()=>{ if(LIB_SKIP_POP){ LIB_SKIP_POP=false; return; } const sh=$('#lsheet'); if(sh&&!sh.hidden){ LDRAFT=null; sh.classList.remove('open'); sh.hidden=true; sh.innerHTML=''; document.body.style.overflow=''; } const lv=$('#lviewer'); if(lv&&!lv.hidden) closeLibVideo(true); });
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; const sh=$('#lsheet'); if(sh&&!sh.hidden){ libSheetCancel(); return; } const lv=$('#lviewer'); if(lv&&!lv.hidden) closeLibVideo(); });
@@ -4535,7 +4569,7 @@ function metricPair(v,sort){ const na=v.sp==null||(v.sp<1&&v.hr==null&&v.ctr==nu
 function libCard(v,sort){ const a=angleOf(v.a); const saved=libSaved().has(v.id);
   return `<article class="lc ${v.co?'coached':''}"><button class="lc-main" onclick="openLibVideo('${v.id}',this)" aria-label="${esc(v.h||v.t)}">
     <span class="lc-th"><img src="${esc(v.th||'')}" alt="" width="270" height="480" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">${v.co?`<span class="lc-coached">Coached</span>`:''}${v.sec?`<span class="lc-dur">${dur(v.sec)}</span>`:''}<span class="lc-play">${ico('play',12)} Play opening</span></span>
-    <span class="lc-b"><span class="lc-ang" style="--ac:${a?a[3]:'#848C99'}"><i></i>${a?esc(a[1]):'Not tagged yet'}</span><span class="lc-hook">${esc(v.h||v.w||v.t)}</span><span class="lc-who">${esc(v.c)}${v.s?` · ${esc(plain(v.s))}`:''}${v.cl?` · <em class="lc-claim">Claims note</em>`:''}</span>${metricPair(v,sort)}</span></button>
+    <span class="lc-b"><span class="lc-ang" style="--ac:${a?a[3]:'#848C99'}"><i></i>${a?esc(a[1]):'Not tagged yet'}</span><span class="lc-hook">${esc(v.h||v.w||v.t)}</span><span class="lc-who">${esc(v.c)}${v.fu?` · ${esc(v.fu)}`:''}${v.s?` · ${esc(plain(v.s))}`:''}${v.cl?` · <em class="lc-claim">Claims note</em>`:''}</span>${metricPair(v,sort)}</span></button>
     <button class="lc-save ${saved?'on':''}" data-save="${v.id}" aria-pressed="${saved}" aria-label="${saved?'Remove from saved':'Save'}" onclick="libToggleSaved('${v.id}',event)">${ico('star',16)}</button></article>`; }
 function libRow(v,kind){ const a=angleOf(v.a); const saved=libSaved().has(v.id); const q=kind==='cta'?v.ct:(v.h||v.w||v.t);
   const m1=kind==='cta'?[pct1(v.ctr),'Video CTR']:[pct1(v.hr),'3s hook rate']; const types=kind==='cta'?(v.cty||[]).map(t=>(CTA_TYPES.find(x=>x[0]===t)||[])[1]).filter(Boolean):[];
@@ -4547,7 +4581,7 @@ window.libCopy=async(btn,text)=>{ try{ await navigator.clipboard.writeText(text)
   const was=btn.innerHTML; btn.innerHTML=`${ico('check',13)} Copied`; btn.disabled=true; toast('Copied'); setTimeout(()=>{ btn.innerHTML=was; btn.disabled=false; },1500); };
 
 function libFeatured(st,L){ const w=$('#lfeat'); if(!w) return []; w.innerHTML='';
-  const discovery=st.view==='grid'&&!st.q&&st.sort==='mix'&&!st.co&&!st.ran&&!st.sv&&!st.nw&&st.s==='All'&&st.f==='All';
+  const discovery=st.view==='grid'&&!st.q&&st.sort==='mix'&&!st.co&&!st.ran&&!st.sv&&!st.nw&&st.s==='All'&&st.f==='All'&&st.fu==='All'&&st.cp==='All';
   if(!discovery) return [];
   const distinct=(arr,n)=>{ const out=[],seen=new Set(); for(const v of arr){ if(seen.has(v.c)) continue; seen.add(v.c); out.push(v); if(out.length>=n) break; } return out; };
   if(st.a==='All'){ const picks=distinct(L.filter(v=>v.co&&v.cn),6); if(picks.length<3) return [];
@@ -4558,11 +4592,20 @@ function libFeatured(st,L){ const w=$('#lfeat'); if(!w) return []; w.innerHTML='
 window.libGrid=(more)=>{ const st=libLS(); const all=libList(); if(more) S.ui.lpage=(S.ui.lpage||1)+1; const n=48*(S.ui.lpage||1); const g=$('#lgrid'); if(!g) return;
   const featured=more?(g.dataset.feat||'').split(',').filter(Boolean):libFeatured(st,all); if(!more) g.dataset.feat=featured.join(','); const fs=new Set(featured); const L=fs.size?all.filter(v=>!fs.has(v.id)):all;
   const noun=st.view==='cta'?'close':st.view==='list'?'hook':'video'; const a=angleOf(st.a);
-  const rh=$('#lres'); if(rh&&!more){ rh.classList.toggle('all',!a&&st.view==='grid'&&!st.q); } if(rh&&!more) rh.innerHTML=`<div><h2>${a?esc(a[1]):'All videos'}</h2><span class="lcount" id="lcount">${all.length.toLocaleString()} ${noun}${all.length===1?'':'s'}</span></div>${a?`<details class="labout"><summary>About this angle</summary><p>${esc(a[2])}</p></details>`:''}`;
+  const rh=$('#lres'); if(rh&&!more){ rh.classList.toggle('all',!a&&st.view==='grid'&&!st.q); } if(rh&&!more) rh.innerHTML=`<div><h2>${a?esc(a[1]):'All videos'}</h2><span class="lcount" id="lcount">${all.length.toLocaleString()} ${noun}${all.length===1?'':'s'}</span></div>${a?libPlaybook(a):''}`;
   if(!L.length){ g.className='lgrid empty'; g.innerHTML=emptyState('Nothing matches','Loosen a filter or clear the search.',`<button class="btn gh" onclick="libReset()">Clear filters</button>`,'video'); return; }
   g.className=st.view==='grid'?'lgrid':'lrows';
   const render=st.view==='grid'?(v=>libCard(v,st.sort)):(v=>libRow(v,st.view==='cta'?'cta':'hook'));
   g.innerHTML=L.slice(0,n).map(render).join('')+(L.length>n?`<div class="lmore"><button class="btn gh" onclick="libGrid(true)">Show more <span class="mini">(${(L.length-n).toLocaleString()} left)</span></button></div>`:''); };
+
+function libPlaybook(a){ const P=ANGLE_PLAY[a[0]]; if(!P) return `<details class="labout"><summary>About this angle</summary><p>${esc(a[2])}</p></details>`;
+  const [who,pain,steps,hooks]=P;
+  return `<details class="labout lplay" ${S.ui.lplay===a[0]?'open':''} ontoggle="S.ui.lplay=this.open?'${esc(a[0])}':'';saveUI()"><summary>How to make this angle yours</summary><div class="lplay-b">
+   <p class="lplay-tag">${esc(a[2])}</p>
+   ${who?`<p><b>Who it's for:</b> ${esc(who)}</p>`:''}${pain?`<p><b>The pain:</b> ${esc(pain)}</p>`:''}
+   <ol class="rsteps">${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+   ${hooks.length?`<h4>Hooks from the library</h4><ul class="lplay-hooks">${hooks.map(h=>`<li>“${esc(h)}”</li>`).join('')}</ul>`:''}
+   <p class="mini">Confirm the current Ravine brief before filming. Use your own words and footage, and only say an offer the brand has confirmed.</p></div></details>`; }
 
 /* ---------- viewer ---------- */
 let LV_FOCUS=null;
@@ -4576,7 +4619,7 @@ async function openLibVideo(id,from){ const v=LIB().videos.find(x=>x.id===id); i
    <div class="lv-media"><video controls playsinline preload="metadata" poster="${esc(v.th||'')}" src="${esc(v.v)}"></video></div>
    <div class="lv-info">
     <h2 class="lv-hook">${esc(v.h||v.t)}</h2>
-    <div class="lv-meta">${esc(v.c)}${v.sec?` · ${dur(v.sec)}`:''}${v.d?` · ${fmt.date(v.d,{year:'numeric'})}`:''}${v.s?` · ${esc(plain(v.s))}`:''}${(v.f||[]).length?` · ${v.f.map(esc).join(', ')}`:''}</div>
+    <div class="lv-meta">${esc(v.c)}${v.sec?` · ${dur(v.sec)}`:''}${v.d?` · ${fmt.date(v.d,{year:'numeric'})}`:''}${v.s?` · ${esc(plain(v.s))}`:''}${(v.f||[]).length?` · ${v.f.map(esc).join(', ')}`:''}${v.fu?` · ${esc(v.fu)}`:''}${(v.cp||[]).length?` · ${v.cp.map(c=>esc(plain(c))).join(', ')}`:''}</div>
     ${na?`<div class="lv-na">No ad data yet. This one has not run as an ad, so judge it on the opening and the structure.</div>`:`<div class="lv-metrics"><div><small>Ad spend</small><b>${lmoney(v.sp)}</b></div><div><small>3s hook rate</small><b>${pct1(v.hr)}</b></div><div><small>Avg watch</small><b>${secs(v.ws)}</b>${v.wp!=null?`<i>${Math.round(v.wp)}% of video</i>`:''}</div><div><small>Video CTR</small><b>${pct1(v.ctr)}</b></div></div>`}
     ${ret.length?`<div class="retbar"><small>Still watching at</small>${ret.map(([k,x])=>`<div><i style="height:${clamp(Number(x),2,100)}%"></i><b>${Math.round(x)}%</b><small>${k}</small></div>`).join('')}</div>`:''}
     <section class="lv-rec"><h3>Suggested recreation structure</h3><ol class="rsteps"><li><b>Opening</b> what is on screen and what is the first line?</li><li><b>Setup</b> how does it earn the next few seconds?</li><li><b>Product moment</b> when does Ravine show up, and how?</li><li><b>Close</b> how does it land the call to action?</li></ol><p class="mini">Write those four down, then film your version: your face, your gear, your words.</p>
