@@ -76,3 +76,19 @@ window.addEventListener('DOMContentLoaded',()=>{ try{
     return x0.call(FX,name,a); };
 }catch(e){ console.error('fixture patch',e); } },{once:true,capture:true});
 })();
+
+/* December preview (Nov 30): when the app runs as December (?camp=2026-12), the November fixture data is shown
+   as December: quest keys dec_*, Dec halves, $3M team goal, affiliate rewards. Preview only; never loaded live. */
+document.addEventListener('DOMContentLoaded',function(){ if(!(window.CAMP>='2026-12')||typeof FX==='undefined') return; const o=FX.rpc.bind(FX);
+  const fwd=x=>JSON.parse(JSON.stringify(x).replace(/dec_/g,'nov_'));
+  const back=x=>x==null?x:JSON.parse(JSON.stringify(x).replace(/nov_/g,'dec_').replace(/2026-12-01T06:00:00Z/g,'2027-01-01T06:00:00Z').replace(/2026-11-16T06:00:00Z/g,'2026-12-16T06:00:00Z')
+     .replace(/2026-11-01T05:00:00Z/g,'2026-12-01T06:00:00Z').replace(/2026-11/g,'2026-12').replace(/Nov 16–30/g,'Dec 16–31').replace(/Nov 1–15/g,'Dec 1–15').replace(/November/g,'December').replace(/\bNov (\d)/g,'Dec $1'));
+  FX.rpc=function(n,a){
+    if(n==='my_affiliate_challenge') return {campaign:{key:'2026-12',name:'December 2026',ends_at:'2027-01-01T06:00:00Z'},
+      tiers:[[1000,150],[2500,375],[5000,750],[10000,1500],[25000,3750],[50000,7500],[100000,15000],[250000,37500],[500000,75000],[1000000,150000]].map(([sales,cash])=>({sales,cash})),
+      sales:3420.5,orders:19,team_sales:186400,team_orders:1012,goal:1000000,pool:10000,pool_min:1000,pool_max:2500,reached:false,share:0.0183,data_through:new Date(Date.now()-50*60e3).toISOString()};
+    if(n==='my_affiliate_total') return {month_key:'2026-12',label:'December',total_sales:186400,total_orders:1012,today_sales:9210.75,today_orders:51,data_through:new Date(Date.now()-40*60e3).toISOString()};
+    if(n==='my_elite_spot'){ const r=back(o(n,fwd(a||{}))); return Object.assign(r||{},{ends_at:'2027-01-01T06:00:00Z'}); }
+    if(n==='my_team_goal'){ const g=o(n,a); return Object.assign(g,{month_key:'2026-12',label:'December',goal:3000000,checkpoints:[750000,1500000,2250000],bonus_pool:25000,team_sales:840000,starts_at:'2026-12-01T06:00:00Z',ends_at:'2027-01-01T06:00:00Z'}); }
+    const r=o(n,fwd(a||{})); return (r&&typeof r.then==='function')?r.then(back):back(r); };
+},{once:true,capture:true});
