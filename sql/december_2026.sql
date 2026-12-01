@@ -19,7 +19,7 @@ on conflict (key) do update set name = excluded.name, starts_at = excluded.start
 insert into app.reward_periods (campaign_key, period_key, label, starts_at, ends_at) values
   ('2026-12', '2026-12-P1', 'Dec 1–15',  '2026-12-01T06:00:00+00:00', '2026-12-16T06:00:00+00:00'),
   ('2026-12', '2026-12-P2', 'Dec 16–31', '2026-12-16T06:00:00+00:00', '2027-01-01T06:00:00+00:00')
-on conflict (period_key) do update set label = excluded.label, starts_at = excluded.starts_at, ends_at = excluded.ends_at;
+on conflict (campaign_key, period_key) do update set label = excluded.label, starts_at = excluded.starts_at, ends_at = excluded.ends_at;
 
 -- 2. Quest cash tiers: both December halves use the Nov 16-30 (harder, sales-gated) ladder ----------
 insert into app.milestones
