@@ -13,9 +13,9 @@ const n=x=>x===null||x===undefined?'null':String(Math.trunc(Number(x)));
 const SC={A:'a',P:'p',D:'r',RR:'c',SUPERSEDED:'s'};
 const rows=P.S.map(s=>'('+[q(s[0]),n(s[1]),n(s[2]),n(s[3]),q(SC[s[4]]||s[4]),n(s[5]||1),n(s[6]),s[7]?1:0,s[8]?1:0,q(s[10])].join(',')+')');
 const ARR='array['+P.progs.map(q).join(',')+']::text[]';
-const block='create temp table _ts0 (i text, t int, c bigint, a bigint, s text, v int, p int, iv int, dl int, pa text) on commit drop;\n'+
+const block='create temp table _ts0 (i text, t int, c bigint, a bigint, s text, vn int, p int, iv int, dl int, pa text) on commit drop;\n'+
   'insert into _ts0 values\n'+rows.join(',\n')+';\n'+
-  "insert into _ts select i, t, to_timestamp(c), to_timestamp(a), case s when 'a' then 'approved' when 'p' then 'pending' when 'r' then 'rejected' when 'c' then 'changes_requested' when 's' then 'superseded' else s end, v, ("+ARR+")[p+1], iv = 1, dl = 1, pa from _ts0;";
+  "insert into _ts select i, t, to_timestamp(c), to_timestamp(a), case s when 'a' then 'approved' when 'p' then 'pending' when 'r' then 'rejected' when 'c' then 'changes_requested' when 's' then 'superseded' else s end, vn, ("+ARR+")[p+1], iv = 1, dl = 1, pa from _ts0;";
 sql=sql.replace('@@TS0@@',block);
 const bad=['NaN','undefined','Infinity','@@'].filter(k=>sql.indexOf(k)>=0);
 window.__SQL=sql;
