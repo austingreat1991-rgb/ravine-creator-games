@@ -2243,7 +2243,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261201-december3";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261202-fast1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -2343,7 +2343,7 @@ const S={
   ui:(()=>{ try{ return JSON.parse(sessionStorage.getItem('rcg_ui')||'{}'); }catch(e){ return {}; } })(),
 };
 function saveUI(){ try{ sessionStorage.setItem('rcg_ui',JSON.stringify(S.ui)); }catch(e){} }
-function clearPrivate(){ S.coach=null; S.camoSynced=false; try{ localStorage.removeItem('rcg_camo_v1'); }catch(e){} if(typeof paintCamo==='function') paintCamo(''); S.cache={}; S.cacheAt={}; API.inflight={}; API.gen++; S.me=null; S.admin=false; S.ui={}; try{ sessionStorage.removeItem('rcg_ui'); }catch(e){} }
+function clearPrivate(){ S.coach=null; S.camoSynced=false; try{ localStorage.removeItem('rcg_camo_v1'); }catch(e){} if(typeof paintCamo==='function') paintCamo(''); S.cache={}; S.cacheAt={}; PC.clear(); API.inflight={}; API.gen++; S.me=null; S.admin=false; S.ui={}; try{ sessionStorage.removeItem('rcg_ui'); }catch(e){} }
 
 /* Oct 31: which month the app runs. The November build sets window.CAMP='2026-11'; everything month-specific reads these. */
 const CAMP=window.CAMP||'2026-10', NOV=CAMP>='2026-11', DEC=CAMP>='2026-12';
@@ -2353,6 +2353,14 @@ const MC=MCFG[CAMP]||MCFG['2026-11'], MONTH_NAME=MC.name;
 const H1=`${MC.mon} 1–15`, H2=`${MC.mon} 16–${MC.last}`, PAY1=`${MC.mon} 16`, PAY2=`${MC.next} 1`, MEND=`${MC.mon} ${MC.last}`;
 const CAMP_FNS=new Set(['admin','my_contest_status','my_elite_spot','my_home','my_leaderboard','my_pace','my_quests','my_rewards','my_submissions','my_video_stats','my_challenge','my_affiliate_challenge']);
 /* ---- data layer: fixture | live. Every page reads through API.* so screens agree. */
+/* Dec 1 (speed): keep the last answers on this device, so a reopened app paints instantly and refreshes behind the scenes */
+const PC={ t:null,
+  key(){ try{ const s=localStorage.getItem('rcg_session')||''; if(!s) return null; let h=7; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return 'rcg_pc_'+(h>>>0).toString(36); }catch(e){ return null; } },
+  load(){ try{ const k=PC.key(); if(!k) return; const x=JSON.parse(localStorage.getItem(k)||'null'); if(!x||x.b!==window.BUILD||Date.now()-x.at>86400000) return;
+    for(const n of Object.keys(x.c||{})){ if(!Object.prototype.hasOwnProperty.call(S.cache,n)){ S.cache[n]=x.c[n]; S.cacheAt[n]=1; } } }catch(e){} },
+  save(){ clearTimeout(PC.t); PC.t=setTimeout(()=>{ try{ if(S.mode!=='live'||!S.me) return; const k=PC.key(); if(!k) return; const c={};
+    for(const n of Object.keys(S.cache)){ if(!/^admin/.test(n)) c[n]=S.cache[n]; } const j=JSON.stringify({b:window.BUILD,at:Date.now(),c}); if(j.length<2500000) localStorage.setItem(k,j); }catch(e){} },1500); },
+  clear(){ try{ Object.keys(localStorage).filter(k=>k.indexOf('rcg_pc_')===0).forEach(k=>localStorage.removeItem(k)); }catch(e){} } };
 const API={
   async rpc(name,args={}){
     if(NOV&&CAMP_FNS.has(name)&&args.p_campaign==null) args={...args,p_campaign:CAMP};   // Oct 31: November build asks the server for November
@@ -2378,12 +2386,14 @@ const API={
         if(name==='my_quests'&&v&&Array.isArray(v.catalog)&&!S.admin){ let have=0; try{ const N=await API.page('my_numbers'); have=Number(N?.month_sales)||0; }catch(e){}
           if(have<COACH_MIN) v.catalog.forEach(c=>{ if(/_coach$/.test(c.quest_key)&&!c.locked){ c.locked=true; c.lock_sales=true; } }); }   // Oct 29: 1:1 quest locked under $5K this month
         if(name==='my_rewards'&&NOV&&v) onePayout(v);
-        if(g===API.gen){ S.cache[k]=v; S.cacheAt[k]=Date.now(); } return v; }
+        if(g===API.gen){ S.cache[k]=v; S.cacheAt[k]=Date.now(); PC.save(); } return v; }
       finally{ if(API.inflight[k]===p) delete API.inflight[k]; } })();
     API.inflight[k]=p; return p; },
   /* Oct 30 (speed): load what every screen needs at once, in parallel, instead of one call after another */
   WARM:['my_home','my_quests','my_rewards','my_numbers','my_team_goal','my_affiliate_total','my_elite_spot','my_submissions','my_coach_link','my_featured_quest','my_armory','my_leaderboard'],
-  warm(always){ if(!always&&!S.me) return; (S.admin?API.WARM.concat(['admin']):API.WARM).concat(NOV?['my_challenge']:[]).forEach(n=>{ API.page(n).catch(()=>{}); }); if(typeof myIdentity==='function') myIdentity(); },
+  warm(always){ if(!always&&!S.me) return; (S.admin?API.WARM.concat(['admin']):API.WARM).concat(NOV?['my_challenge']:[]).forEach(n=>{ API.page(n).catch(()=>{}); }); if(typeof myIdentity==='function') myIdentity();
+    /* Dec 1 (speed): then quietly fetch the slower pages so they open instantly too */
+    setTimeout(()=>{ if(!S.me&&!always) return; const L=[['my_ads',{p_range:CAMP}],['my_pace',{}]]; if(S.admin) L.push(['admin_team_goal',{}],['admin_pace_board',{p_campaign:CAMP}]); L.forEach(([n,a])=>{ API.page(n,a).catch(()=>{}); }); },1500); },
   TTL:120000,
   bust(){ S.cache={}; S.cacheAt={}; API.inflight={}; API.gen++; if(S.me) setTimeout(()=>API.warm(),0); },
 };
@@ -2714,7 +2724,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
   $('#drawerbg').addEventListener('click',()=>closeDrawer());
   $('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
   const p=parseHash(); S.view=p.view; S.params=p.params;
-  if(S.mode==='live'&&!new URLSearchParams(location.search).get('k')){ try{ const saved=JSON.parse(localStorage.getItem('rcg_session')||'null'); if(saved){ API.warm(true); const r=await API.page('my_home'); if(r?.creator){ S.me={id:r.creator.id,display_name:r.creator.display_name}; S.admin=!!r.is_admin; } } }catch(e){} }
+  if(S.mode==='live'&&!new URLSearchParams(location.search).get('k')){ try{ const saved=JSON.parse(localStorage.getItem('rcg_session')||'null'); if(saved){ PC.load(); API.warm(true); const r=await API.page('my_home'); if(r?.creator){ S.me={id:r.creator.id,display_name:r.creator.display_name}; S.admin=!!r.is_admin; } } }catch(e){} }
   render();
   if(!window.NO_SW&&'serviceWorker' in navigator&&location.protocol==='https:'){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
 });
