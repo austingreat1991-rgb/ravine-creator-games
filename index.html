@@ -2243,7 +2243,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261202-fast1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261202-boot1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -2718,14 +2718,40 @@ function drawChart(el){ const spec=JSON.parse(el.dataset.chart); const W=el.clie
   svg.addEventListener('mouseleave',()=>tip.style.display='none'); }
 
 /* ---- boot */
+function bootLoading(){ const m=document.getElementById('main')||document.body; if(!m) return; const d=document.createElement('div'); d.id='bootload';
+  d.setAttribute('style','position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none');
+  d.innerHTML='<div style="background:rgba(16,25,32,.92);border:1px solid rgba(233,196,106,.35);border-radius:14px;padding:18px 22px;color:#F4E3B5;font:600 15px system-ui,sans-serif;text-align:center">Loading your Creator Games...</div>';
+  document.body.appendChild(d); }
+function bootFail(e){ try{ console.error(e); }catch(_){} const old=document.getElementById('bootload'); if(old) old.remove(); const d=document.createElement('div'); d.id='bootfail';
+  d.setAttribute('style','position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;padding:20px');
+  d.innerHTML='<div style="max-width:420px;background:#101920;border:1px solid rgba(233,196,106,.35);border-radius:14px;padding:20px;color:#F4E3B5;font:15px system-ui,sans-serif;text-align:center"><b>Something did not load right.</b><p style="opacity:.85">Tap reload. If it keeps happening, sign out and open your personal link again.</p><button onclick="location.reload()" style="margin:6px;padding:10px 16px;border-radius:10px;border:0;background:#FF6E20;color:#111;font-weight:700">Reload</button><button onclick="try{Object.keys(localStorage).filter(k=>k.indexOf(\'rcg_pc_\')===0).forEach(k=>localStorage.removeItem(k))}catch(e){};location.reload()" style="margin:6px;padding:10px 16px;border-radius:10px;border:1px solid #F4E3B5;background:transparent;color:#F4E3B5">Clear saved data and reload</button><div style="opacity:.5;font-size:12px;margin-top:8px">'+String((e&&e.message)||e).replace(/[<>&]/g,'').slice(0,140)+'</div></div>';
+  document.body.appendChild(d); }
 window.addEventListener('error',e=>{ const el=document.getElementById('loginerr'); if(el) el.textContent='Script error: '+(e.message||e); });
 window.addEventListener('DOMContentLoaded',async()=>{
   S.mode=window.APP_MODE||'fixture';
   $('#drawerbg').addEventListener('click',()=>closeDrawer());
   $('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
   const p=parseHash(); S.view=p.view; S.params=p.params;
-  if(S.mode==='live'&&!new URLSearchParams(location.search).get('k')){ try{ const saved=JSON.parse(localStorage.getItem('rcg_session')||'null'); if(saved){ PC.load(); API.warm(true); const r=await API.page('my_home'); if(r?.creator){ S.me={id:r.creator.id,display_name:r.creator.display_name}; S.admin=!!r.is_admin; } } }catch(e){} }
-  render();
+  /* Dec 2: never leave a creator on a blank snow screen. Show a loading card right away, wait at most 6s for the
+     home call, render anyway, and fill in when it lands. If render itself throws, show a recover card. */
+  const setMe=r=>{ if(r?.creator){ S.me={id:r.creator.id,display_name:r.creator.display_name}; S.admin=!!r.is_admin; return true; } return false; };
+  const safeRender=()=>Promise.resolve().then(()=>render()).then(()=>{ const b=document.getElementById('bootload'); if(b) b.remove(); }).catch(bootFail);
+  let saved=null;
+  if(S.mode==='live'&&!new URLSearchParams(location.search).get('k')){ try{ saved=JSON.parse(localStorage.getItem('rcg_session')||'null'); }catch(e){} }
+  if(saved){
+    bootLoading();
+    try{ PC.load(); }catch(e){}
+    try{ setMe(S.cache&&S.cache.my_home); }catch(e){}
+    try{ API.warm(true); }catch(e){}
+    const home=API.page('my_home').catch(e=>{ window.__bootErr=e; return null; });
+    const r=await Promise.race([home, new Promise(z=>setTimeout(()=>z('timeout'),6000))]);
+    if(r==='timeout'){
+      const r2=await Promise.race([home, new Promise(z=>setTimeout(()=>z('timeout'),20000))]);
+      if(r2==='timeout'){ bootFail(new Error('Taking too long to connect. Check your signal and reload.')); home.then(x=>{ if(setMe(x)){ ['#bootload','#bootfail'].forEach(q=>{ const f=document.querySelector(q); if(f) f.remove(); }); safeRender(); } }); return; }
+      setMe(r2);
+    } else setMe(r);
+  }
+  safeRender();
   if(!window.NO_SW&&'serviceWorker' in navigator&&location.protocol==='https:'){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
 });
 
