@@ -2243,7 +2243,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261202-boot1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261202-speed1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -2568,9 +2568,17 @@ const LIVE={
     if(!r.ok){ const t=await r.text(); throw new Error('anonymous sign-in is not enabled on this project ('+r.status+'): '+t.slice(0,120)); }
     LIVE.session=await r.json(); localStorage.setItem('rcg_session',JSON.stringify(LIVE.session)); return LIVE.session;
   },
-  async rpc(name,args={}){
+  /* Dec 2 (speed): at most 4 calls in flight per phone, and a call that hits the database timeout is tried once more */
+  _q:[], _n:0,
+  _slot(){ if(LIVE._n<4){ LIVE._n++; return Promise.resolve(); } return new Promise(z=>LIVE._q.push(z)); },
+  _free(){ const z=LIVE._q.shift(); if(z) z(); else LIVE._n--; },
+  async rpc(name,args={},_try=0){
     await LIVE.ensureSession();
-    const r=await fetch(`${LIVE.url}/rest/v1/rpc/${name}`,{method:'POST',headers:LIVE.hdr(),body:JSON.stringify(args)});
+    await LIVE._slot(); let r, retry=false;
+    try{ r=await fetch(`${LIVE.url}/rest/v1/rpc/${name}`,{method:'POST',headers:LIVE.hdr(),body:JSON.stringify(args)});
+      if(!r.ok&&r.status!==404&&_try===0){ const t=await r.clone().text(); retry=/57014|statement timeout/.test(t); } }
+    finally{ LIVE._free(); }
+    if(retry){ await new Promise(z=>setTimeout(z,600+Math.random()*900)); return LIVE.rpc(name,args,1); }
     if(r.status===404){ const e=new Error('backend not set up: app.'+name+' is missing'); e.code='NO_BACKEND'; throw e; }
     if(!r.ok){ const e=new Error((await r.text()).slice(0,200)); e.code=r.status; throw e; }
     const j=await r.json(); return Array.isArray(j)&&j.length===1&&name!=='leaderboard'?j[0]:j;
