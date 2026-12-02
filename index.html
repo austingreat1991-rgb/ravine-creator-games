@@ -2243,7 +2243,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261202-speed1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261202-ranges1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -4223,7 +4223,7 @@ function questEntries(entries){ if(!entries.length) return emptyState('No quest 
 async function openVideo(id){
   const s=await API.page('my_submissions'); let v=(s.videos||[]).find(x=>x.id===id);
   if(!v){ const a=await API.page('my_ads',{p_range:'all'}); const r=(a.rows||[]).find(x=>x.id===id); if(!r) return;
-    const o=await API.page('my_ads',{p_range:'2026-10'}); const ro=(o.rows||[]).find(x=>x.id===id)||{};
+    const o=await API.page('my_ads',{p_range:NOV?CAMP:'2026-10'}); const ro=(o.rows||[]).find(x=>x.id===id)||{};
     v={id:r.id,title:r.title,status:r.status,approved_at:r.approved_at,submitted_at:r.submitted_at,thumb_url:r.thumb_url,media_url:r.media_url,ads:r.ads,spend:r.spend,sales:r.sales,hook_rate:r.hook,hold_rate:r.hold,atc_rate:r.atc,
        oct_spend:ro.spend,oct_sales:ro.sales,oct_hold_rate:ro.hold,oct_atc_rate:ro.atc,ad_only:true}; }
   v={...v,roas:roasOf(v),oct_roas:roasOf(v,'oct_ad_sales','oct_sales','oct_spend')};
@@ -4253,16 +4253,17 @@ async function openVideo(id){
 const ASORTS=[['spend','Spend'],['rev','Trybe sales'],['roas','ROAS'],['hook','Hook rate'],['hold','Hold rate'],['atc','ATC rate']];
 const pct=v=>v==null?'—':(Number(v)<10&&Number(v)>0?Number(v).toFixed(1):Math.round(v))+'%';
 route('analytics',async(p)=>{
-  const AR=NOV?[[CAMP,MONTH_NAME],['all','All time']]:[['2026-10','October'],['all','All time']];   // Nov 4: Analytics opens on the current month; October stays as history
-  let r=p.r||S.ui.arN||AR[0][0]; if(!AR.some(x=>x[0]===r)) r=AR[0][0]; S.ui.arN=r; S.ui.asort=p.s||S.ui.asort||'spend'; saveUI();
-  const cur=NOV&&r===CAMP; if(cur) S.mroas=false; const RO=x=>cur?TROAS(x?.sales,x?.spend):roasOf(x);   // Nov 4: this month's ROAS is Trybe sales ÷ spend
+  const AR=DEC?[['7d','Last 7 days'],['30d','Last 30 days'],[CAMP,MONTH_NAME],['all','All time']]:NOV?[[CAMP,MONTH_NAME],['all','All time']]:[['2026-10','October'],['all','All time']];   // Dec 2: 7 days, 30 days, this month and all time
+  let r=p.r||S.ui.arN||(DEC?CAMP:AR[0][0]); if(!AR.some(x=>x[0]===r)) r=DEC?CAMP:AR[0][0]; S.ui.arN=r; S.ui.asort=p.s||S.ui.asort||'spend'; saveUI();
+  const cur=DEC||(NOV&&r===CAMP); if(cur) S.mroas=false; const RO=x=>cur?TROAS(x?.sales,x?.spend):roasOf(x);   // Nov 4: this month's ROAS is Trybe sales ÷ spend
   const a=await API.page('my_ads',{p_range:r}); const rows=(a.rows||[]).map(x=>({...x,roas:RO(x)})); const agg=a.agg?{...a.agg,roas:RO(a.agg)}:null; const oct=r!=='all';
+  const inLbl=r==='7d'?'in the last 7 days':r==='30d'?'in the last 30 days':'in '+(AR.find(x=>x[0]===r)||[r,''])[1];
   const label=(AR.find(x=>x[0]===r)||[r,'All time'])[1];
   const toggle=`<div class="rtoggle" role="tablist">${AR.map(([k,l])=>`<button role="tab" class="${r===k?'on':''}" onclick="go('analytics',{r:'${k}'})">${l}</button>`).join('')}</div>`;
   const head=ph('Analytics',`Every video of yours with ad spend behind it · ${label}${a.data_through?' · updated '+fmt.dt(a.data_through):''}. <b>Tap any video</b> for its full stat sheet: hook, watch time, CTR, clicks and more, next to your average.`,{eyebrow:'Progress',acts:toggle});
   if(!rows.length){ const c=a.counts||{};
-    return `${head}<div class="stat3" style="margin-top:0"><div class="st"><div class="v">${c.submitted||0}</div><div class="k">Submitted</div></div><div class="st"><div class="v" style="color:var(--gr)">${c.approved||0}</div><div class="k">Approved</div></div><div class="st"><div class="v">0</div><div class="k">Running as ads${oct?' in '+label.slice(0,3):''}</div></div></div>
-    <div class="card" style="margin-top:14px"><h3>${oct?'No ad spend on your videos in '+label+' yet':'None of your videos are running as ads yet'}</h3><p style="margin-top:6px;max-width:680px">${oct?'Spend starts when the brand puts money behind a video. Your approved videos still count for the contest and rewards either way. ':'Your approved videos are safely on Trybe and still count. The brand just has not put spend behind them yet. '}The moment one goes live, its spend, hook rate and return show here.</p>${oct?`<div style="margin-top:12px"><button class="btn gh sm" onclick="go('analytics',{r:'all'})">See all time</button></div>`:''}</div>`; }
+    return `${head}<div class="stat3" style="margin-top:0"><div class="st"><div class="v">${c.submitted||0}</div><div class="k">Submitted</div></div><div class="st"><div class="v" style="color:var(--gr)">${c.approved||0}</div><div class="k">Approved</div></div><div class="st"><div class="v">0</div><div class="k">Running as ads${oct?' '+(r==='7d'?'(7 days)':r==='30d'?'(30 days)':'in '+label.slice(0,3)):''}</div></div></div>
+    <div class="card" style="margin-top:14px"><h3>${oct?'No ad spend on your videos '+inLbl+' yet':'None of your videos are running as ads yet'}</h3><p style="margin-top:6px;max-width:680px">${oct?'Spend starts when the brand puts money behind a video. Your approved videos still count for the contest and rewards either way. ':'Your approved videos are safely on Trybe and still count. The brand just has not put spend behind them yet. '}The moment one goes live, its spend, hook rate and return show here.</p>${oct?`<div style="margin-top:12px"><button class="btn gh sm" onclick="go('analytics',{r:'all'})">See all time</button></div>`:''}</div>`; }
   const key={spend:x=>x.spend||0,roas:x=>x.roas??-1,hook:x=>x.hook??-1,hold:x=>x.hold??-1,atc:x=>x.atc??-1,rev:x=>x.sales||0}[S.ui.asort]||(x=>x.spend||0);
   rows.sort((x,y)=>key(y)-key(x));
   const floor=oct?25:250; const real=rows.filter(x=>x.spend>=floor&&x.roas!=null);
@@ -4355,17 +4356,18 @@ function vsTips(x,me){ if(!x||!me) return []; const T=[]; const lo=(k,f=0.85)=>x
 function vsRetention(x,me){ const P=[['25%','ret25'],['50%','ret50'],['75%','ret75'],['End','ret100']]; if(P.every(([,k])=>x?.[k]==null)) return '';
   return `<div class="vsret">${P.map(([l,k])=>{ const a=clamp(Number(x[k])||0,0,100), b=me?.[k]!=null?clamp(Number(me[k]),0,100):null; return `<div class="rc"><div class="rbar"><i style="height:${a}%"></i>${b!=null?`<b style="bottom:${b}%" title="Your avg ${Math.round(b)}%"></b>`:''}</div><span>${Math.round(a)}%</span><small>${l}</small></div>`; }).join('')}</div>
     <div class="mini" style="margin-top:6px">Share of viewers still watching at each point${x.duration?` of the ${x.duration}s video`:''}. The white line is your average.</div>`; }
-function vsHtml(d,rk,v){ const R=d[rk]||{}, x=R.video, me=R.me, rv=R.ravine; if(x&&Object.prototype.hasOwnProperty.call(x,'ad_sales')) S.mroas=true; const lbl=rk==='month'?MONTH_NAME:'All time';
-  const tabs=`<div class="vstabs" role="tablist">${[['month',MONTH_NAME],['all','All time']].map(([k,t])=>`<button role="tab" aria-selected="${rk===k}" class="${rk===k?'on':''}" onclick="S.ui.vsr='${k}';saveUI();renderVideoStats()">${t}</button>`).join('')}</div>`;
-  if(!x) return `<section><div class="row between"><h3 style="margin:0">📊 Stat sheet</h3>${tabs}</div><div class="note" style="margin-top:10px">No ad stats for this video ${rk==='month'?'in '+MONTH_NAME:'yet'}. Stats show once it has $1 or more in ad spend${rk==='month'?' this month':''}.</div></section>`;
+function vsHtml(d,rk,v){ const R=d[rk]||{}, x=R.video, me=R.me, rv=R.ravine; if(x&&Object.prototype.hasOwnProperty.call(x,'ad_sales')) S.mroas=true; const VSR=DEC?[['d7','7 days'],['d30','30 days'],['month',MONTH_NAME],['all','All time']]:[['month',MONTH_NAME],['all','All time']]; const lbl=(VSR.find(t=>t[0]===rk)||[rk,'All time'])[1].replace(/^(\d+) days$/,'Last $1 days');
+  if(DEC&&x&&x.spend>0) x.roas=Math.round((x.sales||0)/x.spend*100)/100; if(DEC&&me&&me.spend>0) me.roas=Math.round((me.sales||0)/me.spend*100)/100; if(DEC&&rv&&rv.spend>0) rv.roas=Math.round((rv.sales||0)/rv.spend*100)/100; if(DEC) S.mroas=false;
+  const tabs=`<div class="vstabs" role="tablist">${VSR.map(([k,t])=>`<button role="tab" aria-selected="${rk===k}" class="${rk===k?'on':''}" onclick="S.ui.vsr='${k}';saveUI();renderVideoStats()">${t}</button>`).join('')}</div>`;
+  if(!x) return `<section><div class="row between"><h3 style="margin:0">📊 Stat sheet</h3>${tabs}</div><div class="note" style="margin-top:10px">No ad stats for this video ${rk==='month'?'in '+MONTH_NAME:rk==='d7'?'in the last 7 days':rk==='d30'?'in the last 30 days':'yet'}. Stats show once it has $1 or more in ad spend${rk==='all'?'':' in that window'}.</div></section>`;
   const tips=vsTips(x,me);
   return `<section><div class="row between"><h3 style="margin:0">📊 Stat sheet</h3>${tabs}</div>
     <div class="mini" style="margin-top:6px">${lbl} · compared to your average video${me?.n?` (${me.n} with ad spend)`:''}. Green = better than your average, red = worse.</div>
     ${tips.length?`<div class="vstips">${tips.map(t=>`<div>${esc(t)}</div>`).join('')}${typeof KB_COURSE_URL!=='undefined'&&tips.some(t=>!t.startsWith('🔥'))?`<div class="vskb"><a class="btn gh sm" ${openExt(KB_COURSE_URL)}>📚 Learn the fix in Chris's Knowledge Bombs ${ico('ext',12)}</a></div>`:''}</div>`:''}
-    ${VS_GROUPS.filter(([g])=>!g.startsWith('🛒')||(rk==='month'?v.oct_atc_rate:v.atc_rate)!=null).map(([g,rows])=>`<div class="vsgrp"><div class="vsg">${g}</div>${rows.map(([k,label,f,better])=>{ const dl=vsDelta(k,better,x,me);
+    ${VS_GROUPS.filter(([g])=>!g.startsWith('🛒')||(rk==='all'?v.atc_rate:(!DEC&&rk==='month')?v.oct_atc_rate:null)!=null).map(([g,rows])=>`<div class="vsgrp"><div class="vsg">${g}</div>${rows.map(([k,label,f,better])=>{ const dl=vsDelta(k,better,x,me);
       return `<div class="vsrow"><div class="vsl">${esc(k==='roas'?RL():label)}</div><div class="vsv">${vsFmt(k,f,x)}</div><div class="vss">${dl}${me?`<span>Your avg ${vsFmt(k,f,me)}</span>`:''}${rv?`<span>Ravine ${vsFmt(k,f,rv)}</span>`:''}</div></div>`; }).join('')}
-      ${g.startsWith('🛒')&&(rk==='month'?v.oct_atc_rate:v.atc_rate)!=null?`<div class="vsrow"><div class="vsl">Add-to-cart rate</div><div class="vsv">${pct(rk==='month'?v.oct_atc_rate:v.atc_rate)}</div><div class="vss"><span>Adds to cart ÷ landing page views</span></div></div>`:''}
-      ${g.startsWith('👀')?vsRetention(x,me):''}${g.startsWith('👀')&&(rk==='month'?v.oct_hold_rate:v.hold_rate)!=null?`<div class="vsrow"><div class="vsl">Hold rate</div><div class="vsv">${pct(rk==='month'?v.oct_hold_rate:v.hold_rate)}</div><div class="vss"><span>ThruPlays ÷ 3-second plays</span></div></div>`:''}</div>`).join('')}
+      ${g.startsWith('🛒')&&(rk==='all'?v.atc_rate:(!DEC&&rk==='month')?v.oct_atc_rate:null)!=null?`<div class="vsrow"><div class="vsl">Add-to-cart rate</div><div class="vsv">${pct(rk==='all'?v.atc_rate:(!DEC&&rk==='month')?v.oct_atc_rate:null)}</div><div class="vss"><span>Adds to cart ÷ landing page views</span></div></div>`:''}
+      ${g.startsWith('👀')?vsRetention(x,me):''}${g.startsWith('👀')&&(rk==='all'?v.hold_rate:(!DEC&&rk==='month')?v.oct_hold_rate:null)!=null?`<div class="vsrow"><div class="vsl">Hold rate</div><div class="vsv">${pct(rk==='all'?v.hold_rate:(!DEC&&rk==='month')?v.oct_hold_rate:null)}</div><div class="vss"><span>ThruPlays ÷ 3-second plays</span></div></div>`:''}</div>`).join('')}
     <div class="mini" style="margin-top:10px">Sales are Trybe-attributed, the same numbers you are paid on. ${RDEF()} Hold rate and add-to-cart rate come from Meta. Stats from ${esc(fmt.dt(d.data_through)||'the last update')}.</div></section>`; }
 const VSC={};
 async function loadVideoStats(id,v){ const box=$('#vstats'); if(!box) return;
@@ -4373,8 +4375,8 @@ async function loadVideoStats(id,v){ const box=$('#vstats'); if(!box) return;
     VSC.cur={id,v,d}; renderVideoStats(); }
   catch(e){ box.innerHTML=''; } }
 function renderVideoStats(){ const box=$('#vstats'); const c=VSC.cur; if(!box||!c) return;
-  let rk=S.ui.vsr||'month'; if(!c.d[rk]?.video&&c.d[rk==='month'?'all':'month']?.video&&!S.ui.vsr) rk=rk==='month'?'all':'month';
-  box.innerHTML=vsHtml(c.d,rk,c.v); const old=$('#oldnums'); if(old) old.hidden=!!(c.d.all?.video||c.d.month?.video); }
+  let rk=S.ui.vsr||'month'; if(!(rk in c.d)) rk='month'; if(!c.d[rk]?.video&&!S.ui.vsr){ const alt=['month','d30','all'].find(k=>c.d[k]?.video); if(alt) rk=alt; }
+  box.innerHTML=vsHtml(c.d,rk,c.v); const old=$('#oldnums'); if(old) old.hidden=!!(c.d.all?.video||c.d.month?.video||c.d.d30?.video); }
 
 /* ================= November challenge (Austin, Oct 31) =================
    Prize ladder on Trybe GMV from videos posted in November, resubmits included (server wrapper since Nov 7; no stacking, final GMV Dec 1), and the $25,000 bonus pool
