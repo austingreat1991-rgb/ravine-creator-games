@@ -2227,6 +2227,63 @@ html.xmas .snowtog{display:flex}
 .aff2 .aff2-next{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0}
 .aff2 .aff2-next b{font-size:20px;color:var(--gold)}
 @media (max-width:560px){.aff2 .aff2-next{align-items:flex-start;text-align:left}}
+/* Dec 5: Accountability groups */
+.acc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.acc.one{grid-template-columns:minmax(0,1fr)}
+@media (max-width:860px){.acc{grid-template-columns:minmax(0,1fr)}}
+.acc-list{display:flex;flex-direction:column;gap:8px}
+.acc-gi{display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;padding:12px 14px;border-radius:var(--r);background:var(--sf);border:1px solid var(--ln);color:var(--tx)}
+.acc-gi:hover{background:var(--sf2)}
+.acc-gi.on{border-color:var(--o);background:var(--o-soft)}
+.acc-gi .t{display:flex;align-items:center;gap:8px;font-weight:800}
+.acc-gi .t .n{margin-left:auto;background:var(--o);color:var(--o-ink);font-size:11px;font-weight:800;border-radius:99px;padding:1px 7px}
+.acc-gi small{color:var(--tx3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-room{display:flex;flex-direction:column;gap:12px;min-width:0}
+.acc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.acc-head h2{font:800 24px/1.1 var(--disp);margin:0}
+.acc-avs{display:flex}
+.acc-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--sf3);color:var(--tx);border:2px solid var(--bg);margin-left:-6px}
+.acc-av:first-child{margin-left:0}
+.acc-av.adm{background:var(--o);color:var(--o-ink)}
+.acc-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.acc-st{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;min-width:0}
+.acc-st.me{border-color:rgba(255,110,32,.45)}
+.acc-st b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-st .nums{display:flex;gap:14px;margin-top:6px;flex-wrap:wrap}
+.acc-st .nums div{display:flex;flex-direction:column}
+.acc-st .nums span{font:800 20px/1.1 var(--disp);color:var(--tx)}
+.acc-st .nums small{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px}
+.acc-st .nums .g span{color:var(--gold)}
+.acc-chat{background:var(--bg2);border:1px solid var(--ln);border-radius:var(--r);display:flex;flex-direction:column;min-height:420px;max-height:70vh}
+.acc-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.acc-day{align-self:center;font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin:6px 0}
+.acc-m{display:flex;flex-direction:column;max-width:78%;align-self:flex-start;gap:3px}
+.acc-m.mine{align-self:flex-end;align-items:flex-end}
+.acc-m .who{font-size:12px;color:var(--tx3);font-weight:700}
+.acc-m .who.adm{color:var(--o2)}
+.acc-b{background:var(--sf2);border-radius:14px 14px 14px 4px;padding:9px 13px;white-space:pre-wrap;word-break:break-word;color:var(--tx)}
+.acc-m.mine .acc-b{background:var(--o);color:var(--o-ink);border-radius:14px 14px 4px 14px}
+.acc-m.adm:not(.mine) .acc-b{background:var(--o-soft);border:1px solid rgba(255,110,32,.35)}
+.acc-img{display:block;max-width:260px;max-height:320px;border-radius:12px;background:var(--sf3);min-width:120px;min-height:90px;object-fit:cover}
+.acc-m time{font-size:11px;color:var(--tx4)}
+.acc-m .del{font-size:11px;color:var(--tx4);background:none;border:0;padding:0;cursor:pointer}
+.acc-m .del:hover{color:var(--bad)}
+.acc-comp{border-top:1px solid var(--ln);padding:10px;display:flex;gap:8px;align-items:flex-end}
+.acc-comp textarea{resize:none;min-height:44px;max-height:140px;border-radius:12px}
+.acc-comp .ph{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid var(--ln2);cursor:pointer;color:var(--tx2);font-size:20px;padding:0;margin:0}
+.acc-comp .ph:hover{background:var(--sf2)}
+.acc-comp .ph.pending{opacity:.5}
+.acc-comp .btn{min-height:44px}
+.acc-prev{display:flex;align-items:center;gap:8px;padding:8px 10px 0}
+.acc-prev img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.acc-empty{margin:auto;text-align:center;color:var(--tx3);padding:30px 10px}
+.acc-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:var(--r);border:1px solid var(--ln2);background:var(--sf)}
+.acc-banner.off{border-color:rgba(255,176,32,.45);background:var(--warn-soft)}
+.acc-banner .grow{flex:1;min-width:200px}
+.acc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;max-height:46vh;overflow:auto;padding:2px}
+.acc-pick label{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--ln);border-radius:9px;font-size:14px;cursor:pointer}
+.acc-pick label.taken{opacity:.55}
+.acc-pick input{width:auto}
 </style>
 </head>
 <body>
@@ -2247,7 +2304,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261202-picker1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261205-groups1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -2347,7 +2404,7 @@ const S={
   ui:(()=>{ try{ return JSON.parse(sessionStorage.getItem('rcg_ui')||'{}'); }catch(e){ return {}; } })(),
 };
 function saveUI(){ try{ sessionStorage.setItem('rcg_ui',JSON.stringify(S.ui)); }catch(e){} }
-function clearPrivate(){ S.coach=null; S.camoSynced=false; try{ localStorage.removeItem('rcg_camo_v1'); }catch(e){} if(typeof paintCamo==='function') paintCamo(''); S.cache={}; S.cacheAt={}; PC.clear(); API.inflight={}; API.gen++; S.me=null; S.admin=false; S.ui={}; try{ sessionStorage.removeItem('rcg_ui'); }catch(e){} }
+function clearPrivate(){ S.coach=null; S.camoSynced=false; try{ localStorage.removeItem('rcg_camo_v1'); }catch(e){} if(typeof paintCamo==='function') paintCamo(''); S.cache={}; S.cacheAt={}; PC.clear(); API.inflight={}; API.gen++; S.me=null; S.admin=false; S.accVis=undefined; S.ui={}; try{ sessionStorage.removeItem('rcg_ui'); }catch(e){} }
 
 /* Oct 31: which month the app runs. The November build sets window.CAMP='2026-11'; everything month-specific reads these. */
 const CAMP=window.CAMP||'2026-10', NOV=CAMP>='2026-11', DEC=CAMP>='2026-12';
@@ -2453,6 +2510,7 @@ const FX={
       case 'request_claim': return FX.claim(m,a);
       case 'admin': return d(FX.data.admin);
       case 'approve_quest': case 'return_quest': case 'reject_quest': return FX.adminDecide(name,a);
+      case 'acc_my': return {visible:false,admin:FX.who==='admin',me:null,groups:[]};
       default: throw new Error('fixture: unknown rpc '+name);
     }
   },
@@ -2606,6 +2664,7 @@ const NAV=[
  ['Create',[['library','Angle Library','grid'],['spy','Spyboard','eye'],['broll','B-roll','film']]],
  ['Progress',[['quests','Quests','target'],['rewards','Rewards','gift'],['armory','Armory','shield'],['submissions','My submissions','check'],['analytics','Analytics','chart'],['links','Snowball Affiliate Dashboard','link']]],
  ['Compete',[['leaderboard','Leaderboard','star'],['compete',NOV?MONTH_NAME+' challenge':'October competition','trophy'],['pace','My pace','gauge']]],
+ ['Team',[['groups','Accountability group','user']]],
  ['Profile',[['profile','My profile','user']]],
  ['Admin',[['admin','Review queue','check'],['admin_pace','Elite cut line','gauge'],...(DEC?[]:[['admin_contest','Contest & imports','gear']]),['admin_rewards',NOV?'Rewards & payouts':'Rewards & claims','gift']]],
 ];
@@ -2640,12 +2699,14 @@ function renderShell(){
   if(!S.coach&&!S.coachLoading){ S.coachLoading=true; loadCoachGate().finally(()=>{ S.coachLoading=false; }); }   // 1:1 gate
   if(!S.camoSynced&&typeof syncCamo==='function'){ S.camoSynced=true; paintCamo(savedCamo()); syncCamo().catch(()=>{}); }   // Armory camo: paint the saved one now, then confirm with the server
   const pips=admin?(S.pips||{}):{};
-  const navHtml=NAV.filter(g=>g[0]!=='Admin'||admin).map(g=>`<div class="ngrp"><div class="nlbl">${g[0]}</div>${g[1].map(n=>isSoon(n[0])?`<button class="nitm soon" aria-disabled="true" onclick="soonTap()">${ico(n[2])}<span>${esc(n[1])}</span><span class="soontag">Soon</span></button>`:`<button class="nitm ${S.view===n[0]?'on':''}" onclick="go('${n[0]}')">${ico(n[2])}<span>${esc(n[1])}</span>${pips[n[0]]?`<span class="pip">${pips[n[0]]}</span>`:''}</button>`).join('')}</div>`).join('');
+  const NAVV=NAV.filter(g=>g[0]!=='Admin'||admin).map(g=>[g[0],g[1].filter(n=>n[0]!=='groups'||accVisible())]).filter(g=>g[1].length);
+  if(S.accVis===undefined&&!S.accLoading&&c){ S.accLoading=true; accLoadVis().finally(()=>{ S.accLoading=false; }); }
+  const navHtml=NAVV.map(g=>`<div class="ngrp"><div class="nlbl">${g[0]}</div>${g[1].map(n=>isSoon(n[0])?`<button class="nitm soon" aria-disabled="true" onclick="soonTap()">${ico(n[2])}<span>${esc(n[1])}</span><span class="soontag">Soon</span></button>`:`<button class="nitm ${S.view===n[0]?'on':''}" onclick="go('${n[0]}')">${ico(n[2])}<span>${esc(n[1])}</span>${pips[n[0]]?`<span class="pip">${pips[n[0]]}</span>`:''}</button>`).join('')}</div>`).join('');
   $('#nav').innerHTML=navHtml+bookCta('bk-side');
   $('#who').innerHTML=`<span class="who-av" aria-hidden="true">${esc(initials(c?.display_name||''))}</span><b>${esc(c?.display_name||'')}</b><span>${admin?'Admin':'Creator'} · <a href="#" onclick="logout();return false">Switch account</a></span>`;
   { const ts=$('#tb-season'); if(ts) ts.textContent=MONTH_NAME+' season'; const th=$('#tb-half'); if(th){ const q=S.cache['my_quests{}']; const pn=q&&(q.periods||[]).find(x=>x.key===q.period_now); th.hidden=!pn; if(pn){ th.textContent=pn.label; th.title='Quest XP and cash tiers run in this half. Leaderboard and My Pace run the full month.'; } } const tm=$('#tb-me'); if(tm){ tm.hidden=false; tm.textContent=initials(c?.display_name||''); } }
   $('#mobbar').innerHTML=MOB.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="${n[0]==='more'?'openSheet()':`go('${n[0]}')`}">${ico(n[2],20)}<span>${n[1]}</span></button>`).join('');
-  $('#sheet .inner').innerHTML=`<div class="row between" style="margin-bottom:8px"><b>All pages</b><button class="btn gh sm" onclick="closeSheet()">Close</button></div>`+bookCta('sheet')+NAV.filter(g=>g[0]!=='Admin'||admin).map(g=>`<div class="nlbl">${g[0]}</div>${g[1].map(n=>isSoon(n[0])?`<button class="nitm soon" aria-disabled="true" onclick="soonTap()">${ico(n[2])}<span>${esc(n[1])}</span><span class="soontag">Soon</span></button>`:`<button class="nitm" onclick="closeSheet();go('${n[0]}')">${ico(n[2])}<span>${esc(n[1])}</span></button>`).join('')}`).join('')+`<div class="hr"></div><button class="nitm" onclick="logout()">${ico('x')}<span>Switch account</span></button>`;
+  $('#sheet .inner').innerHTML=`<div class="row between" style="margin-bottom:8px"><b>All pages</b><button class="btn gh sm" onclick="closeSheet()">Close</button></div>`+bookCta('sheet')+NAVV.map(g=>`<div class="nlbl">${g[0]}</div>${g[1].map(n=>isSoon(n[0])?`<button class="nitm soon" aria-disabled="true" onclick="soonTap()">${ico(n[2])}<span>${esc(n[1])}</span><span class="soontag">Soon</span></button>`:`<button class="nitm" onclick="closeSheet();go('${n[0]}')">${ico(n[2])}<span>${esc(n[1])}</span></button>`).join('')}`).join('')+`<div class="hr"></div><button class="nitm" onclick="logout()">${ico('x')}<span>Switch account</span></button>`;
   $('#modebadge').textContent=S.mode==='fixture'?'Preview · fixture data · nothing is saved':window.PREVIEW?'Redesign preview · your real account':'Live';
   $('#modebadge').className='mode'+(S.mode==='fixture'||window.PREVIEW?' fx':'');
 }
@@ -4991,6 +5052,123 @@ route('links',async()=>{
     <p class="mini" style="margin-top:16px">Affiliate sales are separate from Trybe. They don't count toward your Trybe numbers or the ${MONTH_NAME} challenge.</p>
   </div>`;
 });
+/* ---- Dec 5 (Austin): Accountability groups. Small private group chats with photos. Austin sees and posts in every group.
+   Hidden from creators until he switches it on (app.acc_admin_visible). Creators see their own sales and everyone's video counts;
+   other members' sales are admin only. */
+const ACC_BUCKET='acc-chat';
+const ACC={gid:null,msgs:[],last:null,timer:null,img:null,busy:false,signed:{}};
+const accVisible=()=>S.admin||S.accVis===true;
+async function accLoadVis(){ try{ const r=await API.page('acc_my'); const v=!!(r&&r.visible); if(v!==S.accVis){ S.accVis=v; renderShell(); } }catch(e){ S.accVis=false; } }
+const accTime=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ});
+const accDay=t=>{ const d=new Date(t), n=new Date(); const k=x=>x.toLocaleDateString('en-US',{timeZone:TZ}); if(k(d)===k(n)) return 'Today'; const y=new Date(n-864e5); if(k(d)===k(y)) return 'Yesterday'; return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:TZ}); };
+const accAgo=t=>{ if(!t) return ''; const s=(Date.now()-new Date(t))/1e3; if(s<60) return 'now'; if(s<3600) return Math.floor(s/60)+'m'; if(s<86400) return Math.floor(s/3600)+'h'; return Math.floor(s/86400)+'d'; };
+
+function accStatCard(m,me){ const st=m.stats||{}; const mine=m.id===me; const money=st.trybe_sales!==undefined;
+  return `<div class="acc-st ${mine?'me':''}"><b>${esc(m.name)}${mine?' (you)':''}</b><div class="nums">
+    <div><span>${fmt.int(st.videos||0)}</span><small>Videos</small></div><div><span>${fmt.int(st.approved||0)}</span><small>Approved</small></div>
+    ${money?`<div class="g"><span>${fmt.usd(st.trybe_sales||0)}</span><small>Trybe sales</small></div><div class="g"><span>${fmt.usd(st.aff_sales||0)}</span><small>Affiliate</small></div>`:''}</div></div>`; }
+
+route('groups',async(p)=>{
+  clearInterval(ACC.timer);
+  const R=await API.page('acc_my',{},{force:true}); S.accVis=!!R.visible;
+  const G=R.groups||[]; const admin=!!R.admin;
+  if(!admin&&!R.visible) return `<div class="empty"><div class="ill">${art('empty')}</div><h3>Accountability groups are coming soon</h3><p>Austin is setting them up now.</p></div>`;
+  const banner=admin?`<div class="acc-banner ${R.visible?'':'off'}"><div class="grow"><b>${R.visible?'Creators can see this tab':'Hidden from creators'}</b><div class="mini">${R.visible?'Creators in a group see their group here.':'Only you can see this tab right now. Set up groups first, then turn it on.'}</div></div>
+    <button class="btn ${R.visible?'gh':''} sm" onclick="accSetVisible(${!R.visible})">${R.visible?'Hide from creators':'Show to creators'}</button>
+    <button class="btn soft sm" onclick="accEdit()">${ico('user',16)} New group</button></div>`:'';
+  const head=ph('Accountability group',admin?'Every group\'s chat in one place. You can read and post in all of them.':'Your crew. Check in, share ideas, post your wins and keep each other moving.',{eyebrow:'Team'});
+  if(!G.length) return `${head}<div class="stack">${banner}<div class="empty"><div class="ill">${art('empty')}</div><h3>${admin?'No groups yet':'You are not in a group yet'}</h3><p>${admin?'Tap New group to make the first one and pick who is in it.':'Austin is putting the groups together. Your group will show up here.'}</p>${admin?`<div style="margin-top:14px"><button class="btn" onclick="accEdit()">New group</button></div>`:''}</div></div>`;
+  const pick=(p&&p.g&&G.find(g=>g.id===p.g))||G.find(g=>g.id===ACC.gid)||G[0]; ACC.gid=pick.id;
+  const list=G.length>1||admin?`<div class="acc-list">${G.map(g=>`<button class="acc-gi ${g.id===pick.id?'on':''}" onclick="go('groups',{g:'${g.id}'})"><span class="t">${esc(g.name)}${g.unread?`<span class="n">${g.unread}</span>`:''}</span><small>${(g.members||[]).length} member${(g.members||[]).length===1?'':'s'}${g.last?` · ${esc(g.last.who||'')}: ${esc(g.last.text)} · ${accAgo(g.last.at)}`:' · no messages yet'}</small></button>`).join('')}</div>`:'';
+  const M=pick.members||[]; const tv=M.reduce((a,m)=>a+((m.stats||{}).videos||0),0);
+  const room=`<div class="acc-room">
+    <div class="acc-head"><h2>${esc(pick.name)}</h2><div class="acc-avs">${M.map(m=>`<span class="acc-av" title="${esc(m.name)}">${esc(initials(m.name))}</span>`).join('')}<span class="acc-av adm" title="Austin">AM</span></div>
+      <span class="mini">${M.length} member${M.length===1?'':'s'} + Austin · ${fmt.int(tv)} videos as a group this month</span>
+      ${admin?`<button class="btn gh sm" style="margin-left:auto" onclick="accEdit('${pick.id}')">${ico('gear',14)} Edit group</button>`:''}</div>
+    ${M.length?`<div class="acc-stats">${M.map(m=>accStatCard(m,R.me)).join('')}</div>`:''}
+    <div class="mini">${MONTH_NAME} numbers.${admin?' You see everyone\'s sales. Creators only see their own sales and everyone\'s video counts.':' You see your own sales. Everyone sees video counts.'}</div>
+    <div class="acc-chat"><div class="acc-msgs" id="accmsgs"><div class="acc-empty">Loading the chat...</div></div>
+      <div id="accprev"></div>
+      <div class="acc-comp">
+        <label class="ph" title="Add a photo" aria-label="Add a photo">📷<input type="file" accept="image/*" hidden onchange="accPickImg(event)"></label>
+        <textarea id="acctx" rows="1" maxlength="2000" placeholder="Message ${esc(pick.name)}" oninput="this.style.height='auto';this.style.height=Math.min(140,this.scrollHeight)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>700){event.preventDefault();accSend()}"></textarea>
+        <button class="btn" id="accsend" onclick="accSend()">Send</button></div></div></div>`;
+  ACC.msgs=[]; ACC.last=null; ACC.img=null;
+  setTimeout(()=>{ accFetch(true); ACC.timer=setInterval(()=>{ if(S.view!=='groups'||document.hidden){ if(S.view!=='groups') clearInterval(ACC.timer); return; } accFetch(false); },7000); },0);
+  return `${head}<div class="stack">${banner}<div class="acc ${list?'':'one'}">${list}${room}</div></div>`;
+});
+
+async function accFetch(first){ const gid=ACC.gid; if(!gid) return;
+  try{ const L=await API.rpc('acc_messages_list',{p_group:gid,p_after:first?null:ACC.last}); if(gid!==ACC.gid) return;
+    const arr=Array.isArray(L)?L:(L?[L]:[]); if(first) ACC.msgs=arr; else { const have=new Set(ACC.msgs.map(m=>m.id)); arr.forEach(m=>{ if(!have.has(m.id)) ACC.msgs.push(m); }); }
+    if(ACC.msgs.length) ACC.last=ACC.msgs[ACC.msgs.length-1].at;
+    if(first||arr.length) accPaint(); }
+  catch(e){ const box=$('#accmsgs'); if(box&&first) box.innerHTML=`<div class="acc-empty">${esc(/not in this group/.test(e.message)?'You are not in this group.':'The chat did not load. '+e.message)}</div>`; } }
+
+async function accSign(paths){ const need=paths.filter(p=>p&&!ACC.signed[p]); if(!need.length||S.mode!=='live') return;
+  try{ await LIVE.ensureSession(); const r=await fetch(`${LIVE.url}/storage/v1/object/sign/${ACC_BUCKET}`,{method:'POST',headers:{'apikey':LIVE.key,'Authorization':'Bearer '+LIVE.session.access_token,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600,paths:need})});
+    if(!r.ok) return; const j=await r.json(); (Array.isArray(j)?j:[]).forEach(x=>{ if(x.path&&x.signedURL) ACC.signed[x.path]=LIVE.url+'/storage/v1'+x.signedURL; }); }catch(e){} }
+
+async function accPaint(){ const box=$('#accmsgs'); if(!box) return; const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+  await accSign(ACC.msgs.map(m=>m.image));
+  if(!ACC.msgs.length){ box.innerHTML=`<div class="acc-empty"><b>No messages yet.</b><br>Say hi, share what you're filming this week, or drop a screenshot of a win.</div>`; return; }
+  let day='', h='';
+  ACC.msgs.forEach(m=>{ const d=accDay(m.at); if(d!==day){ day=d; h+=`<div class="acc-day">${esc(d)}</div>`; }
+    const src=m.image?(ACC.signed[m.image]||ACC.local?.[m.image]||''):'';
+    h+=`<div class="acc-m ${m.mine?'mine':''} ${m.admin?'adm':''}">${m.mine?'':`<span class="who ${m.admin?'adm':''}">${esc(m.who||'')}${m.admin?' · Coach':''}</span>`}
+      ${m.image?`<a href="${esc(src)}" target="_blank" rel="noopener noreferrer"><img class="acc-img" alt="Photo from ${esc(m.who||'')}" ${src?`src="${esc(src)}"`:''} loading="lazy"></a>`:''}
+      ${m.body?`<div class="acc-b">${esc(m.body)}</div>`:''}
+      <span class="row" style="gap:8px"><time>${accTime(m.at)}</time>${m.mine||S.admin?`<button class="del" onclick="accDel('${m.id}')">Delete</button>`:''}</span></div>`; });
+  box.innerHTML=h; if(atBottom||!box.dataset.once){ box.scrollTop=box.scrollHeight; box.dataset.once='1'; }
+  box.querySelectorAll('img.acc-img').forEach(im=>im.addEventListener('load',()=>{ if(box.scrollHeight-box.scrollTop-box.clientHeight<400) box.scrollTop=box.scrollHeight; },{once:true})); }
+
+async function accPickImg(ev){ const inp=ev.target; const file=inp.files&&inp.files[0]; inp.value=''; if(!file) return;
+  try{ const blob=await shrinkImage(file); ACC.img=blob; const u=URL.createObjectURL(blob);
+    $('#accprev').innerHTML=`<div class="acc-prev"><img src="${u}" alt="Photo to send"><span class="mini">Photo ready. Add a message or just tap Send.</span><button class="btn gh sm" onclick="ACC.img=null;$('#accprev').innerHTML=''">Remove</button></div>`; $('#acctx')?.focus(); }
+  catch(e){ toast(e.message,'bad'); } }
+
+async function accUpload(blob,gid){ const path=`${gid}/${uid()}.jpg`;
+  if(S.mode==='fixture') return path;
+  await LIVE.ensureSession();
+  const r=await fetch(`${LIVE.url}/storage/v1/object/${ACC_BUCKET}/${path}`,{method:'POST',headers:{'apikey':LIVE.key,'Authorization':'Bearer '+LIVE.session.access_token,'Content-Type':blob.type||'image/jpeg','x-upsert':'false'},body:blob});
+  if(!r.ok){ const t=(await r.text()).slice(0,200); if(r.status===413||/too large|maximum/i.test(t)) throw new Error('That photo is too big. Try a smaller one.'); throw new Error('The photo did not upload ('+r.status+'). Try again.'); }
+  return path; }
+
+async function accSend(){ if(ACC.busy) return; const tx=$('#acctx'); const body=(tx?.value||'').trim(); if(!body&&!ACC.img) return;
+  const b=$('#accsend'); ACC.busy=true; b?.classList.add('pending'); const gid=ACC.gid;
+  try{ let path=null; if(ACC.img){ path=await accUpload(ACC.img,gid); (ACC.local=ACC.local||{})[path]=URL.createObjectURL(ACC.img); }
+    const r=await API.rpc('acc_send',{p_group:gid,p_body:body||null,p_image:path,p_request_id:uid()});
+    if(r&&r.ok===false){ toast(r.why||'Not sent','bad'); return; }
+    tx.value=''; tx.style.height='auto'; ACC.img=null; $('#accprev').innerHTML=''; await accFetch(false); const box=$('#accmsgs'); if(box) box.scrollTop=box.scrollHeight; }
+  catch(e){ toast(e.message||'Not sent','bad'); }
+  finally{ ACC.busy=false; b?.classList.remove('pending'); } }
+
+async function accDel(id){ try{ const r=await API.rpc('acc_delete',{p_id:id}); if(r&&r.ok){ ACC.msgs=ACC.msgs.filter(m=>m.id!==id); accPaint(); toast('Deleted'); } else toast('Could not delete that','bad'); }catch(e){ toast(e.message,'bad'); } }
+
+async function accSetVisible(on){ try{ const r=await API.rpc('acc_admin_visible',{p_on:on}); if(r&&r.ok){ S.accVis=on; API.bust(); toast(on?'Creators can now see Accountability group':'Hidden from creators','good'); render(); } }catch(e){ toast(e.message,'bad'); } }
+
+async function accEdit(id){ let A; try{ A=await API.rpc('acc_admin'); }catch(e){ toast(e.message,'bad'); return; }
+  const g=id?(A.groups||[]).find(x=>x.id===id):null; const inG=new Set((g?.members||[]).map(m=>m.id));
+  const R=(A.roster||[]).slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  const gname=x=>{ const f=(A.groups||[]).find(y=>y.id===x); return f?f.name:''; };
+  openDrawer(`<h2>${g?'Edit group':'New group'}</h2>
+    <section><h3>Group name</h3><input id="accname" maxlength="60" value="${esc(g?.name||'')}" placeholder="Example: Group 1, The Early Birds"></section>
+    <section><h3>Members <span class="mini" id="acccount"></span></h3><input id="accq" placeholder="Search creators" oninput="accFilter()" style="margin-bottom:8px">
+      <div class="acc-pick" id="accpick">${R.map(c=>{ const other=c.group&&c.group!==id; return `<label class="${other?'taken':''}" data-n="${esc((c.name||'').toLowerCase())}"><input type="checkbox" value="${c.id}" ${inG.has(c.id)?'checked':''} onchange="accCount()"><span>${esc(c.name)}${other?` <small class="mini">· in ${esc(gname(c.group))}</small>`:''}</span></label>`; }).join('')}</div>
+      <p class="mini" style="margin-top:6px">Faded names are already in another group. Ticking them adds them here too.</p></section>
+    <div class="row" style="margin-top:6px"><button class="btn" id="accsave" onclick="accSave(${id?`'${id}'`:'null'})">${g?'Save group':'Create group'}</button>${g?`<button class="btn danger" onclick="accArchive('${id}')">Delete group</button>`:''}</div>
+    <p class="mini" id="accerr" style="color:var(--bad)"></p>`); accCount(); }
+function accFilter(){ const q=($('#accq')?.value||'').toLowerCase().trim(); $$('#accpick label').forEach(l=>{ l.hidden=!!q&&!l.dataset.n.includes(q); }); }
+function accCount(){ const n=$$('#accpick input:checked').length; const c=$('#acccount'); if(c) c.textContent=`· ${n} picked`; }
+async function accSave(id){ const name=($('#accname')?.value||'').trim(); const mem=$$('#accpick input:checked').map(i=>i.value);
+  if(!name){ $('#accerr').textContent='Give the group a name.'; return; }
+  const b=$('#accsave'); b.classList.add('pending'); b.disabled=true;
+  try{ const r=await API.rpc('acc_admin_save',{p_id:id,p_name:name,p_members:mem}); if(!r.ok){ $('#accerr').textContent=r.why||'Not saved'; return; }
+    API.bust(); closeDrawer(true); toast(id?'Group saved':'Group created','good'); go('groups',{g:r.id}); }
+  catch(e){ $('#accerr').textContent=e.message; } finally{ b.classList.remove('pending'); b.disabled=false; } }
+async function accArchive(id){ const b=event?.target; if(b&&!b.dataset.sure){ b.dataset.sure='1'; b.textContent='Tap again to delete'; return; }
+  try{ const r=await API.rpc('acc_admin_archive',{p_id:id}); if(r.ok){ API.bust(); closeDrawer(true); ACC.gid=null; toast('Group deleted'); go('groups'); } }catch(e){ toast(e.message,'bad'); } }
+
 /* old My links page, no longer reachable */
 route('links_old',async()=>{  let L=null; try{ L=await API.page('my_links'); }catch(e){ if(e.code!=='NO_BACKEND') throw e; }
   if(!(L&&L.linked)){ const P=L&&L.program; L=lkSample(); if(P) Object.entries(P).forEach(([k,v])=>{ if(v!=null&&v!=='') L.program[k]=v; }); }
