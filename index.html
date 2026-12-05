@@ -2246,6 +2246,7 @@ html.xmas .snowtog{display:flex}
 .acc-av:first-child{margin-left:0}
 .acc-av.adm{background:var(--o);color:var(--o-ink)}
 .acc-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+@media (max-width:560px){.acc-stats{grid-template-columns:1fr 1fr;gap:8px}.acc-st{padding:10px}.acc-st .nums{gap:10px}.acc-st .nums span{font-size:17px}.acc-chat{max-height:none;min-height:60vh}}
 .acc-st{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;min-width:0}
 .acc-st.me{border-color:rgba(255,110,32,.45)}
 .acc-st b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2259,8 +2260,8 @@ html.xmas .snowtog{display:flex}
 .acc-day{align-self:center;font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin:6px 0}
 .acc-m{display:flex;flex-direction:column;max-width:78%;align-self:flex-start;gap:3px}
 .acc-m.mine{align-self:flex-end;align-items:flex-end}
-.acc-m .who{font-size:12px;color:var(--tx3);font-weight:700}
-.acc-m .who.adm{color:var(--o2)}
+.acc-m .acc-who{font-size:12px;color:var(--tx3);font-weight:700}
+.acc-m .acc-who.adm{color:var(--o2)}
 .acc-b{background:var(--sf2);border-radius:14px 14px 14px 4px;padding:9px 13px;white-space:pre-wrap;word-break:break-word;color:var(--tx)}
 .acc-m.mine .acc-b{background:var(--o);color:var(--o-ink);border-radius:14px 14px 4px 14px}
 .acc-m.adm:not(.mine) .acc-b{background:var(--o-soft);border:1px solid rgba(255,110,32,.35)}
@@ -2270,9 +2271,9 @@ html.xmas .snowtog{display:flex}
 .acc-m .del:hover{color:var(--bad)}
 .acc-comp{border-top:1px solid var(--ln);padding:10px;display:flex;gap:8px;align-items:flex-end}
 .acc-comp textarea{resize:none;min-height:44px;max-height:140px;border-radius:12px}
-.acc-comp .ph{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid var(--ln2);cursor:pointer;color:var(--tx2);font-size:20px;padding:0;margin:0}
-.acc-comp .ph:hover{background:var(--sf2)}
-.acc-comp .ph.pending{opacity:.5}
+.acc-comp .acc-ph{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid var(--ln2);cursor:pointer;color:var(--tx2);font-size:20px;padding:0;margin:0}
+.acc-comp .acc-ph:hover{background:var(--sf2)}
+.acc-comp .acc-ph.pending{opacity:.5}
 .acc-comp .btn{min-height:44px}
 .acc-prev{display:flex;align-items:center;gap:8px;padding:8px 10px 0}
 .acc-prev img{width:56px;height:56px;object-fit:cover;border-radius:8px}
@@ -2304,7 +2305,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261205-groups1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261205-groups2";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -5090,7 +5091,7 @@ route('groups',async(p)=>{
     <div class="acc-chat"><div class="acc-msgs" id="accmsgs"><div class="acc-empty">Loading the chat...</div></div>
       <div id="accprev"></div>
       <div class="acc-comp">
-        <label class="ph" title="Add a photo" aria-label="Add a photo">📷<input type="file" accept="image/*" hidden onchange="accPickImg(event)"></label>
+        <label class="acc-ph" title="Add a photo" aria-label="Add a photo">📷<input type="file" accept="image/*" hidden onchange="accPickImg(event)"></label>
         <textarea id="acctx" rows="1" maxlength="2000" placeholder="Message ${esc(pick.name)}" oninput="this.style.height='auto';this.style.height=Math.min(140,this.scrollHeight)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>700){event.preventDefault();accSend()}"></textarea>
         <button class="btn" id="accsend" onclick="accSend()">Send</button></div></div></div>`;
   ACC.msgs=[]; ACC.last=null; ACC.img=null;
@@ -5115,7 +5116,7 @@ async function accPaint(){ const box=$('#accmsgs'); if(!box) return; const atBot
   let day='', h='';
   ACC.msgs.forEach(m=>{ const d=accDay(m.at); if(d!==day){ day=d; h+=`<div class="acc-day">${esc(d)}</div>`; }
     const src=m.image?(ACC.signed[m.image]||ACC.local?.[m.image]||''):'';
-    h+=`<div class="acc-m ${m.mine?'mine':''} ${m.admin?'adm':''}">${m.mine?'':`<span class="who ${m.admin?'adm':''}">${esc(m.who||'')}${m.admin?' · Coach':''}</span>`}
+    h+=`<div class="acc-m ${m.mine?'mine':''} ${m.admin?'adm':''}">${m.mine?'':`<span class="acc-who ${m.admin?'adm':''}">${esc(m.who||'')}${m.admin?' · Coach':''}</span>`}
       ${m.image?`<a href="${esc(src)}" target="_blank" rel="noopener noreferrer"><img class="acc-img" alt="Photo from ${esc(m.who||'')}" ${src?`src="${esc(src)}"`:''} loading="lazy"></a>`:''}
       ${m.body?`<div class="acc-b">${esc(m.body)}</div>`:''}
       <span class="row" style="gap:8px"><time>${accTime(m.at)}</time>${m.mine||S.admin?`<button class="del" onclick="accDel('${m.id}')">Delete</button>`:''}</span></div>`; });
