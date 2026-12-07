@@ -2,7 +2,7 @@
    Shell: network-first. Public media (images, b-roll stills, fonts, video): cache-first, versioned.
    Private responses (Supabase REST/auth, anything with ?k=) are NEVER cached.
    On activate, every older cache (including the Sept 'rcg-*' shell caches that held u/*.json) is deleted. */
-const VERSION='dec-20261206-sprinthome1';
+const VERSION='dec-20261207-teams9';
 const SHELL='rcg-oct-shell-'+VERSION;
 /* Stable across app-only updates. Bump when existing public artwork changes in place. */
 const MEDIA='rcg-oct-media-dec-20261207-sprint-counts-only';
