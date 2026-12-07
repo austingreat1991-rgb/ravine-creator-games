@@ -8,6 +8,7 @@
 <link rel="icon" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://wzlsestcuynztzwjidvj.supabase.co" crossorigin>
 <meta name="theme-color" content="#141916">
 <link rel="preload" href="./art/embroidered-patch-base.svg" as="image">
 <style>/* Ravine Creator Games · October build · design tokens from the live app, extended */
@@ -2309,7 +2310,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261207-sprint-counts-only";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261207-foreground-first";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -2409,7 +2410,7 @@ const S={
   ui:(()=>{ try{ return JSON.parse(sessionStorage.getItem('rcg_ui')||'{}'); }catch(e){ return {}; } })(),
 };
 function saveUI(){ try{ sessionStorage.setItem('rcg_ui',JSON.stringify(S.ui)); }catch(e){} }
-function clearPrivate(){ S.coach=null; S.camoSynced=false; try{ localStorage.removeItem('rcg_camo_v1'); }catch(e){} if(typeof paintCamo==='function') paintCamo(''); S.cache={}; S.cacheAt={}; PC.clear(); API.inflight={}; API.gen++; S.me=null; S.admin=false; S.accVis=undefined; S.ui={}; try{ sessionStorage.removeItem('rcg_ui'); }catch(e){} }
+function clearPrivate(){ RENDER_SEQ++; SHELL_ENRICH=false; S.pips={}; ADMIN_PIP_AT=0; S.coach=null; S.camoSynced=false; try{ localStorage.removeItem('rcg_camo_v1'); }catch(e){} if(typeof paintCamo==='function') paintCamo(''); S.cache={}; S.cacheAt={}; PC.clear(); API.inflight={}; API.gen++; S.me=null; S.admin=false; S.accVis=undefined; S.ui={}; try{ sessionStorage.removeItem('rcg_ui'); }catch(e){} }
 
 /* Oct 31: which month the app runs. The November build sets window.CAMP='2026-11'; everything month-specific reads these. */
 const CAMP=window.CAMP||'2026-10', NOV=CAMP>='2026-11', DEC=CAMP>='2026-12';
@@ -2425,7 +2426,7 @@ const PC={ t:null,
   load(){ try{ const k=PC.key(); if(!k) return; const x=JSON.parse(localStorage.getItem(k)||'null'); if(!x||x.b!==window.BUILD||Date.now()-x.at>86400000) return;
     for(const n of Object.keys(x.c||{})){ if(!Object.prototype.hasOwnProperty.call(S.cache,n)){ S.cache[n]=x.c[n]; S.cacheAt[n]=1; } } }catch(e){} },
   save(){ clearTimeout(PC.t); PC.t=setTimeout(()=>{ try{ if(S.mode!=='live'||!S.me) return; const k=PC.key(); if(!k) return; const c={};
-    for(const n of Object.keys(S.cache)){ if(!/^admin/.test(n)) c[n]=S.cache[n]; } const j=JSON.stringify({b:window.BUILD,at:Date.now(),c}); if(j.length<2500000) localStorage.setItem(k,j); }catch(e){} },1500); },
+    for(const n of Object.keys(S.cache)){ if(!/^(admin|acc_)/.test(n)) c[n]=S.cache[n]; } const j=JSON.stringify({b:window.BUILD,at:Date.now(),c}); if(j.length<2500000) localStorage.setItem(k,j); }catch(e){} },1500); },
   clear(){ try{ Object.keys(localStorage).filter(k=>k.indexOf('rcg_pc_')===0).forEach(k=>localStorage.removeItem(k)); }catch(e){} } };
 const API={
   async rpc(name,args={}){
@@ -2435,12 +2436,12 @@ const API={
   },
   get:(name,args)=>API.rpc(name,args),
   // page payloads; cached per view until a write invalidates
-  async page(name,args={},{force=false}={}){
+  async page(name,args={},{force=false,ttl=API.TTL,stale=true}={}){
     const k=name+JSON.stringify(args); const has=Object.prototype.hasOwnProperty.call(S.cache,k);
     // Oct 14: entries expire after 2 minutes, so a phone that keeps the app open in the background never shows an old status
-    if(!force&&has&&Date.now()-(S.cacheAt[k]||0)<API.TTL) return S.cache[k];
+    if(!force&&has&&Date.now()-(S.cacheAt[k]||0)<ttl) return S.cache[k];
     // Oct 30 (speed): an expired copy still shows right away; a fresh one loads in the background and the page redraws only if something changed
-    if(!force&&has&&S.mode==='live'){ const old=S.cache[k], view=S.view, was=JSON.stringify(old);
+    if(!force&&stale&&has&&S.mode==='live'){ const old=S.cache[k], view=S.view, was=JSON.stringify(old);
       API.load(name,args).then(v=>{ if(S.view===view&&JSON.stringify(v)!==was) quietRender(); }).catch(()=>{}); return old; }
     return API.load(name,args);
   },
@@ -2455,20 +2456,24 @@ const API={
         if(g===API.gen){ S.cache[k]=v; S.cacheAt[k]=Date.now(); PC.save(); } return v; }
       finally{ if(API.inflight[k]===p) delete API.inflight[k]; } })();
     API.inflight[k]=p; return p; },
-  /* Oct 30 (speed): load what every screen needs at once, in parallel, instead of one call after another */
-  WARM:['my_home','my_quests','my_rewards','my_numbers','my_team_goal','my_affiliate_total','my_elite_spot','my_submissions','my_coach_link','my_featured_quest','my_armory','my_leaderboard'],
-  warm(always){ if(!always&&!S.me) return; (S.admin?API.WARM.concat(['admin']):API.WARM).concat(NOV?['my_challenge']:[]).forEach(n=>{ API.page(n).catch(()=>{}); }); if(typeof myIdentity==='function') myIdentity();
-    /* Dec 1 (speed): then quietly fetch the slower pages so they open instantly too */
-    setTimeout(()=>{ if(!S.me&&!always) return; const L=[['my_ads',{p_range:CAMP}],['my_pace',{}]]; if(S.admin) L.push(['admin_team_goal',{}],['admin_pace_board',{p_campaign:CAMP}]); L.forEach(([n,a])=>{ API.page(n,a).catch(()=>{}); }); },1500); },
+  // Never front-load background work ahead of the page the creator opened.
+  warmTimer:null,
+  warm(){ if(!S.me||API.warmTimer) return; const g=API.gen;
+    API.warmTimer=setTimeout(async()=>{ API.warmTimer=null;
+      for(const n of ['my_quests','my_rewards']){
+        if(!S.me||document.hidden||g!==API.gen) return;
+        try{ await API.page(n); }catch(e){}
+      }
+    },1100); },
   TTL:120000,
-  bust(){ S.cache={}; S.cacheAt={}; API.inflight={}; API.gen++; if(S.me) setTimeout(()=>API.warm(),0); },
+  bust(){ S.cache={}; S.cacheAt={}; API.inflight={}; API.gen++; clearTimeout(API.warmTimer); API.warmTimer=null; },
 };
 /* redraw the current page with new data, without the loading skeleton and without moving the scroll */
 let QR_T=null;
 function quietRender(){ clearTimeout(QR_T); QR_T=setTimeout(async()=>{
   if(!S.me||S.drawer||$('#sheet')?.classList.contains('open')) return; const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
-  const view=S.view, fn=ROUTES[S.view]||ROUTES.home, main=$('#main'), y=window.scrollY;
-  try{ const html=await fn(S.params); if(html==null||S.view!==view||S.drawer) return; main.innerHTML=`<div class="anim still">${html}</div>`; main.querySelectorAll('[data-chart]').forEach(drawChart); afterRender(); window.scrollTo(0,y); }catch(e){} },150); }
+  const view=S.view, seq=RENDER_SEQ, fn=ROUTES[S.view]||ROUTES.home, main=$('#main'), y=window.scrollY;
+  try{ const html=await fn(S.params); if(html==null||S.view!==view||seq!==RENDER_SEQ||S.drawer) return; main.innerHTML=`<div class="anim still">${html}</div>`; main.querySelectorAll('[data-chart]').forEach(drawChart); afterRender(); window.scrollTo(0,y); }catch(e){} },150); }
 
 /* fixture backend: mirrors the server RPC semantics closely enough to exercise every
    creator flow in the preview. Clearly labelled; nothing is saved. */
@@ -2699,13 +2704,14 @@ function coachLocked(){ const g=coachGate(); const left=Math.max(0,(g.need||COAC
    ${g.known?`<div class="bar gold" style="margin:10px 0 4px"><i style="width:${Math.max(2,Math.min(100,(g.have||0)/(g.need||COACH_MIN)*100)).toFixed(1)}%"></i></div>`:''}
    <section><h3>Until then</h3><ul><li>Bring your questions to the weekly Ravine Elite call. Most 1:1 questions get answered there.</li><li>Use the Knowledge Bombs and the Angle Library for the how-to.</li><li>Post your video in Skool for feedback.</li></ul></section>
    <section><h3>Good to know</h3><ul><li>It counts all your Trybe sales this month, from every video.</li><li>It resets on the 1st, like your monthly numbers.</li></ul></section>`); }
+let RENDER_SEQ=0,SHELL_ENRICH=false,ADMIN_PIP_AT=0;
 function renderShell(){
   const c=S.me; const admin=S.admin;
-  if(!S.coach&&!S.coachLoading){ S.coachLoading=true; loadCoachGate().finally(()=>{ S.coachLoading=false; }); }   // 1:1 gate
-  if(!S.camoSynced&&typeof syncCamo==='function'){ S.camoSynced=true; paintCamo(savedCamo()); syncCamo().catch(()=>{}); }   // Armory camo: paint the saved one now, then confirm with the server
+  if(SHELL_ENRICH&&!S.coach&&!S.coachLoading){ S.coachLoading=true; loadCoachGate().finally(()=>{ S.coachLoading=false; }); }   // 1:1 gate
+  if(SHELL_ENRICH&&!S.camoSynced&&typeof syncCamo==='function'){ S.camoSynced=true; paintCamo(savedCamo()); syncCamo().catch(()=>{}); }   // Armory camo: paint the saved one now, then confirm with the server
   const pips=admin?(S.pips||{}):{};
   const NAVV=NAV.filter(g=>g[0]!=='Admin'||admin).map(g=>[g[0],g[1].filter(n=>n[0]!=='groups'||accVisible())]).filter(g=>g[1].length);
-  if(S.accVis===undefined&&!S.accLoading&&c){ S.accLoading=true; accLoadVis().finally(()=>{ S.accLoading=false; }); }
+  if(SHELL_ENRICH&&S.accVis===undefined&&!S.accLoading&&c){ S.accLoading=true; accLoadVis().finally(()=>{ S.accLoading=false; }); }
   const navHtml=NAVV.map(g=>`<div class="ngrp"><div class="nlbl">${g[0]}</div>${g[1].map(n=>isSoon(n[0])?`<button class="nitm soon" aria-disabled="true" onclick="soonTap()">${ico(n[2])}<span>${esc(n[1])}</span><span class="soontag">Soon</span></button>`:`<button class="nitm ${S.view===n[0]?'on':''}" onclick="go('${n[0]}')">${ico(n[2])}<span>${esc(n[1])}</span>${pips[n[0]]?`<span class="pip">${pips[n[0]]}</span>`:''}</button>`).join('')}</div>`).join('');
   $('#nav').innerHTML=navHtml+bookCta('bk-side');
   $('#who').innerHTML=`<span class="who-av" aria-hidden="true">${esc(initials(c?.display_name||''))}</span><b>${esc(c?.display_name||'')}</b><span>${admin?'Admin':'Creator'} · <a href="#" onclick="logout();return false">Switch account</a></span>`;
@@ -2718,16 +2724,24 @@ function renderShell(){
 function openSheet(){ $('#sheet').classList.add('open'); } function closeSheet(){ $('#sheet').classList.remove('open'); }
 
 async function render(){
+  const seq=++RENDER_SEQ, started=performance.now();
   if(!S.me){ renderLogin(); return; }
   if(REDIRECT[S.view]){ const to=REDIRECT[S.view]; try{ history.replaceState(null,'','#/'+to); }catch(e){} S.view=to; }
   if(S.view.startsWith('admin')&&!S.admin){ S.view='home'; }
   renderShell();
-  if(S.admin) adminPay().then(P=>{ const A=P.A; const q=(A.queue||[]).filter(x=>x.state==='submitted').length, pay=payDue(P).length; const n={admin:q||0,admin_rewards:pay||0}; if(JSON.stringify(n)!==JSON.stringify(S.pips||{})){ S.pips=n; renderShell(); } }).catch(()=>{});
   const fn=ROUTES[S.view]||ROUTES.home; const main=$('#main');
   main.innerHTML=`<div class="stack"><div class="sk" style="height:34px;width:40%"></div><div class="sk" style="height:120px"></div><div class="sk" style="height:200px"></div></div>`;
   document.title=(TITLES[S.view]||'Ravine')+' · Ravine Creator Games';
-  try{ const html=await fn(S.params); if(html!=null) main.innerHTML=`<div class="anim">${html}</div>`; main.querySelectorAll('[data-chart]').forEach(drawChart); afterRender(); }
-  catch(e){ console.error(e); main.innerHTML=errorState(e); }
+  try{ const html=await fn(S.params); if(seq!==RENDER_SEQ) return; if(html!=null) main.innerHTML=`<div class="anim">${html}</div>`; main.querySelectorAll('[data-chart]').forEach(drawChart); afterRender();
+    main.dataset.viewReady=S.view; main.dataset.viewLoadMs=String(Math.round(performance.now()-started));
+    if(!SHELL_ENRICH){ SHELL_ENRICH=true; setTimeout(()=>{ if(S.me) renderShell(); },0); }
+    API.warm();
+    if(S.admin&&Date.now()-ADMIN_PIP_AT>30000){ ADMIN_PIP_AT=Date.now(); const g=API.gen;
+      setTimeout(()=>{ if(!S.admin||g!==API.gen||document.hidden) return;
+        adminPay().then(P=>{ if(!S.admin||g!==API.gen) return; const q=(P.A.queue||[]).filter(x=>x.state==='submitted').length;
+          const n={admin:q||0,admin_rewards:payDue(P).length||0}; if(JSON.stringify(n)!==JSON.stringify(S.pips||{})){ S.pips=n; renderShell(); } }).catch(()=>{});
+      },400); }
+  } catch(e){ if(seq!==RENDER_SEQ) return; console.error(e); main.innerHTML=errorState(e); }
 }
 function errorState(e){ const nb=e.code==='NO_BACKEND'; return `<div class="empty"><div class="ill">${art('empty')}</div><h3>${nb?'Backend not set up':'This page could not load'}</h3><p>${nb?'The October data model has not been applied to the Supabase project yet, so this page has nothing to read. An admin needs to run the SQL in <code>oct/sql</code> and enable anonymous sign-ins.':esc(e.message||e)}</p><div style="margin-top:14px"><button class="btn gh" onclick="API.bust();render()">${ico('refresh')} Try again</button></div></div>`; }
 
@@ -2746,7 +2760,7 @@ function renderLogin(){
 }
 async function doLogin(ev){ if(ev) ev.preventDefault(); const code=$('#code').value.trim(); const b=$('#loginbtn'); b.classList.add('pending'); b.disabled=true; $('#loginerr').textContent='';
   try{ clearPrivate(); const r=S.mode==='fixture'?FX.login(code):await LIVE.login(code); if(!r.ok){ $('#loginerr').textContent=r.why||'That code did not work.'; return; }
-    S.me={id:r.creator_id,display_name:r.display_name}; S.admin=!!r.is_admin; API.warm(); if(location.search){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} }
+    S.me={id:r.creator_id,display_name:r.display_name}; S.admin=!!r.is_admin; if(location.search){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} }
     const p=parseHash(); S.view=p.view; S.params=p.params; render(); }
   catch(e){ $('#loginerr').textContent=e.message; }
   finally{ b.classList.remove('pending'); b.disabled=false; }
@@ -2819,8 +2833,6 @@ window.addEventListener('DOMContentLoaded',async()=>{
   if(saved){
     bootLoading();
     try{ PC.load(); }catch(e){}
-    try{ setMe(S.cache&&S.cache.my_home); }catch(e){}
-    try{ API.warm(true); }catch(e){}
     const home=API.page('my_home').catch(e=>{ window.__bootErr=e; return null; });
     const r=await Promise.race([home, new Promise(z=>setTimeout(()=>z('timeout'),6000))]);
     if(r==='timeout'){
@@ -3332,10 +3344,14 @@ function tgAnimate(){ const els=[...document.querySelectorAll('.tg [data-countup
   const step=now=>{ const t=Math.min(1,(now-t0)/D); els.forEach(el=>{ el.textContent=fmt.usd(Math.round(Number(el.dataset.countup)*ease(t))); }); if(t<1) requestAnimationFrame(step); };
   requestAnimationFrame(step); }
 route('home',async()=>{
-  try{ await API.page('my_quests'); }catch(e){}   // Nov 23: the quest countdown banner at the top of Home needs the catalog
-  const h=await API.page('my_home'); const c=h.campaign||{}; const ct=h.contest||{}; const q=h.quests||{}; const r=h.rewards||{}; const sub=h.submissions||{};
-  const N=await myNumbers(); const TG=await teamGoal(); const AF=await affTotal(); const ES=await myEliteSpot(); let SP={}; try{ SP=await API.page('my_submissions'); }catch(e){} const SUBS=SP.videos||[]; if(SUBS.length&&typeof sub.changes==='number') sub.changes=SUBS.filter(v=>v.status==='changes_requested').length; try{ await API.page('my_quests'); }catch(e){}
-  const nt=nextTier(r); const dl=daysLeft(c.ends_at); let RW=null; try{ RW=await API.page('my_rewards'); }catch(e){}
+  const optional=(n)=>API.page(n).catch(()=>null);
+  const [h,N,TG,AF,ES,SP,RW]=await Promise.all([
+    API.page('my_home'),myNumbers(),teamGoal(),affTotal(),myEliteSpot(),optional('my_submissions'),optional('my_rewards'),
+    optional('my_quests')
+  ]);
+  const c=h.campaign||{},ct=h.contest||{},q=h.quests||{},r=h.rewards||{},sub={...(h.submissions||{})};
+  const SUBS=SP?.videos||[]; if(SUBS.length&&typeof sub.changes==='number') sub.changes=SUBS.filter(v=>v.status==='changes_requested').length;
+  const nt=nextTier(r),dl=daysLeft(c.ends_at);
   // one practical next action, from real state
   let action;
   if(q.needs_changes>0) action={t:'Address review feedback',d:`${q.needs_changes} quest entr${q.needs_changes>1?'ies were':'y was'} returned with notes.`,go:'quests',p:{f:'needs_changes'}};
@@ -5159,7 +5175,9 @@ async function accSprintImport(preview){
 
 route('groups',async(p)=>{
   clearInterval(ACC.timer);
-  const R=await API.page('acc_my',{},{force:true}); S.accVis=!!R.visible;
+  const seq=RENDER_SEQ;
+  const sprintPromise=API.page('acc_sprint_dec_get',{},{ttl:15000,stale:false}).catch(()=>null);
+  const R=await API.page('acc_my',{},{ttl:15000,stale:false}); if(seq!==RENDER_SEQ) return null; S.accVis=!!R.visible;
   const G=R.groups||[]; const admin=!!R.admin;
   if(!admin&&!R.visible) return `<div class="empty"><div class="ill">${art('empty')}</div><h3>Accountability groups are coming soon</h3><p>Austin is setting them up now.</p></div>`;
   const banner=admin?`<div class="acc-banner ${R.visible?'':'off'}"><div class="grow"><b>${R.visible?'Creators can see this tab':'Hidden from creators'}</b><div class="mini">${R.visible?'Creators in a group see their group here.':'Only you can see this tab right now. Set up groups first, then turn it on.'}</div></div>
@@ -5169,9 +5187,9 @@ route('groups',async(p)=>{
   if(!G.length) return `${head}<div class="stack">${banner}<div class="empty"><div class="ill">${art('empty')}</div><h3>${admin?'No groups yet':'You are not in a group yet'}</h3><p>${admin?'Tap New group to make the first one and pick who is in it.':'Want in? Message Austin in Skool and he will add you to a group.'}</p>${admin?`<div style="margin-top:14px"><button class="btn" onclick="accEdit()">New group</button></div>`:''}</div></div>`;
   const pick=(p&&p.g&&G.find(g=>g.id===p.g))||G.find(g=>g.id===ACC.gid)||G[0]; ACC.gid=pick.id;
   const list=G.length>1||admin?`<div class="acc-list">${G.map(g=>`<button class="acc-gi ${g.id===pick.id?'on':''}" onclick="go('groups',{g:'${g.id}'})"><span class="t">${esc(g.name)}${g.unread?`<span class="n">${g.unread}</span>`:''}</span><small>${(g.members||[]).length} member${(g.members||[]).length===1?'':'s'}${g.last?` · ${esc(g.last.who||'')}: ${esc(g.last.text)} · ${accAgo(g.last.at)}`:' · no messages yet'}</small></button>`).join('')}</div>`:'';
-  const sprintPromise=API.rpc('acc_sprint_dec_get').catch(()=>null);
   const M=pick.members||[]; const tv=M.reduce((a,m)=>a+((m.stats||{}).videos||0),0);
   const sprintBoard=await sprintPromise;
+  if(seq!==RENDER_SEQ) return null;
   const sprintState=accSprintState(sprintBoard,pick.id,admin);
   const sprint=accSprintPanel(sprintBoard,sprintState,admin);
   const room=`<div class="acc-room">
@@ -5590,10 +5608,10 @@ let _syncAt=0; async function syncPayouts(){ if(!NOV||Date.now()-_syncAt<60000) 
   var KEY='rcg_snow', on=true; try{ on=localStorage.getItem(KEY)!=='off'; }catch(e){}
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cv, cx, flakes=[], W=0, H=0, raf=0, last=0;
-  function size(){ var d=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0);
-    var n=Math.round(Math.min(220,Math.max(70,W*H/9000))); while(flakes.length<n) flakes.push(mk(true)); flakes.length=n; }
+  function size(){ var d=Math.min(window.devicePixelRatio||1,1.25); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0);
+    var n=Math.round(Math.min(95,Math.max(30,W*H/18000))); while(flakes.length<n) flakes.push(mk(true)); flakes.length=n; }
   function mk(any){ var r=Math.random(); return {x:Math.random()*W,y:any?Math.random()*H:-12-Math.random()*H*.3,r:.9+r*2.6,s:.4+r*1.1,w:Math.random()*6.28,ws:.004+Math.random()*.012,o:.4+r*.5,g:Math.random()<.08}; }
-  function draw(t){ raf=requestAnimationFrame(draw); var dt=Math.min(50,t-(last||t)); last=t; cx.clearRect(0,0,W,H);
+  function draw(t){ raf=requestAnimationFrame(draw); if(last&&t-last<31) return; var dt=Math.min(55,t-(last||t)); last=t; cx.clearRect(0,0,W,H);
     for(var i=0;i<flakes.length;i++){ var f=flakes[i]; f.w+=f.ws*dt; f.y+=f.s*dt*.06; f.x+=Math.sin(f.w)*.35; if(f.y>H+6){ flakes[i]=mk(false); continue; }
       cx.globalAlpha=f.o; if(f.g){ cx.font=(f.r*6)+'px sans-serif'; cx.fillStyle='#F4F8FF'; cx.fillText('❄',f.x,f.y); } else { cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.283); cx.fillStyle='#F4F8FF'; cx.fill(); } } }
   function start(){ if(raf||!on) return; if(!cv){ cv=document.createElement('canvas'); cv.id='snow'; cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv); cx=cv.getContext('2d'); addEventListener('resize',size); }
