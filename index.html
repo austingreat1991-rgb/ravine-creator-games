@@ -2251,6 +2251,7 @@ html.xmas .snowtog{display:flex}
 .acc-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 @media (max-width:560px){.acc-stats{grid-template-columns:1fr 1fr;gap:8px}.acc-st{padding:10px}.acc-st .nums{gap:10px}.acc-st .nums span{font-size:17px}.acc-chat{max-height:none;min-height:60vh}}
 .acc-st{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;min-width:0}
+.acc-st-sprint{border-top:1px solid var(--ln);margin-top:8px;padding-top:7px;display:flex;flex-wrap:wrap;gap:4px 9px;font-size:12px;color:var(--tx2)}.acc-st-sprint strong{color:var(--gold)}
 .acc-st.me{border-color:rgba(255,110,32,.45)}
 .acc-st b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acc-st .nums{display:flex;gap:14px;margin-top:6px;flex-wrap:wrap}
@@ -2308,7 +2309,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261207-team-card";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261207-approved-sprint";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -5067,13 +5068,17 @@ const accTime=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'
 const accDay=t=>{ const d=new Date(t), n=new Date(); const k=x=>x.toLocaleDateString('en-US',{timeZone:TZ}); if(k(d)===k(n)) return 'Today'; const y=new Date(n-864e5); if(k(d)===k(y)) return 'Yesterday'; return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:TZ}); };
 const accAgo=t=>{ if(!t) return ''; const s=(Date.now()-new Date(t))/1e3; if(s<60) return 'now'; if(s<3600) return Math.floor(s/60)+'m'; if(s<86400) return Math.floor(s/3600)+'h'; return Math.floor(s/86400)+'d'; };
 
-function accStatCard(m,me){ const st=m.stats||{}; const mine=m.id===me; const money=st.trybe_sales!==undefined;
+function accStatCard(m,me,sprint,admin){ const st=m.stats||{}; const mine=m.id===me; const money=st.trybe_sales!==undefined;
+  const ss=sprint?.team?.member_stats?.find(r=>r.creator_id===m.id);
+  const ns=ss?.videos??(sprint?.baseline?0:null);
+  const usd=ss?.sales??(sprint?.baseline?0:null);
+  const mini=sprint?`<div class="acc-st-sprint" aria-label="Team sprint stats"><strong>Sprint</strong><span>${ns==null?'—':fmt.int(ns)} approved</span>${admin||mine?`<span><strong>${usd==null?'—':accSprintMoney(usd)}</strong> sales</span>`:''}</div>`:'';
   return `<div class="acc-st ${mine?'me':''}"><b>${esc(m.name)}${mine?' (you)':''}</b><div class="nums">
     <div><span>${fmt.int(st.videos||0)}</span><small>Videos</small></div><div><span>${fmt.int(st.approved||0)}</span><small>Approved</small></div>
-    ${money?`<div class="g"><span>${fmt.usd(st.trybe_sales||0)}</span><small>Trybe sales</small></div><div class="g"><span>${fmt.usd(st.aff_sales||0)}</span><small>Affiliate</small></div>`:''}</div></div>`; }
+    ${money?`<div class="g"><span>${fmt.usd(st.trybe_sales||0)}</span><small>Trybe sales</small></div><div class="g"><span>${fmt.usd(st.aff_sales||0)}</span><small>Affiliate</small></div>`:''}</div>${mini}</div>`; }
 
 /* December Team Sprint: separate from monthly personal sales, XP and rewards. */
-const ACC_SPRINT={start:Date.parse('2026-12-07T06:00:00Z'),close:Date.parse('2026-12-16T06:00:00Z')};
+const ACC_SPRINT={start:Date.parse('2026-12-07T06:01:00Z'),close:Date.parse('2026-12-16T06:00:00Z')};
 const accSprintMoney=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
 const accSprintTime=t=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago',timeZoneName:'short'}).format(new Date(t));
 function accSprintRelative(t,now=Date.now()){
@@ -5086,15 +5091,18 @@ function accSprintRows(rows){
     return `<li><span class="acc-sprint-rank">${rank}</span><span class="acc-sprint-team"><b>${esc(r.name)}</b><small>${r.videos??'—'} sprint videos</small></span><strong>${accSprintMoney(r.sales)}</strong></li>`;
   }).join('');
 }
-function accSprintPanel(board,gid,admin){
+function accSprintState(board,gid,admin){
+  if(!board||(!board.visible&&!admin)) return null;
+  return {team:(board.standings||[]).find(r=>r.group_id===gid),baseline:!board.sales_through};
+}
+function accSprintPanel(board,state,admin){
   if(!board) return admin?'<div class="mini">Sprint controls unavailable. Check the database update before announcing.</div>':'';
-  if(!board.visible&&!admin) return '';
-  const team=(board.standings||[]).find(r=>r.group_id===gid);
-  const atStart=!board.sales_through&&Date.now()<=ACC_SPRINT.start;
-  const videos=team?.videos??(atStart?0:null), sales=team?.sales??(atStart?0:null);
+  if(!state) return '';
+  const {team,baseline}=state;
+  const videos=team?.videos??(baseline?0:null), sales=team?.sales??(baseline?0:null);
   const verified=team&&board.recorded_at&&board.sales_through;
-  const status=verified?`<time datetime="${esc(board.recorded_at)}" title="Report covers sales through ${esc(accSprintTime(board.sales_through))}">${board.final?'Final · ':''}Verified ${accSprintRelative(board.recorded_at)}</time>`:(atStart?'Starting at zero':'Awaiting first verified team update');
-  return `<section class="acc-sprint-inline" aria-label="Dec 7–15 team sprint"><div class="acc-sprint-line"><b>Team sprint · Dec 7–15 CT</b><span>${videos==null?'—':fmt.int(videos)} videos</span><span><strong>${sales==null?'—':accSprintMoney(sales)}</strong> team sales</span>${team?.rank!=null?`<span>#${team.rank}${team.tied?' (tie)':''}</span>`:''}<span class="mini">${status}</span></div>
+  const status=verified?`<time datetime="${esc(board.recorded_at)}" title="Report covers sales through ${esc(accSprintTime(board.sales_through))}">${board.final?'Final · ':''}Verified ${accSprintRelative(board.recorded_at)}</time>`:(baseline?(Date.now()<ACC_SPRINT.start?'Starts at 12:01 a.m. CT · Starting at zero':'Starting at zero · Awaiting first verified refresh'):'No verified result for this team');
+  return `<section class="acc-sprint-inline" aria-label="Dec 7–15 team sprint"><div class="acc-sprint-line"><b>Team sprint · Dec 7–15 CT</b><span>${videos==null?'—':fmt.int(videos)} approved videos</span><span><strong>${sales==null?'—':accSprintMoney(sales)}</strong> team sales</span>${team?.rank!=null?`<span>#${team.rank}${team.tied?' (tie)':''}</span>`:''}<span class="mini">${status}</span></div>
     ${admin?`<div class="acc-sprint-actions"><button class="btn soft sm" onclick="accSprintEdit()">Import Trybe snapshot</button><button class="btn gh sm" onclick="accSprintToggle(${!board.visible})">${board.visible?'Hide sprint':'Show sprint to teams'}</button>${!board.visible?'<span class="mini">Hidden from teams</span>':''}</div>`:''}
   </section>`;
 }
@@ -5118,8 +5126,8 @@ function accSprintParse(text){
 function accSprintEdit(){
   accSprintPreview=null;
   openDrawer(`<h2>Import a Trybe snapshot</h2><p class="mini">Pick the report’s sales coverage cutoff, not the time you downloaded it. The first saved snapshot locks team rosters for this sprint.</p>
-  <section><label for="accSprintThrough">Sales coverage end (Central Time)</label><br><input id="accSprintThrough" type="datetime-local" min="2026-12-07T00:01" max="2026-12-16T00:00" oninput="accSprintInvalidate()"></section>
-  <section><label for="accSprintCsv">Normalized Trybe CSV</label><textarea id="accSprintCsv" rows="9" spellcheck="false" placeholder="submission_id,sales_usd" oninput="accSprintInvalidate()"></textarea><p class="mini">Use Trybe-attributed sales per submission in USD, starting Dec 7 at 12:00 a.m. CT. Don’t use month-to-date sales, ad-platform sales, or a partial export. One row per video; header alone is only for an export with no results.</p></section>
+  <section><label for="accSprintThrough">Sales coverage end (Central Time)</label><br><input id="accSprintThrough" type="datetime-local" min="2026-12-07T00:02" max="2026-12-16T00:00" oninput="accSprintInvalidate()"></section>
+  <section><label for="accSprintCsv">Normalized Trybe CSV</label><textarea id="accSprintCsv" rows="9" spellcheck="false" placeholder="submission_id,sales_usd" oninput="accSprintInvalidate()"></textarea><p class="mini">Use Trybe-attributed sales per submission in USD, starting Dec 7 at 12:01 a.m. CT. Don’t use month-to-date sales, ad-platform sales, or a partial export. One row per video; header alone is only for an export with no results.</p></section>
   <section class="stack"><label><input type="checkbox" id="accSprintVerified" onchange="accSprintInvalidate()"> This export is complete for the sprint-to-cutoff window, in USD.</label>
   <label><input type="checkbox" id="accSprintFinal" onchange="accSprintInvalidate()"> Final audited results (full window; locks further imports).</label></section>
   <div class="acc-sprint-actions"><button id="accSprintPreview" class="btn" onclick="accSprintImport(true)">Preview standings</button><button id="accSprintSave" class="btn gh" onclick="accSprintImport(false)" disabled>Save snapshot</button></div>
@@ -5148,7 +5156,7 @@ async function accSprintImport(preview){
     if(!r?.ok) throw Error(r?.why||'Snapshot not saved.');
     if(!preview){saved=true; API.bust(); closeDrawer(true); await render(); toast(final.checked?'Final standings saved':'Trybe snapshot saved','good'); return;}
     accSprintPreview={key,standings:r.standings};
-    result.innerHTML=`<p>${r.tracked} eligible rows · ${r.excluded} outside the date window or not assigned to a team.</p><ol class="acc-sprint-board">${accSprintRows(r.standings||[],null)}</ol>`;
+    result.innerHTML=`<p>${r.tracked} eligible rows · ${r.excluded} excluded (approval, date, video type, or roster).</p><ol class="acc-sprint-board">${accSprintRows(r.standings||[],null)}</ol>`;
     b.disabled=false;
   }catch(e){result.textContent=e.message||'Snapshot not saved.';}
   finally{if(!saved){a.disabled=false;inputs.forEach(el=>el.disabled=false);}}
@@ -5168,13 +5176,15 @@ route('groups',async(p)=>{
   const list=G.length>1||admin?`<div class="acc-list">${G.map(g=>`<button class="acc-gi ${g.id===pick.id?'on':''}" onclick="go('groups',{g:'${g.id}'})"><span class="t">${esc(g.name)}${g.unread?`<span class="n">${g.unread}</span>`:''}</span><small>${(g.members||[]).length} member${(g.members||[]).length===1?'':'s'}${g.last?` · ${esc(g.last.who||'')}: ${esc(g.last.text)} · ${accAgo(g.last.at)}`:' · no messages yet'}</small></button>`).join('')}</div>`:'';
   const sprintPromise=API.rpc('acc_sprint_dec_get').catch(()=>null);
   const M=pick.members||[]; const tv=M.reduce((a,m)=>a+((m.stats||{}).videos||0),0);
-  const sprint=accSprintPanel(await sprintPromise,pick.id,admin);
+  const sprintBoard=await sprintPromise;
+  const sprintState=accSprintState(sprintBoard,pick.id,admin);
+  const sprint=accSprintPanel(sprintBoard,sprintState,admin);
   const room=`<div class="acc-room">
     <div class="acc-head"><h2>${esc(pick.name)}</h2><div class="acc-avs">${M.map(m=>`<span class="acc-av" title="${esc(m.name)}">${esc(initials(m.name))}</span>`).join('')}<span class="acc-av adm" title="Austin">AM</span></div>
       <span class="mini">${M.length} member${M.length===1?'':'s'} + Austin · ${fmt.int(tv)} videos as a group this month</span>
       ${admin?`<button class="btn gh sm" style="margin-left:auto" onclick="accEdit('${pick.id}')">${ico('gear',14)} Edit group</button>`:''}</div>
     ${sprint}
-    ${M.length?`<div class="acc-stats">${M.map(m=>accStatCard(m,R.me)).join('')}</div>`:''}
+    ${M.length?`<div class="acc-stats">${M.map(m=>accStatCard(m,R.me,sprintState,admin)).join('')}</div>`:''}
     <div class="mini">${MONTH_NAME} numbers.${admin?' You see everyone\'s sales. Creators only see their own sales and everyone\'s video counts.':' You see your own sales. Everyone sees video counts.'}</div>
     <div class="acc-chat"><div class="acc-msgs" id="accmsgs"><div class="acc-empty">Loading the chat...</div></div>
       <div id="accprev"></div>
