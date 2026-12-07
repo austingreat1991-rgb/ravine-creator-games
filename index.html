@@ -2290,6 +2290,30 @@ html.xmas .snowtog{display:flex}
 .acc-pick label{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--ln);border-radius:9px;font-size:14px;cursor:pointer}
 .acc-pick label.taken{opacity:.55}
 .acc-pick input{width:auto}
+
+/* Dec 6: Home card for the $2,500 Accountability Team Sprint */
+.hts{position:relative;overflow:hidden;margin:0 0 16px;padding:16px 18px;border:1px solid rgba(255,110,32,.55);background:linear-gradient(135deg,rgba(255,110,32,.16),rgba(214,124,34,.05) 60%),var(--sf)}
+.hts-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.hts-copy{flex:1;min-width:0}
+.hts-eb{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--o2);text-transform:uppercase}
+.hts h2{font:800 26px/1.05 var(--disp);margin:4px 0 6px;color:var(--gold);letter-spacing:.3px;text-transform:uppercase}
+.hts-act .btn{text-transform:uppercase;letter-spacing:.4px}
+.hts p{margin:0;color:var(--tx2)}
+.hts-act{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:240px}
+.hts-act .btn{justify-content:center;text-align:center}
+.hts-note{font-size:13px;color:var(--tx2);background:var(--sf2);border-radius:10px;padding:10px 12px;max-width:340px}
+.hts-prog{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--tx2)}
+.hts-prog strong{color:var(--gold);font-size:15px}
+.hts-prog .pill{background:var(--sf2);border:1px solid var(--ln);border-radius:99px;padding:4px 11px;color:var(--tx);font:600 12px/1.3 var(--f);letter-spacing:.2px}
+.hts-act .btn{min-height:46px;box-shadow:0 6px 18px rgba(255,110,32,.25)}
+.hts details{margin-top:10px;border-top:1px solid var(--ln);padding-top:8px}
+.hts summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--tx);list-style:none}
+.hts summary::-webkit-details-marker{display:none}
+.hts summary::after{content:" +";color:var(--o2)}
+.hts details[open] summary::after{content:" \2212"}
+.hts ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--tx2);font-size:14px}
+.hts ul b{color:var(--tx)}
+@media (max-width:640px){.hts{padding:14px}.hts h2{font-size:22px}.hts-act{min-width:0;width:100%}.hts-note{max-width:none}}
 </style>
 </head>
 <body>
@@ -2310,7 +2334,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261207-foreground-first";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261206-sprinthome1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -3370,6 +3394,7 @@ route('home',async()=>{
     const taskRow=a=>`<button class="fl-task ${a.hot?'hot':''}" onclick="go('${a.go}',${JSON.stringify(a.p||{}).replace(/"/g,'&quot;')})"><span class="fl-task-b"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></span>${ico('arrow',16)}</button>`;
     const BF=await homeBriefing({h,q,sub,tasks,RW,C,SUBS,TG});
     return `${ph('Your daily briefing',`Your next move, your progress, your next unlock. <span class="mini" style="white-space:nowrap">${esc(chCountdown(C))}</span>`)}
+    ${homeTeamSprint()}
     ${(()=>{ const QQ=S.cache['my_quests{}']; if(!QQ) return ''; const ins=QQ.instances||[]; return sprintBanner(QQ.catalog,Object.fromEntries((QQ.catalog||[]).map(c=>[c.quest_key,questState(c,ins)]))); })()}
     ${BF}
     <div class="sec"><h2>Team and challenge</h2><a class="mini" href="#/compete">Full challenge rules →</a></div>
@@ -3396,6 +3421,7 @@ route('home',async()=>{
     ${syncLine(SP.source,SUBS)}
     ${activityFeed(h.activity||[],SUBS)}`; }
   return `${ph('Home','',{eyebrow:`${MONTH_NAME} 2026 · ${dl} day${dl===1?'':'s'} left · ends ${MEND}, 11:59 pm CT`,acts:`<button class="btn" onclick="go('${action.go}',${JSON.stringify(action.p||{}).replace(/"/g,'&quot;')})">${esc(action.t)}</button>`})}
+  ${homeTeamSprint()}
   ${(()=>{ const QQ=S.cache['my_quests{}']; if(!QQ) return ''; const ins=QQ.instances||[]; return sprintBanner(QQ.catalog,Object.fromEntries((QQ.catalog||[]).map(c=>[c.quest_key,questState(c,ins)]))); })()}
   ${NOV?challengeCard(await myChallenge()):teamGoalCard(TG)}
   ${NOV?'':numbersCard(N)}
@@ -5184,7 +5210,7 @@ route('groups',async(p)=>{
     <button class="btn ${R.visible?'gh':''} sm" onclick="accSetVisible(${!R.visible})">${R.visible?'Hide from creators':'Show to creators'}</button>
     <button class="btn soft sm" onclick="accEdit()">${ico('user',16)} New group</button></div>`:'';
   const head=ph('Accountability group',admin?'Every group\'s chat in one place. You can read and post in all of them.':'Your crew. Check in, share ideas, post your wins and keep each other moving.',{eyebrow:'Team'});
-  if(!G.length) return `${head}<div class="stack">${banner}<div class="empty"><div class="ill">${art('empty')}</div><h3>${admin?'No groups yet':'You are not in a group yet'}</h3><p>${admin?'Tap New group to make the first one and pick who is in it.':'Want in? Message Austin in Skool and he will add you to a group.'}</p>${admin?`<div style="margin-top:14px"><button class="btn" onclick="accEdit()">New group</button></div>`:''}</div></div>`;
+  if(!G.length) return `${head}<div class="stack">${banner}<div class="empty"><div class="ill">${art('empty')}</div><h3>${admin?'No groups yet':'You are not in a group yet'}</h3><p>${admin?'Tap New group to make the first one and pick who is in it.':'Comment on the Ravine Elite accountability announcement and Austin will check your spot.'}</p>${admin?`<div style="margin-top:14px"><button class="btn" onclick="accEdit()">New group</button></div>`:''}</div></div>`;
   const pick=(p&&p.g&&G.find(g=>g.id===p.g))||G.find(g=>g.id===ACC.gid)||G[0]; ACC.gid=pick.id;
   const list=G.length>1||admin?`<div class="acc-list">${G.map(g=>`<button class="acc-gi ${g.id===pick.id?'on':''}" onclick="go('groups',{g:'${g.id}'})"><span class="t">${esc(g.name)}${g.unread?`<span class="n">${g.unread}</span>`:''}</span><small>${(g.members||[]).length} member${(g.members||[]).length===1?'':'s'}${g.last?` · ${esc(g.last.who||'')}: ${esc(g.last.text)} · ${accAgo(g.last.at)}`:' · no messages yet'}</small></button>`).join('')}</div>`:'';
   const M=pick.members||[]; const tv=M.reduce((a,m)=>a+((m.stats||{}).videos||0),0);
@@ -5280,6 +5306,46 @@ async function accSave(id){ const name=($('#accname')?.value||'').trim(); const 
   catch(e){ $('#accerr').textContent=e.message; } finally{ b.classList.remove('pending'); b.disabled=false; } }
 async function accArchive(id){ const b=event?.target; if(b&&!b.dataset.sure){ b.dataset.sure='1'; b.textContent='Tap again to delete'; return; }
   try{ const r=await API.rpc('acc_admin_archive',{p_id:id}); if(r.ok){ API.bust(); closeDrawer(true); ACC.gid=null; toast('Group deleted'); go('groups'); } }catch(e){ toast(e.message,'bad'); } }
+
+
+/* ---- Dec 6 (Austin): Home card for the $2,500 Accountability Team Sprint. Renders with Home from cached data only;
+   fresh group/sprint data loads in the background and patches the card. Shows only the viewer's own team totals. */
+const HTS_CLOSE_LOCAL='December 15 at 11:59 p.m. Central';
+const htsMoney=n=>{ const v=+n||0; return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2}).format(v); };
+function htsGroup(my){ if(!my||my.admin) return null; return (my.groups||[])[0]||null; }
+function htsProg(my,bd){ const now=Date.now();
+  if(now<ACC_SPRINT.start) return `<span class="pill">Starts at 12:01 a.m. CT</span>`;
+  const g=htsGroup(my); const team=g&&bd&&bd.visible!==false?(bd.standings||[]).find(r=>r.group_id===g.id):null;
+  const verified=team&&bd.recorded_at&&bd.sales_through;
+  if(now>=ACC_SPRINT.close&&!(verified&&bd.final)) return `<span class="pill">Sprint closed · Final numbers December 16</span>`;
+  if(!g) return `<span class="pill">Sprint is live · Dec 7–15 CT</span>`;
+  const M=g.members||[]; const sub=M.reduce((a,m)=>a+((m.stats||{}).videos||0),0), ap=M.reduce((a,m)=>a+((m.stats||{}).approved||0),0);
+  const counts=`<span>${fmt.int(sub)} sprint videos submitted</span><span>${fmt.int(ap)} approved</span>`;
+  if(!verified) return `<span>${esc(g.name)}</span>${counts}<span class="pill">Awaiting first verified update</span>`;
+  return `<span>${esc(g.name)}${bd.final?' · Final':''}</span><strong>${htsMoney(team.sales||0)}</strong><span>team sales</span>${counts}<span class="mini">updated ${accSprintRelative(bd.recorded_at)}</span>`; }
+function htsAct(my){ const noGroup=my&&!my.admin&&!(my.groups||[]).length;
+  if(noGroup) return `<div class="hts-note"><b>You're not on a team yet.</b> Comment on the Ravine Elite accountability announcement and Austin will check your spot.</div>`;
+  return `<button class="btn" onclick="go('groups')">Open my accountability group</button>`; }
+function homeTeamSprint(){ if(!S.admin&&S.accVis===false) return '';
+  const my=S.cache['acc_my{}']||null, bd=S.cache['acc_sprint_dec_get{}']||null;
+  setTimeout(htsRefresh,0);
+  return `<section class="card hts" id="hts" aria-label="Accountability Team Sprint">
+    <div class="hts-top"><div class="hts-copy"><div class="hts-eb">December 7–15 · Central Time</div><h2>$2,500 Accountability Team Sprint</h2>
+      <p>You and your team start at zero. Get in your group chat, pick an angle, and get your first video up.</p></div>
+      <div class="hts-act" id="htsAct">${htsAct(my)}</div></div>
+    <div class="hts-prog" id="htsProg">${htsProg(my,bd)}</div>
+    <details><summary>How it works</summary><ul>
+      <li><b>When:</b> starts December 7, 2026 at 12:01 a.m. Central and ends ${HTS_CLOSE_LOCAL}. Austin pulls and posts the final numbers on December 16.</li>
+      <li><b>How teams win:</b> the top three teams are ranked by combined Trybe-attributed Ravine sales during the sprint, only from brand new videos submitted and approved in that window. Older videos don't count, even if they're selling now.</li>
+      <li><b>Any angle counts:</b> gifting, top of funnel, bottom of funnel, all fair game. Views, number of submissions, affiliate sales and commissions don't decide the winners.</li>
+      <li><b>Prizes:</b> 1st: $1,500 per team, $500 each. 2nd: $750, $250 each. 3rd: $250 split evenly across the three creator spots. Seven teams of three.</li>
+      <li><b>Your group chat:</b> share hooks, scripts, video links, photos, screenshots and feedback. Austin can see every team's chat. You can't see other teams' chats.</li>
+      <li><b>First move:</b> drop your angle, your opening line, and when you're posting.</li>
+    </ul></details></section>`; }
+async function htsRefresh(){ try{ const [my,bd]=await Promise.all([API.page('acc_my',{},{stale:false}).catch(()=>null),API.page('acc_sprint_dec_get',{},{stale:false}).catch(()=>null)]);
+  if(my){ const v=!!my.visible; if(v!==S.accVis){ S.accVis=v; renderShell(); } }
+  const card=$('#hts'); if(!card) return; if(!S.admin&&my&&!my.visible){ card.remove(); return; }
+  $('#htsAct').innerHTML=htsAct(my); $('#htsProg').innerHTML=htsProg(my,bd); }catch(e){} }
 
 /* old My links page, no longer reachable */
 route('links_old',async()=>{  let L=null; try{ L=await API.page('my_links'); }catch(e){ if(e.code!=='NO_BACKEND') throw e; }
