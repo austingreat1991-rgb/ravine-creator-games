@@ -1,0 +1,6 @@
+-- Dec 7 2026 (run): app.acc_sprint_dec_import failed on its first real call with
+--   ERROR 42702: column reference "tracked" is ambiguous
+-- The plpgsql variable "tracked" had the same name as the per_member/totals column alias.
+-- Fix: the variable was renamed to v_tracked in four places (declare, "into board,v_tracked",
+-- "jsonb_array_length(p_rows)-v_tracked", and "'tracked',v_tracked" in the returned json).
+-- Nothing else in the function changed. The returned json key is still 'tracked'.
