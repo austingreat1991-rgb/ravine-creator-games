@@ -5119,7 +5119,12 @@ function accStatCard(m,me){ const st=m.stats||{}; const mine=m.id===me;
   </div></div>`; }
 
 /* December Team Sprint: separate from monthly personal sales, XP and rewards. */
-const ACC_SPRINT={start:Date.parse('2026-12-07T06:01:00Z'),close:Date.parse('2026-12-16T06:00:00Z')};
+/* Dec 15 (Austin): Round 2 = same groups, everyone back at zero, Dec 16 12:01 a.m. to Dec 31 11:59 p.m. CT.
+   Round 1 keeps its own snapshot and functions; the page picks the round live at load time. */
+const ACC_R2=Date.now()>=Date.parse('2026-12-16T06:00:00Z');
+const ACC_SPRINT=ACC_R2
+ ?{round:2,start:Date.parse('2026-12-16T06:01:00Z'),close:Date.parse('2027-01-01T06:00:00Z'),get:'acc_sprint_r2_get',imp:'acc_sprint_r2_import',label:'Dec 16–31',long:'December 16–31',startTxt:'December 16, 2026 at 12:01 a.m. Central',closeTxt:'December 31 at 11:59 p.m. Central',finalDay:'January 1',min:'2026-12-16T00:02',max:'2027-01-01T00:00',startShort:'Dec 16 at 12:01 a.m. CT'}
+ :{round:1,start:Date.parse('2026-12-07T06:01:00Z'),close:Date.parse('2026-12-16T06:00:00Z'),get:'acc_sprint_dec_get',imp:'acc_sprint_dec_import',label:'Dec 7–15',long:'December 7–15',startTxt:'December 7, 2026 at 12:01 a.m. Central',closeTxt:'December 15 at 11:59 p.m. Central',finalDay:'December 16',min:'2026-12-07T00:02',max:'2026-12-16T00:00',startShort:'Dec 7 at 12:01 a.m. CT'};
 const accSprintMoney=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
 const accSprintTime=t=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago',timeZoneName:'short'}).format(new Date(t));
 function accSprintRelative(t,now=Date.now()){
@@ -5143,7 +5148,7 @@ function accSprintPanel(board,state,admin){
   const videos=team?.videos??(baseline?0:null), sales=team?.sales??(baseline?0:null);
   const verified=team&&board.recorded_at&&board.sales_through;
   const status=verified?`<time datetime="${esc(board.recorded_at)}" title="Report covers sales through ${esc(accSprintTime(board.sales_through))}">${board.final?'Final · ':''}Verified ${accSprintRelative(board.recorded_at)}</time>`:(baseline?(Date.now()<ACC_SPRINT.start?'Starts at 12:01 a.m. CT · Starting at zero':'Starting at zero · Awaiting first verified refresh'):'No verified result for this team');
-  return `<section class="acc-sprint-inline" aria-label="Dec 7–15 team sprint"><div class="acc-sprint-line"><b>Team sprint · Dec 7–15 CT</b><span>${videos==null?'—':fmt.int(videos)} approved videos</span><span><strong>${sales==null?'—':accSprintMoney(sales)}</strong> team sales</span>${team?.rank!=null?`<span>#${team.rank}${team.tied?' (tie)':''}</span>`:''}<span class="mini">${status}</span></div>
+  return `<section class="acc-sprint-inline" aria-label="${ACC_SPRINT.label} team sprint"><div class="acc-sprint-line"><b>Team sprint${ACC_SPRINT.round>1?' · Round '+ACC_SPRINT.round:''} · ${ACC_SPRINT.label} CT</b><span>${videos==null?'—':fmt.int(videos)} approved videos</span><span><strong>${sales==null?'—':accSprintMoney(sales)}</strong> team sales</span>${team?.rank!=null?`<span>#${team.rank}${team.tied?' (tie)':''}</span>`:''}<span class="mini">${status}</span></div>
     ${admin?`<div class="acc-sprint-actions"><button class="btn soft sm" onclick="accSprintEdit()">Import Trybe snapshot</button><button class="btn gh sm" onclick="accSprintToggle(${!board.visible})">${board.visible?'Hide sprint':'Show sprint to teams'}</button>${!board.visible?'<span class="mini">Hidden from teams</span>':''}</div>`:''}
   </section>`;
 }
@@ -5167,8 +5172,8 @@ function accSprintParse(text){
 function accSprintEdit(){
   accSprintPreview=null;
   openDrawer(`<h2>Import a Trybe snapshot</h2><p class="mini">Pick the report’s sales coverage cutoff, not the time you downloaded it. The first saved snapshot locks team rosters for this sprint.</p>
-  <section><label for="accSprintThrough">Sales coverage end (Central Time)</label><br><input id="accSprintThrough" type="datetime-local" min="2026-12-07T00:02" max="2026-12-16T00:00" oninput="accSprintInvalidate()"></section>
-  <section><label for="accSprintCsv">Normalized Trybe CSV</label><textarea id="accSprintCsv" rows="9" spellcheck="false" placeholder="submission_id,sales_usd" oninput="accSprintInvalidate()"></textarea><p class="mini">Use Trybe-attributed sales per submission in USD, starting Dec 7 at 12:01 a.m. CT. Don’t use month-to-date sales, ad-platform sales, or a partial export. One row per video; header alone is only for an export with no results.</p></section>
+  <section><label for="accSprintThrough">Sales coverage end (Central Time)</label><br><input id="accSprintThrough" type="datetime-local" min="${ACC_SPRINT.min}" max="${ACC_SPRINT.max}" oninput="accSprintInvalidate()"></section>
+  <section><label for="accSprintCsv">Normalized Trybe CSV</label><textarea id="accSprintCsv" rows="9" spellcheck="false" placeholder="submission_id,sales_usd" oninput="accSprintInvalidate()"></textarea><p class="mini">Use Trybe-attributed sales per submission in USD, starting ${ACC_SPRINT.startShort}. Don’t use month-to-date sales, ad-platform sales, or a partial export. One row per video; header alone is only for an export with no results.</p></section>
   <section class="stack"><label><input type="checkbox" id="accSprintVerified" onchange="accSprintInvalidate()"> This export is complete for the sprint-to-cutoff window, in USD.</label>
   <label><input type="checkbox" id="accSprintFinal" onchange="accSprintInvalidate()"> Final audited results (full window; locks further imports).</label></section>
   <div class="acc-sprint-actions"><button id="accSprintPreview" class="btn" onclick="accSprintImport(true)">Preview standings</button><button id="accSprintSave" class="btn gh" onclick="accSprintImport(false)" disabled>Save snapshot</button></div>
@@ -5193,7 +5198,7 @@ async function accSprintImport(preview){
     const args={p_through:cutoff.toISOString(),p_rows:accSprintParse(csv.value),p_verified:true,p_final:final.checked};
     const key=JSON.stringify(args);
     if(!preview&&accSprintPreview?.key!==key) throw Error('Preview this snapshot before saving.');
-    const r=await API.rpc('acc_sprint_dec_import',{...args,p_preview:preview,p_expected:preview?null:accSprintPreview.standings});
+    const r=await API.rpc(ACC_SPRINT.imp,{...args,p_preview:preview,p_expected:preview?null:accSprintPreview.standings});
     if(!r?.ok) throw Error(r?.why||'Snapshot not saved.');
     if(!preview){saved=true; API.bust(); closeDrawer(true); await render(); toast(final.checked?'Final standings saved':'Trybe snapshot saved','good'); return;}
     accSprintPreview={key,standings:r.standings};
@@ -5206,7 +5211,7 @@ async function accSprintImport(preview){
 route('groups',async(p)=>{
   clearInterval(ACC.timer);
   const seq=RENDER_SEQ;
-  const sprintPromise=API.page('acc_sprint_dec_get',{},{ttl:15000,stale:false}).catch(()=>null);
+  const sprintPromise=API.page(ACC_SPRINT.get,{},{ttl:15000,stale:false}).catch(()=>null);
   const R=await API.page('acc_my',{},{ttl:15000,stale:false}); if(seq!==RENDER_SEQ) return null; S.accVis=!!R.visible;
   const G=R.groups||[]; const admin=!!R.admin;
   if(!admin&&!R.visible) return `<div class="empty"><div class="ill">${art('empty')}</div><h3>Accountability groups are coming soon</h3><p>Austin is setting them up now.</p></div>`;
@@ -5314,15 +5319,15 @@ async function accArchive(id){ const b=event?.target; if(b&&!b.dataset.sure){ b.
 
 /* ---- Dec 6 (Austin): Home card for the $2,500 Accountability Team Sprint. Renders with Home from cached data only;
    fresh group/sprint data loads in the background and patches the card. Shows only the viewer's own team totals. */
-const HTS_CLOSE_LOCAL='December 15 at 11:59 p.m. Central';
+const HTS_CLOSE_LOCAL=ACC_SPRINT.closeTxt;
 const htsMoney=n=>{ const v=+n||0; return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2}).format(v); };
 function htsGroup(my){ if(!my||my.admin) return null; return (my.groups||[])[0]||null; }
 function htsProg(my,bd){ const now=Date.now();
   if(now<ACC_SPRINT.start) return `<span class="pill">Starts at 12:01 a.m. CT</span>`;
   const g=htsGroup(my); const team=g&&bd&&bd.visible!==false?(bd.standings||[]).find(r=>r.group_id===g.id):null;
   const verified=team&&bd.recorded_at&&bd.sales_through;
-  if(now>=ACC_SPRINT.close&&!(verified&&bd.final)) return `<span class="pill">Sprint closed · Final numbers December 16</span>`;
-  if(!g) return `<span class="pill">Sprint is live · Dec 7–15 CT</span>`;
+  if(now>=ACC_SPRINT.close&&!(verified&&bd.final)) return `<span class="pill">Sprint closed · Final numbers ${ACC_SPRINT.finalDay}</span>`;
+  if(!g) return `<span class="pill">Sprint is live · ${ACC_SPRINT.label} CT</span>`;
   const M=g.members||[]; const sub=M.reduce((a,m)=>a+((m.stats||{}).videos||0),0), ap=M.reduce((a,m)=>a+((m.stats||{}).approved||0),0);
   const counts=`<span>${fmt.int(sub)} sprint videos submitted</span><span>${fmt.int(ap)} approved</span>`;
   if(!verified) return `<span>${esc(g.name)}</span>${counts}<span class="pill">Awaiting first verified update</span>`;
@@ -5331,22 +5336,22 @@ function htsAct(my){ const noGroup=my&&!my.admin&&!(my.groups||[]).length;
   if(noGroup) return `<div class="hts-note"><b>You're not on a team yet.</b> Comment on the Ravine Elite accountability announcement and Austin will check your spot.</div>`;
   return `<button class="btn" onclick="go('groups')">Open my accountability group</button>`; }
 function homeTeamSprint(){ if(!S.admin&&S.accVis===false) return '';
-  const my=S.cache['acc_my{}']||null, bd=S.cache['acc_sprint_dec_get{}']||null;
+  const my=S.cache['acc_my{}']||null, bd=S.cache[ACC_SPRINT.get+'{}']||null;
   setTimeout(htsRefresh,0);
   return `<section class="card hts" id="hts" aria-label="Accountability Team Sprint">
-    <div class="hts-top"><div class="hts-copy"><div class="hts-eb">December 7–15 · Central Time</div><h2>$2,500 Accountability Team Sprint</h2>
+    <div class="hts-top"><div class="hts-copy"><div class="hts-eb">${ACC_SPRINT.round>1?'Round '+ACC_SPRINT.round+' · ':''}${ACC_SPRINT.long} · Central Time</div><h2>${ACC_SPRINT.round>1?'Accountability Team Sprint · Round 2':'$2,500 Accountability Team Sprint'}</h2>
       <p>You and your team start at zero. Get in your group chat, pick an angle, and get your first video up.</p></div>
       <div class="hts-act" id="htsAct">${htsAct(my)}</div></div>
     <div class="hts-prog" id="htsProg">${htsProg(my,bd)}</div>
     <details><summary>How it works</summary><ul>
-      <li><b>When:</b> starts December 7, 2026 at 12:01 a.m. Central and ends ${HTS_CLOSE_LOCAL}. Austin pulls and posts the final numbers on December 16.</li>
+      <li><b>When:</b> starts ${ACC_SPRINT.startTxt} and ends ${HTS_CLOSE_LOCAL}. ${ACC_SPRINT.round>1?'Same groups as Round 1, and every team starts back at zero. ':''}Austin pulls and posts the final numbers on ${ACC_SPRINT.finalDay}.</li>
       <li><b>How teams win:</b> the top three teams are ranked by combined Trybe-attributed Ravine sales during the sprint, only from brand new videos submitted and approved in that window. Older videos don't count, even if they're selling now.</li>
       <li><b>Any angle counts:</b> gifting, top of funnel, bottom of funnel, all fair game. Views, number of submissions, affiliate sales and commissions don't decide the winners.</li>
-      <li><b>Prizes:</b> 1st: $1,500 per team, $500 each. 2nd: $750, $250 each. 3rd: $250 split evenly across the three creator spots. Teams of three.</li>
+      ${ACC_SPRINT.round>1?'<li><b>Prizes:</b> Austin posts the Round 2 prizes in Ravine Elite.</li>':'<li><b>Prizes:</b> 1st: $1,500 per team, $500 each. 2nd: $750, $250 each. 3rd: $250 split evenly across the three creator spots. Teams of three.</li>'}
       <li><b>Your group chat:</b> share hooks, scripts, video links, photos, screenshots and feedback. Austin can see every team's chat. You can't see other teams' chats.</li>
       <li><b>First move:</b> drop your angle, your opening line, and when you're posting.</li>
     </ul></details></section>`; }
-async function htsRefresh(){ try{ const [my,bd]=await Promise.all([API.page('acc_my',{},{stale:false}).catch(()=>null),API.page('acc_sprint_dec_get',{},{stale:false}).catch(()=>null)]);
+async function htsRefresh(){ try{ const [my,bd]=await Promise.all([API.page('acc_my',{},{stale:false}).catch(()=>null),API.page(ACC_SPRINT.get,{},{stale:false}).catch(()=>null)]);
   if(my){ const v=!!my.visible; if(v!==S.accVis){ S.accVis=v; renderShell(); } }
   const card=$('#hts'); if(!card) return; if(!S.admin&&my&&!my.visible){ card.remove(); return; }
   $('#htsAct').innerHTML=htsAct(my); $('#htsProg').innerHTML=htsProg(my,bd); }catch(e){} }
