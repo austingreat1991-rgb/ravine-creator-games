@@ -11,7 +11,7 @@ const H=()=>({headers:{Authorization:'Bearer '+__RVTK(),'x-timezone':'America/Ch
 const get=async u=>{ for(let t=0;t<8;t++){ let st=0; try{ const r=await fetch(u,H()); st=r.status; if(r.ok) return r.json(); if(r.status===404) return null; }catch(e){ st='x'; } P.codes[st]=(P.codes[st]||0)+1; await new Promise(z=>setTimeout(z,(st===429?4000:1000)*(t+1))); } return undefined; };
 const today=new Date(Date.now()-6*3600e3).toISOString().slice(0,10);
 const dm=(d,n)=>{ const x=new Date(d+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()-n); return x.toISOString().slice(0,10); };
-const W={'7d':[dm(today,6),today],'30d':[dm(today,29),today],[MONTH]:[M0,today],'all':['2026-08-01',today]};
+const W={'7d':[dm(today,6),today],'30d':[dm(today,29),today],[MONTH]:[M0,today],'all':['2026-01-01',today]};
 out.W=W; out.today=today; out.at=new Date().toISOString();
 for(const [k,[f,t]] of Object.entries(W)){ P.phase='list'; let page=1,tp=1,vids=[]; do{ const j=await get(`/backend/api/brand/${B}/analytics/dashboard/videos?limit=500&page=${page}&attribution=trybe&dateFrom=${f}&dateTo=${t}`); if(!j) throw new Error('list'); tp=j.data.pagination?.totalPages||1; vids=vids.concat(j.data.videos); page++; }while(page<=tp);
   out.V[k]=vids.map(v=>[v.submissionId,v.sales||0,v.spend||0,v.metaPurchaseValue||0,v.thumbstopRate,v.activeAdsCount||0]); P.n[k]=vids.length; out.S[k]=[];
