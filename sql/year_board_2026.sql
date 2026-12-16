@@ -60,7 +60,17 @@ begin
        from (select (e->>'creator_id')::uuid cid, e->>'name' name, rank() over (order by (e->>'sales')::numeric desc) rk,
                     count(*) over (partition by (e->>'sales')::numeric) n
                from jsonb_array_elements(yall) e where (e->>'eligible')::boolean and (e->>'sales')::numeric > 0) x), '[]'::jsonb),
+    -- Dec 16 (Austin): everyone with 2026 sales, sales rank, eligible or not, and their trip place. Names only, never amounts.
+    'everyone', coalesce((select jsonb_agg(jsonb_build_object('rank', x.rk, 'name', x.name, 'me', x.cid = me, 'tied', x.n > 1,
+                       'lvl', app._lb_lvl(x.cid), 'eligible', x.el, 'trip_rank', x.trk) order by x.rk, x.name)
+       from (select (e->>'creator_id')::uuid cid, e->>'name' name, (e->>'eligible')::boolean el,
+                    rank() over (order by (e->>'sales')::numeric desc) rk,
+                    count(*) over (partition by (e->>'sales')::numeric) n,
+                    case when (e->>'eligible')::boolean then
+                      (select count(*) + 1 from jsonb_array_elements(yall) f where (f->>'eligible')::boolean and (f->>'sales')::numeric > (e->>'sales')::numeric) end trk
+               from jsonb_array_elements(yall) e where (e->>'sales')::numeric > 0) x), '[]'::jsonb),
     'me', case when me is null then null else jsonb_build_object(
+       'overall', (select count(*) + 1 from jsonb_array_elements(yall) e where (e->>'sales')::numeric > coalesce(my_s, 0) and (e->>'creator_id')::uuid <> me),
        'eligible', coalesce(my_el, false), 'sales', coalesce(my_s, 0),
        'rank', case when coalesce(my_s, 0) > 0 then my_rk end,
        'gap_next', case when nxt is not null then round(nxt - my_s + 0.01, 2) end,
