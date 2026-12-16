@@ -2334,7 +2334,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261207-teams9";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261216-year1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -2544,6 +2544,12 @@ const FX={
       case 'request_claim': return FX.claim(m,a);
       case 'admin': return d(FX.data.admin);
       case 'approve_quest': case 'return_quest': case 'reject_quest': return FX.adminDecide(name,a);
+      case 'my_year_board': { const nm=['Avery Stone','Blake Rivers','Casey Hollow','Drew Pike','Emery Lane','Finley Shaw','Gray Holt','Harper Vale','Jordan Reed','Kendall Moss','Logan Price','Morgan Fry']; const pop=FX.who!=='empty'&&FX.who!=='admin';
+        const rows=nm.map((n,i)=>({rank:i+1,name:n,me:false,tied:false,lvl:i%4,trip:i<10})); if(pop){ rows.splice(11,1,{rank:12,name:m.home.creator.display_name,me:true,tied:false,lvl:1,trip:false}); }
+        return {year:2026,frozen:false,data_through:new Date(Date.now()-3600e3).toISOString(),ranked:rows.length,spots:10,rows,me:FX.who==='admin'?null:pop?{eligible:true,sales:41230.55,rank:12,gap_next:2210.4,gap_trip:6120.75}:{eligible:false,sales:0,rank:null,gap_next:null,gap_trip:null}}; }
+      case 'year_board_admin': return {frozen:false,data_through:new Date(Date.now()-3600e3).toISOString(),rows:['Avery Stone','Blake Rivers','Casey Hollow','Drew Pike','Emery Lane'].map((n,i)=>({id:'fx'+i,name:n,sales:90000-i*15000,eligible:i!==2,rank:i+1}))};
+      case 'trip_eligible_set': return {ok:true,eligible:!!a.p_on};
+      case 'year_board_freeze': return {ok:true,rows:5};
       case 'acc_my': return {visible:false,admin:FX.who==='admin',me:null,groups:[]};
       default: throw new Error('fixture: unknown rpc '+name);
     }
@@ -2697,10 +2703,10 @@ const NAV=[
  ['Home',[['home','Home','home']]],
  ['Create',[['library','Angle Library','grid'],['spy','Spyboard','eye'],['broll','B-roll','film']]],
  ['Progress',[['quests','Quests','target'],['rewards','Rewards','gift'],['armory','Armory','shield'],['submissions','My submissions','check'],['analytics','Analytics','chart'],['links','Snowball Affiliate Dashboard','link']]],
- ['Compete',[['leaderboard','Leaderboard','star'],['compete',NOV?MONTH_NAME+' challenge':'October competition','trophy'],['pace','My pace','gauge']]],
+ ['Compete',[['leaderboard','Leaderboard','star'],['year','2026 leaderboard','trophy'],['compete',NOV?MONTH_NAME+' challenge':'October competition','trophy'],['pace','My pace','gauge']]],
  ['Team',[['groups','Accountability group','user']]],
  ['Profile',[['profile','My profile','user']]],
- ['Admin',[['admin','Review queue','check'],['admin_pace','Elite cut line','gauge'],...(DEC?[]:[['admin_contest','Contest & imports','gear']]),['admin_rewards',NOV?'Rewards & payouts':'Rewards & claims','gift']]],
+ ['Admin',[['admin','Review queue','check'],['admin_pace','Elite cut line','gauge'],['admin_trip','Trip list','star'],...(DEC?[]:[['admin_contest','Contest & imports','gear']]),['admin_rewards',NOV?'Rewards & payouts':'Rewards & claims','gift']]],
 ];
 const MOB=[['home','Home','home'],['quests','Quests','target'],['compete','Compete','trophy'],['submissions','Videos','check'],['more','More','menu']];
 const TITLES=Object.fromEntries(NAV.flatMap(g=>g[1]).map(n=>[n[0],n[1]]));
@@ -4253,7 +4259,7 @@ route('leaderboard',async(p)=>{
       <div class="rc you"><span class="rk">#${me.rank}</span>${me.move?`<span class="mvp ${me.move>0?'':'dn'}">${me.move>0?'▲ +':'▼ −'}${Math.abs(me.move)} PLACE${Math.abs(me.move)===1?'':'S'}<span class="sr"> since ${esc(fmt.date(lb.since))}</span></span>`:''}${avRing(myRow?.name||S.me?.display_name||'You',54)}<b class="nm">${esc(myRow?.name||S.me?.display_name||'You')} · You</b>
         <div class="facts"><span>Your sales: <b>${money(me.gmv||0)}</b> (private to you)</span>${me.rank!==1&&me.gap!=null?`<span>Next place: <b>${money(me.gap)}</b> away</span>`:''}${me.tied?'<span>Tied</span>':''}</div></div>
       ${me.below_name?rc(me.below_rank,me.below_name,me.below_lvl):`<div class="rc empty cm-carbon"><span>Nobody is behind you yet.</span></div>`}`}</section>`;
-  return `${ph(NOV?`The ${MONTH_NAME} leaderboard`:'October leaderboard',`Official ${NOV?MONTH_NAME:'October'} sales standings. <span class="mini" style="display:block;margin-top:4px">${ico('info',14)} Ranked by GMV from videos you posted in ${NOV?MONTH_NAME:'October'} · other creators' amounts stay private${lb.data_through?` · updated ${esc(fmt.dt(lb.data_through))}`:''}</span>`,{acts:`<button class="btn gh" onclick="openRules()">${ico('book')} Rules</button>`})}
+  return `${ph(NOV?`The ${MONTH_NAME} leaderboard`:'October leaderboard',`Official ${NOV?MONTH_NAME:'October'} sales standings. <span class="mini" style="display:block;margin-top:4px">${ico('info',14)} Ranked by GMV from videos you posted in ${NOV?MONTH_NAME:'October'} · other creators' amounts stay private${lb.data_through?` · updated ${esc(fmt.dt(lb.data_through))}`:''}</span>`,{acts:`<button class="btn gh" onclick="openRules()">${ico('book')} Rules</button><button class="btn gh" onclick="go('year')">${ico('trophy')} 2026 leaderboard</button>`})}
   ${pod.length?`<div class="pcards" aria-label="Top 3">${[pod[1],pod[0],pod[2]].filter(Boolean).map(pcard).join('')}</div>`:''}
   ${race}
   <div class="sec" style="margin-top:8px"><h2>Official race</h2><span class="mini">${lb.ranked} ranked${lb.not_ranked?` · ${lb.not_ranked} still at $0`:''}${lb.since?` · movement since ${fmt.date(lb.since)}`:' · no earlier snapshot to compare yet'}</span></div>
@@ -4268,6 +4274,49 @@ route('leaderboard',async(p)=>{
   ${myRow&&all&&myRow.rank>10?`<div class="mestick"><div class="rn">#${myRow.rank}</div>${avatar(myRow.name,30)}<div style="min-width:0;flex:1"><div class="nm">${nmc(myRow.name,myRow.lvl)} <span class="you">YOU</span></div><div class="mini">${me.gap!=null?`${money(me.gap)} to pass #${me.next_rank}`:''}${me.below_name?` · #${me.below_rank} is ${money(me.lead||0)} behind you`:''}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:800;color:var(--gold)">${money(me.gmv)}</div><div class="mini">your GMV</div></div></div>`:''}
   <div class="note" style="margin-top:14px">Updated with each Trybe refresh${lb.data_through?` · last one ${fmt.dt(lb.data_through)}`:''}. ${NOV?`GMV here only counts videos you posted in ${MONTH_NAME}, resubmits included, so it can be lower than the ${MONTH_NAME} sales on your Home page and in Trybe.`:'GMV here only counts videos you submitted and got approved in October, so it can be lower than the October sales on your Home page.'}</div>`;
 });
+
+/* ---------------- 2026 leaderboard (Dec 16, Austin): the Colorado trip race.
+   Lists only creators Austin marked trip-eligible (face in content + a 1:1 call). Names and ranks only.
+   You see your own 2026 sales and how far you are from the next place and from #10. Reads app.my_year_board. */
+const TRIP_TXT='Top 10 Ravine creators of 2026 go to Colorado, March 5 to 8, 2027. Flights, the house and food are covered.';
+function ybRow(r){ return `<div class="lbrow2 ${r.me?'me':''}" role="row"><div class="rk" role="cell">#${r.rank}</div><div class="cr" role="cell">${avRing(r.name,30)}<span class="nm">${nmc(r.name,r.lvl)}${r.me?' <span class="you">YOU</span>':''}${r.tied?' <span class="mini">tie</span>':''}</span></div>
+  <div class="mvc" role="cell">${r.trip?'<span class="up">TRIP SPOT</span>':'<span aria-hidden="true">—</span>'}<span class="sr">${r.trip?'inside the top 10':'outside the top 10'}</span></div>
+  <div class="st" role="cell"><span>${ico('lock',12)} Sales private</span></div></div>`; }
+route('year',async(p)=>{
+  let Y; try{ Y=await API.page('my_year_board'); }catch(e){ if(e.code==='NO_BACKEND') return `${ph('2026 leaderboard','',{eyebrow:'Compete'})}${emptyState('Coming soon','The year leaderboard is being set up.','','leader')}`; throw e; }
+  const rows=Y.rows||[], me=Y.me||{}, all=p.all==='1', shown=all?rows:rows.slice(0,10), myRow=rows.find(r=>r.me), meHidden=myRow&&!shown.includes(myRow);
+  const left=Math.max(0,Math.floor((Date.parse('2027-01-01T06:00:00Z')-Date.now())/864e5));
+  const card=(inner)=>`<div class="card hi" style="margin-bottom:14px" aria-label="Your 2026"><div class="lbl">Your 2026 · only you see your number</div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px">${me.rank?`<b style="font-family:var(--mono);font-size:28px">#${me.rank}</b>`:''}<div style="min-width:0;flex:1"><div>Your 2026 sales: <b>${money(me.sales||0)}</b></div>${inner}</div></div></div>`;
+  const you=S.admin?'':!me.eligible?card(`${me.rank?`<div class="mini" style="margin-top:4px">That would put you at #${me.rank} on this board.${me.gap_trip!=null?` You're ${money(me.gap_trip)} away from the #10 spot.`:''}</div>`:''}<div class="mini" style="margin-top:4px">To show on this board you need two things: your face in your content, and a 1:1 call with Austin.</div>`)
+    :card(`<div class="mini" style="margin-top:4px">${!me.rank?'Your first sale puts you on the board.':me.rank<=10?'<b>You are in a trip spot.</b> Hold it through Dec 31.':`<b>${money(me.gap_trip)}</b> away from the #10 spot.`}${me.rank>1&&me.gap_next!=null?` Next place is ${money(me.gap_next)} away.`:''}</div>`);
+  return `${ph('2026 leaderboard',`${esc(TRIP_TXT)} <span class="mini" style="display:block;margin-top:4px">${ico('info',14)} Ranked by your 2026 Ravine sales on Trybe · other creators' amounts stay private${Y.data_through?` · updated ${esc(fmt.dt(Y.data_through))}`:''}</span>`,{eyebrow:'Compete',acts:`<button class="btn gh" onclick="ybRules()">${ico('book')} How to get in</button><button class="btn gh" onclick="go('leaderboard')">${ico('star')} ${esc(MONTH_NAME)} board</button>`})}
+  ${Y.frozen?`<div class="note" style="margin-bottom:12px"><b>2026 is final.</b> Austin will DM the top 10 to lock in dates.</div>`:`<div class="note" style="margin-bottom:12px"><b>${left} day${left===1?'':'s'} left in 2026.</b> If someone can't make the trip, the spot goes to the next creator in line, so every place near the top counts.</div>`}
+  ${you}
+  <div class="sec" style="margin-top:8px"><h2>The race to Colorado</h2><span class="mini">${Y.ranked||0} ranked · top ${Y.spots||10} get a trip spot</span></div>
+  ${rows.length?`<div class="lbt" role="table" aria-label="2026 standings"><div class="lbt-h" role="row"><span role="columnheader">Rank</span><span role="columnheader">Creator</span><span role="columnheader">Trip</span><span role="columnheader">Status</span></div>${shown.map(ybRow).join('')}
+    ${meHidden?`<div class="lbgap">⋯</div>${ybRow(myRow)}`:''}</div>
+    ${rows.length>10?`<button class="btn gh" style="width:100%;margin-top:10px" onclick="go('year',${all?'{}':"{all:'1'}"})">${all?'Show top 10 only':`Show all ${rows.length} places`}</button>`:''}`
+   :emptyState('Nobody is on the board yet','The board fills in after the next numbers refresh.','','leader')}
+  <div class="note" style="margin-top:14px">Updated with each Trybe refresh. Counts all your Ravine video sales this year, not just this month, so it is higher than your ${esc(MONTH_NAME)} number.</div>`;
+});
+function ybRules(){ openDrawer(`<h2>How to get a trip spot</h2><p>${esc(TRIP_TXT)}</p>
+  <section><h3>You need all three</h3><ul><li>Finish 2026 in the top 10 Ravine creators by sales.</li><li>Show your face in your content.</li><li>Have had a 1:1 call with Austin.</li></ul></section>
+  <section><h3>How it works</h3><ul><li>Ranked by 2026 Ravine sales on Trybe. Snowball affiliate sales do not count here.</li><li>The board only lists creators who meet the face and call rules. If you don't see yourself, you'll still see your own sales and where they would place you.</li><li>2026 ends Dec 31 at 11:59 pm Central. After that the board is locked.</li><li>Austin DMs the top 10 to lock in dates. If someone can't make it, the spot goes to the next creator in line.</li></ul></section>`); }
+
+/* admin: who is trip-eligible, everyone's 2026 sales, and the Jan 1 lock */
+route('admin_trip',async()=>{
+  let A; try{ A=await API.page('year_board_admin',{},{force:true}); }catch(e){ if(e.code==='NO_BACKEND') return `${ph('Trip list','',{eyebrow:'Admin'})}${emptyState('One SQL paste needed','Run sql/year_board_2026.sql in Supabase.','','leader')}`; throw e; }
+  const R=(A.rows||[]).filter(r=>Number(r.sales)>0), Z=(A.rows||[]).filter(r=>!(Number(r.sales)>0)); let pos=0;
+  const row=r=>{ const el=r.eligible; if(el) pos++; return `<div class="lbrow2" role="row" id="te_${r.id}"><div class="rk" role="cell">#${r.rank}</div><div class="cr" role="cell"><span class="nm">${esc(r.name)}</span>${el&&pos<=10?' <span class="you">TRIP #'+pos+'</span>':''}</div>
+    <div class="mvc" role="cell" style="font-family:var(--mono)">${money(r.sales)}</div><div class="st" role="cell"><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" ${el?'checked':''} onchange="tripSet('${r.id}',this.checked,this)"> Eligible</label></div></div>`; };
+  return `${ph('Trip list',`Every Elite roster creator by 2026 Trybe sales (admin only). Tick <b>Eligible</b> once someone shows their face and has had a 1:1 call with you. Only ticked creators appear on the creators' 2026 leaderboard.${A.data_through?` <span class="mini" style="display:block;margin-top:4px">Updated ${esc(fmt.dt(A.data_through))}</span>`:''}`,{eyebrow:'Admin',acts:`<button class="btn gh" onclick="go('year')">${ico('star')} Creator view</button>`})}
+  <div class="lbt" role="table" aria-label="Trip list"><div class="lbt-h" role="row"><span role="columnheader">Sales rank</span><span role="columnheader">Creator</span><span role="columnheader">2026 sales</span><span role="columnheader">Trip</span></div>${R.map(row).join('')}</div>
+  ${Z.length?`<div class="mini" style="margin-top:10px">${Z.length} roster creators have no 2026 sales yet.</div>`:''}
+  <div class="card" style="margin-top:18px"><h3>Lock 2026</h3><p style="margin-top:6px">${A.frozen?'2026 is locked. The board will not change.':'Do this on Jan 1 after the last 2026 numbers run, so January sales never count. It can\'t be undone from the app.'}</p>
+   ${A.frozen?'':`<div class="row" style="margin-top:10px"><button class="btn gh" id="ybf1" onclick="this.style.display='none';$('#ybf2').style.display=''">Lock 2026 now</button><button class="btn" id="ybf2" style="display:none" onclick="ybFreeze()">Yes, lock it for good</button></div>`}</div>`;
+});
+async function tripSet(id,on,el){ el.disabled=true; try{ const r=await API.rpc('trip_eligible_set',{p_creator:id,p_on:on}); if(!r.ok) throw new Error('not saved'); toast(on?'Marked eligible':'Removed from the trip list','good'); API.bust(); render(); }catch(e){ el.checked=!on; el.disabled=false; toast(e.message,'bad'); } }
+async function ybFreeze(){ try{ const r=await API.rpc('year_board_freeze'); if(!r.ok){ toast(r.why||'Not locked','bad'); return; } toast(`2026 locked · ${r.rows} creators`,'good'); API.bust(); render(); }catch(e){ toast(e.message,'bad'); } }
 
 /* ---------------- My pace (Austin, Oct 29): your Ravine Elite spot. One score out of 100 built from this month's
    sales, approved videos and quests. The bottom 20 on the roster move down to the Academy. Own numbers only. */
