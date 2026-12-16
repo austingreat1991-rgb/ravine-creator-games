@@ -38,19 +38,19 @@ create or replace function app._year_sales() returns table (creator_id uuid, nam
 create or replace function app.my_year_board() returns jsonb
  language plpgsql stable security definer set search_path to 'app', 'public' as $f$
 declare me uuid := app.my_creator_id(); frozen boolean := exists (select 1 from app.year_board_final);
-  dt timestamptz; Y jsonb; my_s numeric; my_el boolean; my_rk int; tenth numeric; nxt numeric; elig_n int;
+  dt timestamptz; yall jsonb; my_s numeric; my_el boolean; my_rk int; tenth numeric; nxt numeric; elig_n int;
 begin
   dt := case when frozen then (select max(data_through) from app.year_board_final)
              else (select max(data_through) from app.video_metrics where range_key = 'all') end;
-  select coalesce(jsonb_agg(to_jsonb(y)), '[]'::jsonb) into Y from app._year_sales() y;
+  select coalesce(jsonb_agg(to_jsonb(y)), '[]'::jsonb) into yall from app._year_sales() y;
   select (e->>'sales')::numeric, (e->>'eligible')::boolean into my_s, my_el
-    from jsonb_array_elements(Y) e where (e->>'creator_id')::uuid = me;
-  select count(*) into elig_n from jsonb_array_elements(Y) e where (e->>'eligible')::boolean and (e->>'sales')::numeric > 0;
-  select (e->>'sales')::numeric into tenth from jsonb_array_elements(Y) e
+    from jsonb_array_elements(yall) e where (e->>'creator_id')::uuid = me;
+  select count(*) into elig_n from jsonb_array_elements(yall) e where (e->>'eligible')::boolean and (e->>'sales')::numeric > 0;
+  select (e->>'sales')::numeric into tenth from jsonb_array_elements(yall) e
    where (e->>'eligible')::boolean and (e->>'sales')::numeric > 0 order by (e->>'sales')::numeric desc offset 9 limit 1;
   -- where you are (or would be) among trip-eligible creators
   if coalesce(my_s, 0) > 0 then
-    select count(*) + 1, min((e->>'sales')::numeric) into my_rk, nxt from jsonb_array_elements(Y) e
+    select count(*) + 1, min((e->>'sales')::numeric) into my_rk, nxt from jsonb_array_elements(yall) e
      where (e->>'eligible')::boolean and (e->>'sales')::numeric > my_s and (e->>'creator_id')::uuid <> me;
   end if;
   return jsonb_build_object(
@@ -59,7 +59,7 @@ begin
                        'tied', x.n > 1, 'lvl', app._lb_lvl(x.cid), 'trip', x.rk <= 10) order by x.rk, x.name)
        from (select (e->>'creator_id')::uuid cid, e->>'name' name, rank() over (order by (e->>'sales')::numeric desc) rk,
                     count(*) over (partition by (e->>'sales')::numeric) n
-               from jsonb_array_elements(Y) e where (e->>'eligible')::boolean and (e->>'sales')::numeric > 0) x), '[]'::jsonb),
+               from jsonb_array_elements(yall) e where (e->>'eligible')::boolean and (e->>'sales')::numeric > 0) x), '[]'::jsonb),
     'me', case when me is null then null else jsonb_build_object(
        'eligible', coalesce(my_el, false), 'sales', coalesce(my_s, 0),
        'rank', case when coalesce(my_s, 0) > 0 then my_rk end,
