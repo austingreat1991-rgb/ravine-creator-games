@@ -19,6 +19,9 @@ const catalog=()=>[
   Q('nov_aff_story3','Affiliate','Post 3 stories with your link','Three stories with your affiliate link.',10),
   Q('nov_aff_first','Affiliate','First affiliate sale','Make your first affiliate sale.',15,{per_period_limit:1}),
   Q('nov_boss_p2','Boss','Boss: 10 videos in a half','Ten approved original videos in one half.',60,{locked:true,min_prestige:2,min_prestige_name:'Prestige II',per_period_limit:1}),
+  Q('nov_reddit_home','Community','Post in r/RavineEarProtection','Contribute original content to Ravine’s official subreddit.',4,{per_period_limit:6,max_xp:48,proof:[{field:'post',label:'Link to your Reddit post',type:'url',required:true,shot:false},{field:'format',label:'What you posted',type:'choice',options:['Review','Testimonial or story','Meme','Picture or gear showcase','Video or demo','Link or code share'],required:true}]}),
+  Q('nov_reddit_answer','Community','Answer a real question on Reddit','Answer an existing question about hearing protection from your own experience.',8,{per_period_limit:4,max_xp:64,proof:[{field:'comment',label:'Link to your comment',type:'url',required:true,shot:false},{field:'community',label:'Which community',type:'text',required:true,min:3}]}),
+  Q('nov_reddit_post','Community','Post in a new Reddit community','Make an original post in a relevant community from the directory.',15,{per_period_limit:2,max_xp:60,proof:[{field:'post',label:'Link to your Reddit post',type:'url',required:true,shot:false},{field:'community',label:'Which community',type:'text',required:true,min:3},{field:'format',label:'Format',type:'choice',options:['Review','Testimonial or story','Meme','Picture or gear showcase','Video or demo'],required:true}]}),
 ];
 const FX_SALES=293000;   // Nov 16 rules: every tier needs sales (Trybe + affiliate)
 const tiersOf=(xp,cc)=>[['t1','Builder',50,2,5000,100000],['t2','Operator',100,4,10000,250000],['t3','Elite',200,8,25000,500000]].map(([id,name,x,c,cents,sc])=>({id,name,xp_required:x,concepts_required:c,sales_required_cents:sc,cash_total_cents:cents,published:true,draft:false,prestige_level:0,
@@ -38,6 +41,9 @@ function creator(name,kind){
     I('oct_hooks3','in_progress',{draft:{videos:['fx000001abcd','fx000002abcd']}});
     I('oct_objection','submitted',{submitted_at:iso(-6*H)});
     I('oct_concepts5','approved',{xp:15}); cat.find(c=>c.quest_key==='oct_concepts5').done_in_period=1;
+    I('nov_reddit_home','approved',{xp:4,submitted_at:iso(-2*D),draft:{post:'https://www.reddit.com/r/RavineEarProtection/comments/fixture1',format:'Review'}}); cat.find(c=>c.quest_key==='nov_reddit_home').done_in_period=1; cat.find(c=>c.quest_key==='nov_reddit_home').xp_this_period=4;
+    I('nov_reddit_answer','submitted',{submitted_at:iso(-4*H),draft:{comment:'https://www.reddit.com/r/Shooting/comments/fixture2',community:'r/Shooting'}});
+    I('nov_reddit_post','needs_changes',{submitted_at:iso(-1*D),review_note:'The disclosure is in the last line. Move it to the top of the post, then resubmit.',draft:{post:'https://www.reddit.com/r/HuntingGear/comments/fixture3',community:'r/HuntingGear',format:'Review'}});
     I('oct_recreate','approved',{xp:30}); I('oct_win_post','approved',{xp:10}); I('oct_weakspot','approved',{xp:20});
     cat.find(c=>c.quest_key==='oct_recreate').done_in_period=1; cat.find(c=>c.quest_key==='oct_win_post').done_in_period=1; cat.find(c=>c.quest_key==='oct_weakspot').done_in_period=1;
     cat.forEach(c=>{ c.completions_total=c.done_in_period; }); }
