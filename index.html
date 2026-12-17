@@ -2314,6 +2314,46 @@ html.xmas .snowtog{display:flex}
 .hts ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--tx2);font-size:14px}
 .hts ul b{color:var(--tx)}
 @media (max-width:640px){.hts{padding:14px}.hts h2{font-size:22px}.hts-act{min-width:0;width:100%}.hts-note{max-width:none}}
+
+
+.rd-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rd-obj{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.rd-obj .card{display:grid;gap:6px}.rd-obj p,.rd-home p,.rd-tier span{color:var(--tx2)}
+.rd-home-h{display:flex;gap:12px;align-items:center}.rd-home-h img{border-radius:50%;background:#000}.rd-home-h div{flex:1;min-width:0;display:grid}.rd-home-h b{font-size:18px}
+.rd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rd-chips span{display:inline-flex;gap:6px;align-items:center;background:var(--sf3,#1e2229);border:1px solid var(--ln);border-radius:999px;padding:6px 12px;font-size:13px}
+.rd-chips.seo span{border-color:#FF6E2044}
+.note.warn{border-left:3px solid #E8B64A}
+.rd-tiers{display:grid;gap:10px}.rd-tier summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:pointer}.rd-tier summary::-webkit-details-marker{display:none}
+.rd-tier summary>span:nth-child(2){flex:1;display:grid}.rd-tier summary small{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#FF6E20;font-weight:800}.rd-tier summary b{font-size:17px}
+.rd-tier summary i{font-style:normal;font-weight:800;background:var(--sf3,#1e2229);border-radius:999px;padding:3px 10px;font-size:13px}
+.rd-comm{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:12px}
+.rd-comm a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-decoration:none;color:inherit;background:var(--sf3,#1e2229);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;min-width:0}
+.rd-comm a b{color:#FF8A45;overflow-wrap:anywhere}.rd-comm a span{grid-column:1;font-size:12.5px}.rd-comm a svg{grid-row:1/3;grid-column:2;align-self:center;opacity:.6}.rd-comm a:hover{border-color:#FF6E2077}
+.rd-fmt-h .rd-ic{font:800 16px var(--disp,BC,sans-serif)}.rd-exl{display:grid;gap:8px}
+.rd-start{display:grid;gap:4px}.rd-chk{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--ln)}.rd-chk:last-child{border-bottom:0}.rd-chk span{flex:1}.rd-chk input{width:18px;height:18px;accent-color:#FF6E20}
+.rd-chk input:checked+span{text-decoration:line-through;color:var(--tx2)}
+.rd-big{margin-top:24px;border-radius:var(--r,16px);padding:22px;background:radial-gradient(120% 120% at 100% 0%,#FF6E2022,transparent 55%),var(--sf2,#171a1f);border:1px solid #FF6E2044}
+.rd-big h2{font:800 28px/1.05 var(--disp,BC,sans-serif);text-transform:uppercase;margin:6px 0 10px}.rd-big p{color:var(--tx2)}
+.rd-steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}@media(min-width:1000px){.rd-steps{grid-template-columns:repeat(3,1fr)!important}}
+/* Reddit hub (Dec 17) */
+.rd-hero{position:relative;border-radius:var(--r,16px);overflow:hidden;border:1px solid var(--ln);background:#0c0a08}
+.rd-hero img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.rd-hero-b{padding:18px 20px 20px;background:linear-gradient(180deg,rgba(12,10,8,.0),rgba(12,10,8,.92) 30%)}
+.rd-hero h1{font:800 34px/1 var(--disp,BC,sans-serif);text-transform:uppercase;margin:4px 0 8px}.rd-hero p{max-width:640px;color:var(--tx2)}
+@media(min-width:900px){.rd-hero img{aspect-ratio:2.4/1}.rd-hero-b{position:absolute;left:0;right:0;bottom:0;padding:0 28px 22px;background:linear-gradient(180deg,rgba(12,10,8,0) 0%,rgba(12,10,8,.88) 55%)}.rd-hero h1,.rd-hero p{display:none}.rd-hero .eyebrow{display:none}}
+.rd-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.rd-stats>div{background:var(--sf2,#171a1f);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.rd-stats b{display:block;font:800 26px var(--disp,BC,sans-serif);color:#FF6E20}.rd-stats span{font-size:12px;color:var(--tx2)}
+.rd-lane h3{margin:6px 0 6px}.rd-lane p{color:var(--tx2)}.rd-lane ul,.rd-do ul,.rd-dont ul{margin:10px 0 12px;padding-left:18px;display:grid;gap:5px}
+.rd-tag{display:inline-block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;color:#FF6E20;border:1px solid #FF6E2055;border-radius:6px;padding:2px 8px}
+.rd-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.rd-step{display:flex;gap:12px;background:var(--sf2,#171a1f);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.rd-step p{margin:4px 0 0;color:var(--tx2);font-size:13.5px}.rd-n{flex:none;width:30px;height:30px;border-radius:50%;background:#FF6E20;color:#111;display:grid;place-items:center;font:800 16px var(--disp,BC,sans-serif)}
+.rd-fmt-h{display:flex;gap:10px;align-items:center;font-size:17px}.rd-ic{width:32px;height:32px;border-radius:10px;background:#FF6E201f;color:#FF6E20;display:grid;place-items:center}
+.rd-fmt p{color:var(--tx2);margin:8px 0 10px}
+.rd-ex{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:var(--sf3,#1e2229);border:1px dashed var(--ln2,#3a404c);border-left:3px solid #FF6E20;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;color:var(--tx,#e9ecf1)}
+.rd-ex span{display:flex;gap:5px;align-items:center;margin-top:6px;font-size:12px;font-weight:700;color:#FF6E20}.rd-ex:hover{border-style:solid}.rd-ex:focus-visible{outline:2px solid #FF6E20;outline-offset:2px}
+.rd-disc{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rd-do h3,.rd-dont h3{display:flex;gap:8px;align-items:center}.rd-do h3{color:#3DDC84}.rd-dont h3{color:#ff6b6b}
+@media(max-width:640px){.rd-stats b{font-size:22px}.rd-hero h1{font-size:28px}.rd-hero img{display:none}.rd-hero{background:radial-gradient(120% 90% at 50% 0%,#2a1a0e,#0c0a08 70%)}.rd-hero-b{background:none}.rd-hero .btn{width:100%;box-sizing:border-box;justify-content:center;white-space:normal}.rd-stats span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -2334,7 +2374,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261217-reddit1";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261217-reddit3";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -2358,6 +2398,7 @@ const sumBy=(arr,f)=>arr.reduce((n,x)=>n+(Number(f(x))||0),0);
 /* ---- icons (stroke, inherit currentColor) */
 const ICO={
  home:'<path d="M3 11 12 3l9 8v10H3z"/><path d="M9 21v-7h6v7"/>',
+ reddit:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M15 10h.01"/>',
  grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
  flame:'<path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 1-6 1-9z"/>',
  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -2705,7 +2746,7 @@ const REDIRECT={adlib:'analytics',winners:'library',angles:'library',board:'lead
 /* ---- nav */
 const NAV=[
  ['Home',[['home','Home','home']]],
- ['Create',[['library','Angle Library','grid'],['spy','Spyboard','eye'],['broll','B-roll','film']]],
+ ['Create',[['library','Angle Library','grid'],['spy','Spyboard','eye'],['broll','B-roll','film'],['reddit','Reddit','reddit']]],
  ['Progress',[['quests','Quests','target'],['rewards','Rewards','gift'],['armory','Armory','shield'],['submissions','My submissions','check'],['analytics','Analytics','chart'],['links','Snowball Affiliate Dashboard','link']]],
  ['Compete',[['leaderboard','Leaderboard','star'],['year','2026 leaderboard','trophy'],['compete',NOV?MONTH_NAME+' challenge':'October competition','trophy'],['pace','My pace','gauge']]],
  ['Team',[['groups','Accountability group','user']]],
@@ -3607,6 +3648,89 @@ function questState(cat,insts){ const mine=insts.filter(i=>i.quest_key===cat.que
 function reqProgress(cat,inst){ const req=cat.requirement||{}; const n=req.count||1; if(!inst||!inst.draft) return {have:0,need:n,unit:req.unit||''}; const p=(cat.proof||[]).find(f=>f.type==='url_list'||f.type==='submission_list'); let have=0;
   if(p){ const v=inst.draft[p.field]; have=Array.isArray(v)?v.filter(x=>String(x).trim()).length:(v?String(v).split(/\n+/).filter(Boolean).length:0); } else { have=(cat.proof||[]).filter(f=>{ const v=inst.draft[f.field]; return v!=null&&String(v).trim()!==''; }).length?1:0; }
   return {have:Math.min(have,n),need:n,unit:req.unit||''}; }
+/* ---------------- Reddit hub (Dec 17, Austin; content from Diego's "Ravine Reddit Growth Program" doc).
+   Two lanes: our official community and the community directory. Directory = prospective communities, NOT an
+   approved advertising list: creators read each community's current rules first. Three evergreen quests. */
+const REDDIT={home:'https://www.reddit.com/r/RavineEarProtection/', homeName:'r/RavineEarProtection', lead:'Diego',
+  spam:'https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam', ftc:'https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers'};
+const RD_TIERS=[
+ ['Tier 1','Hunting & outdoors','range',[['Hunting','Hearing protection experiences'],['bowhunting','Relevant outdoor gear'],['Waterfowl','Duck hunting experiences'],['duckhunting','Hunting gear discussions'],['elkhunting','Backcountry gear'],['HuntingGear','Gear reviews'],['Outdoors','Outdoor experiences']]],
+ ['Tier 2','Range & gear enthusiasts','target',[['guns','Hearing protection discussions'],['Firearms','Ear protection experiences'],['Shooting','Range hearing protection'],['ClayBusters','Ear protection and comfort'],['tacticalgear','Equipment reviews'],['CompetitionShooting','Personal gear experiences'],['EDC','Everyday equipment']]],
+ ['Tier 3','Blue-collar & trades','gear',[['Construction','Jobsite hearing protection'],['BlueCollarWomen','Workplace gear experiences'],['woodworking','Workshop hearing protection'],['Tools','Protective equipment'],['Machinists','Hearing protection at work'],['Welding','Workplace equipment'],['SkilledTrades','Everyday work essentials'],['landscaping','Outdoor equipment noise']]],
+ ['Tier 4','Music, concerts & festivals','bolt',[['aves','Festival hearing protection'],['EDM','Hearing preservation'],['festivals','Festival essentials'],['Concerts','Concert experiences'],['drums','Musician hearing protection'],['DJs','Hearing protection discussions']]]];
+const RD_FORMATS=[
+ ['A','Product reviews','star','Share firsthand experiences: comfort, fit, previous hearing protection, likes and dislikes, where you used it and whether it met expectations.',['My experience switching from bulky earmuffs to in-ear protection.','What I noticed after using Ravine hearing protection.','In-ear vs. over-ear protection: my personal experience.']],
+ ['B','Testimonials & storytelling','book','Tell a real story about why you started taking hearing protection seriously, wearing bulky earmuffs, a gift you received or purchased, or changing your setup.',[]],
+ ['C','Memes','flame','Make the meme entertaining first. Ravine does not need to be the centerpiece of every post.',['When your hunting buddy says hearing protection is optional.','The struggle of wearing bulky earmuffs with glasses.','Forgetting your hearing protection before starting a project.','Finally taking hearing protection seriously after years of ignoring it.','Your first hunting setup versus your current one.']],
+ ['D','Pictures & gear showcases','grid','Hunting gear layouts, range bag essentials, everyday work equipment, Ravine earbuds and case, outdoor setups, or comparisons with previous protection.',[]],
+ ['E','Videos & demonstrations','play','Unboxings, walkthroughs, personal reviews, fit and comfort demonstrations, day-in-the-life content and educational videos. Repurpose existing UGC only where it fits the community.',[]],
+ ['F','Community engagement','user','Answer existing questions when you have genuine experience. Disclose your relationship with Ravine; never manufacture conversations or pose as an independent customer.',[]]];
+const RD_SEO=['Ravine hearing protection review / Ravine earbuds review','Electronic hearing protection for hunting','In-ear vs. over-ear hearing protection','Comfortable hearing protection for the range','Hearing protection for construction workers or woodworking','Ravine Field Ops Pro review'];
+const RD_DISC=['I’m a Ravine affiliate and may earn a commission through my link. These are my personal experiences with the product.','I’m a Ravine creator and earn commission and Quest points for posting. These are my personal experiences.','Full disclosure: I work with Ravine as a creator and got this pair free. Honest take below.'];
+const RD_START=[['Create or log into your Reddit account.',null],['Join r/RavineEarProtection.','home'],['Make sure your Social Snowball affiliate account is set up.','links'],['Explore the relevant communities in this document.','#rd-dir'],['Familiarize yourself with their individual guidelines.',null],['Create your first original Reddit post.',null],['Save your post link and submit it to the matching Quest below.','#rd-quests']];
+function rdCopy(t){ return `<button class="rd-ex" onclick="copyText(${esc(JSON.stringify(t))})">${esc(t)}<span>${ico('copy',14)} Copy</span></button>`; }
+function rdJump(id){ const e=document.getElementById(id); e&&e.scrollIntoView({behavior:'smooth',block:'start'}); }
+route('reddit',async()=>{
+  let cats=[],insts=[],H=null,states={}; try{ const q=await API.page('my_quests'); cats=(q.catalog||[]).filter(c=>/_reddit_/.test(c.quest_key)); insts=q.instances||[]; const r=await API.page('my_rewards'); H=halfCtx(q,r); states=Object.fromEntries(cats.map(c=>[c.quest_key,questState(c,insts)])); }catch(e){ if(e.code!=='NO_BACKEND') throw e; }
+  const order=['home','answer','post']; cats.sort((a,b)=>order.findIndex(k=>a.quest_key.endsWith(k))-order.findIndex(k=>b.quest_key.endsWith(k)));
+  const mine=insts.filter(i=>cats.some(c=>c.quest_key===i.quest_key)); const ok=mine.filter(i=>/approved/.test(i.status)).length, wait=mine.filter(i=>i.status==='submitted').length;
+  const xp=mine.filter(i=>/approved/.test(i.status)).reduce((a,i)=>a+((cats.find(c=>c.quest_key===i.quest_key)||{}).xp_value||0),0);
+  const nComm=RD_TIERS.reduce((a,t)=>a+t[3].length,0);
+  setTimeout(rdRestore,50);
+  const step=(n,t,d)=>`<li class="rd-step"><span class="rd-n">${n}</span><div><b>${t}</b>${d?`<p>${d}</p>`:''}</div></li>`;
+  return `<section class="rd-hero"><img src="./ph/qa-reddit-hub.jpg" alt="Ravine Reddit Growth Program"><div class="rd-hero-b">
+    <div class="eyebrow">Creator Academy · Reddit Growth Program</div><h1>Win on Reddit</h1><p>Affiliate growth, brand awareness and organic search visibility. A well-written review, relatable meme or helpful product comparison can generate exposure without filming an entire advertisement.</p>
+    <div class="rd-cta"><a class="btn" href="${REDDIT.home}" target="_blank" rel="noopener">${ico('ext')} Join ${REDDIT.homeName}</a><button class="btn gh" onclick="rdJump('rd-dir')">${ico('search')} Community directory · ${nComm}</button><button class="btn gh" onclick="rdJump('rd-quests')">${ico('target')} Reddit quests</button></div></div></section>
+  ${S.admin?'':`<div class="rd-stats"><div><b>${ok}</b><span>Reddit quests approved</span></div><div><b>+${xp}</b><span>XP from Reddit</span></div><div><b>${wait}</b><span>Waiting on review</span></div></div>`}
+
+  <div class="sec" style="margin-top:24px"><h2>01 · Our mission</h2><span class="mini">Three primary objectives</span></div>
+  <div class="rd-obj"><div class="card"><span class="rd-ic">${ico('wallet',18)}</span><b>Affiliate revenue</b><p>Establish another successful channel for creators to generate commissions through Social Snowball.</p></div>
+   <div class="card"><span class="rd-ic">${ico('eye',18)}</span><b>Brand awareness</b><p>Reach hunters, range enthusiasts, blue-collar workers and other relevant audiences.</p></div>
+   <div class="card"><span class="rd-ic">${ico('search',18)}</span><b>SEO</b><p>Build genuine, useful product discussions and reviews that may appear in Reddit and Google search results.</p></div></div>
+
+  <div class="sec" style="margin-top:24px"><h2>02 · Our official Reddit community</h2><span class="mini">Brand-owned · links and codes welcome with clear disclosure</span></div>
+  <div class="card rd-home"><div class="rd-home-h"><img src="./mark-96.png" alt="" width="44" height="44"><div><b>${REDDIT.homeName}</b><a href="${REDDIT.home}" target="_blank" rel="noopener" class="mini">reddit.com/r/RavineEarProtection</a></div><a class="btn sm" href="${REDDIT.home}" target="_blank" rel="noopener">${ico('ext',14)} Join</a></div>
+   <p>This is our brand-owned community. Join and contribute original content. Affiliate links and discount codes are welcome here, with clear disclosure.</p>
+   <div class="rd-chips"><span>Social Snowball links, discount codes and current promotions</span><span>Personal reviews, testimonials, pictures and gear showcases</span><span>Product demonstrations, comparisons, FAQs and relatable memes</span><span>Hunting, range, workplace and gifting experiences</span></div>
+   <div class="note" style="margin-top:12px"><b>Our goal:</b> Build an active community that provides value to potential customers and creates earning opportunities for creators.</div></div>
+
+  <div class="sec" style="margin-top:24px" id="rd-dir"><h2>03 · Community directory</h2><span class="mini">${nComm} communities in 4 tiers</span></div>
+  <div class="note warn" style="margin-bottom:12px"><b>These are prospective communities, not an approved advertising list.</b> Read current rules before posting; if promotional or incentivized content is prohibited, do not post it there. Removing an affiliate link does not automatically make a promotional post acceptable.</div>
+  <div class="rd-tiers">${RD_TIERS.map(([t,name,ic,list])=>`<details class="card rd-tier" ${t==='Tier 1'?'open':''}><summary><span class="rd-ic">${ico(ic,18)}</span><span><small>${t}</small><b>${name}</b></span><i>${list.length}</i></summary>
+    <div class="rd-comm">${list.map(([n,o])=>`<a href="https://www.reddit.com/r/${n}/" target="_blank" rel="noopener"><b>r/${n}</b><span>${o}</span>${ico('ext',14)}</a>`).join('')}</div></details>`).join('')}</div>
+  <p class="mini" style="margin-top:8px">Use only products appropriate for the environment and its safety requirements. Directory note: external subreddit availability and current promotional rules have not been individually verified. Check before posting.</p>
+
+  <div class="sec" style="margin-top:24px"><h2>04 · What should you post?</h2><span class="mini">Six creative formats</span></div>
+  <div class="grid g2 rd-fmts">${RD_FORMATS.map(([l,t,ic,d,ex])=>`<div class="card rd-fmt"><div class="rd-fmt-h"><span class="rd-ic">${l}</span><b>${t}</b></div><p>${d}</p>${ex.length?`<div class="rd-exl">${ex.map(rdCopy).join('')}</div>`:''}</div>`).join('')}</div>
+
+  <div class="sec" style="margin-top:24px"><h2>05 · Reddit SEO strategy</h2><span class="mini">Helpful posts keep getting views long after you post</span></div>
+  <div class="card"><p style="margin-top:0">Helpful Reddit posts can continue receiving views long after publication and may appear when potential customers research hearing protection.</p><div class="rd-chips seo">${RD_SEO.map(s=>`<span>${ico('search',13)} ${esc(s)}</span>`).join('')}</div><p class="mini" style="margin-bottom:0">Use these topics naturally when relevant. Avoid keyword stuffing or repetitive reviews solely to influence rankings.</p></div>
+
+  <div class="sec" style="margin-top:24px"><h2>06 · How it works</h2><span class="mini">Earn points toward prizes</span></div>
+  <ol class="rd-steps">${step(1,'Choose a Reddit content format.')}${step(2,'Identify an appropriate community.')}${step(3,'Review its posting guidelines.')}${step(4,'Publish original content with appropriate disclosures.')}${step(5,'Copy the direct link to your Reddit post.')}${step(6,'Submit your link through the designated Quest.')}</ol>
+  <p class="mini" style="margin-top:8px">Rewards never depend on positive reviews, upvotes or artificial engagement.</p>
+
+  <div class="sec" style="margin-top:24px" id="rd-quests"><h2>The Reddit quests</h2><span class="mini">Evergreen · they run every month</span></div>
+  ${cats.length&&H?`<div class="grid g2 qgrid">${cats.map(c=>questCard(c,states[c.quest_key],H)).join('')}</div>`:emptyState('Quests loading','The Reddit quests show here once you sign in.','','quest')}
+
+  <div class="sec" style="margin-top:24px"><h2>07 · Community standards</h2><span class="mini">Posting guidelines</span></div>
+  <div class="grid g2">
+    <div class="card rd-do"><h3>${ico('check',18)} Do</h3><ul><li>Read each subreddit’s rules before posting.</li><li>Create original, relevant content and share honest firsthand experiences.</li><li>Disclose your Ravine affiliation and applicable incentives.</li><li>Respond naturally to questions and comments.</li><li>Use affiliate links only where explicitly permitted.</li><li>Use accurate, verified product claims.</li></ul></div>
+    <div class="card rd-dont"><h3>${ico('x',18)} Do not</h3><ul><li>Spam affiliate links or copy and paste reviews across communities.</li><li>Pretend to be an independent customer or invent testimonials.</li><li>Coordinate upvotes or artificial engagement.</li><li>Repost content removed by moderators.</li><li>Make unsupported hearing protection or safety claims.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Example disclosure</h3><div class="rd-disc">${RD_DISC.map(rdCopy).join('')}</div>
+   <p class="mini" style="margin-bottom:0">Disclose Quest points, free products or other incentives as applicable. If a community prohibits incentivized content, do not publish it there. Helpful resources: <a href="${REDDIT.spam}" target="_blank" rel="noopener">Reddit Spam Policy</a> · <a href="${REDDIT.ftc}" target="_blank" rel="noopener">FTC Disclosures 101 for Social Media Influencers</a></p></div>
+
+  <div class="sec" style="margin-top:24px"><h2>08 · Getting started today</h2><span class="mini">Do these once</span></div>
+  <div class="card rd-start">${RD_START.map(([t,go_],i)=>`<label class="rd-chk"><input type="checkbox" data-rdk="${i}" onchange="rdTick(this)"><span>${esc(t)}</span>${go_==='home'?`<a href="${REDDIT.home}" target="_blank" rel="noopener" class="mini">Open</a>`:go_==='links'?`<a href="#/links" class="mini">Open</a>`:go_&&go_[0]==='#'?`<a href="javascript:void 0" onclick="rdJump('${go_.slice(1)}')" class="mini">Show</a>`:''}</label>`).join('')}</div>
+
+  <section class="rd-big"><div class="eyebrow">09 · The bigger picture</div><h2>Get creative. Experiment. Provide value.</h2><p>We are building more than another place to post affiliate links. We want Ravine to become a recognizable name in conversations surrounding hearing protection. Every useful review, entertaining meme, educational video and genuine product experience can contribute to that objective.</p>
+   <div class="rd-chips"><span>Generate affiliate commissions</span><span>Earn points toward prizes</span><span>Experiment with new creative formats</span><span>Reach audiences outside traditional social media</span><span>Develop another organic marketing skill</span></div>
+   <p style="margin-bottom:0"><b>Let’s build Reddit into another successful growth channel for Ravine.</b> Questions? ${esc(REDDIT.lead)} runs the Reddit side. Ask in Ravine Elite.</p></section>`;
+});
+function rdTick(el){ try{ const k='rd_start', v=JSON.parse(localStorage.getItem(k)||'{}'); v[el.dataset.rdk]=el.checked; localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function rdRestore(){ try{ const v=JSON.parse(localStorage.getItem('rd_start')||'{}'); document.querySelectorAll('[data-rdk]').forEach(e=>{ e.checked=!!v[e.dataset.rdk]; }); }catch(e){} }
+
 route('quests',async(p)=>{
   const q=await API.page('my_quests'); const cats=q.catalog||[]; const insts=q.instances||[]; const r=await API.page('my_rewards'); const nt=nextTier(r);
   const FQ=await myFeatured(); markFeatured(cats,FQ); const ID=await myIdentity();
