@@ -2427,7 +2427,7 @@ html.xmas .snowtog{display:flex}
 <aside class="drawer" id="drawer" tabindex="-1" aria-label="Details"></aside>
 <div class="toast" id="toast"></div>
 <div class="mode" id="modebadge"></div>
-<script>window.APP_MODE="live";window.BUILD="20261217-reddit5";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
+<script>window.APP_MODE="live";window.BUILD="20261217-reddit6";window.SUPABASE_URL="https://wzlsestcuynztzwjidvj.supabase.co";window.SUPABASE_KEY="sb_publishable_mhwRXWamFhAnxUj5svJn6Q_ZQB_Sfht";window.BOOK_URL='';window.AMZ_VIDEO='';</script>
 <script>window.LINKCHECK={"spy_loop": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Loop"}, "spy_raycon": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Raycon"}, "spy_sitka_gear": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "SITKA Gear"}, "spy_kuiu": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "KUIU"}, "spy_dr_squatch": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Dr. Squatch"}, "spy_the_ridge": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "The Ridge"}, "spy_comfrt": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Comfrt"}, "spy_houdini_holster": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Houdini Holster"}, "spy_2tactic": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Forged in the Field - 2Tactic"}, "spy_condition_1_cases": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Condition 1 Cases"}, "spy_undrdog": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "UndrDog Hemp"}, "spy_resilia": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Resilia"}, "spy_smooche": {"ok": true, "at": "2026-10-02T17:26:05.095436Z", "detail": "Smooche"}};</script>
 <script>/* Ravine Creator Games · October build · core: utils, data layer, router, shell */
 'use strict';
@@ -3756,8 +3756,8 @@ const rdExt=(url,label,cls='btn gh sm',ic='ext')=>`<a class="${cls}" href="${esc
 function rdCopy(t){ return `<button class="rd-ex" onclick="copyText(${esc(JSON.stringify(t))})">${esc(t)}<span>${ico('copy',14)} Copy</span></button>`; }
 function rdTicks(){ let v={}; try{ v=JSON.parse(localStorage.getItem('rd_start')||'{}')||{}; }catch(e){}
   const I=(S.rd&&S.rd.insts)||[];   // what the quests already prove: joined (posted at home), made a post, submitted a link
-  if(I.some(i=>/_reddit_home$/.test(i.quest_key)&&['submitted','approved'].includes(i.state))) v[0]=v[1]=true;
-  if(I.length) v[0]=v[5]=true; if(I.some(i=>['submitted','approved'].includes(i.state))) v[6]=true; return v; }
+  const sent=I.filter(i=>['submitted','approved','needs_changes'].includes(i.state));   // an entry with a link went in
+  if(sent.length) v[0]=v[5]=v[6]=true; if(sent.some(i=>/_reddit_home$/.test(i.quest_key))) v[1]=true; return v; }
 function rdTick(i,on){ try{ let v={}; try{ v=JSON.parse(localStorage.getItem('rd_start')||'{}')||{}; }catch(e){} v[i]=!!on; localStorage.setItem('rd_start',JSON.stringify(v)); }catch(e){} const n=RD_START.filter((_,k)=>rdTicks()[k]).length; const el=document.getElementById('rd-chkn'); if(el) el.textContent=n+' of '+RD_START.length+' done'; const bar=document.getElementById('rd-chkb'); if(bar) bar.style.width=Math.round(n/RD_START.length*100)+'%'; }
 function rdJoin(){ rdTick(1,true); window.open(REDDIT.home,'_blank','noopener'); }
 async function rdHub(force){ try{ const h=await API.page('reddit_hub',{},{force:!!force}); if(h&&h.ok) return h; }catch(e){}
