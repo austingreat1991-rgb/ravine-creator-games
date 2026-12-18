@@ -1,12 +1,13 @@
 // Dec 2 2026: after the ranges pull (window.__OUT from numbers-ranges.js), build one SQL per window.
 // video_metrics + video_stats for range keys 7d, 30d, 2026-12, all. Only rows for videos already in app.submissions.
+// Dec 18 2026: a video whose only activity in the window is a refund (negative sales, no spend) is kept, so each window sums to Trybe's own total.
 window.__RSQL=(k)=>{ const O=window.__OUT; const q=s=>"'"+String(s).replace(/'/g,"''")+"'";
   const n=x=>x===null||x===undefined||!isFinite(+x)?null:Math.round(+x*100)/100;
   // Trybe attribution only: Meta purchase value, Meta conversions, CPA and AOV are never stored.
   // sales = Trybe creator-attributed GMV per video (submissions-analytics, same source as the creators export), never the dashboard's per-video sales
   const dmap=new Map((O.D[k]||[]).map(r=>[r[0],r[1]])); const vm=new Map(O.V[k].map(r=>[r[0],r]));
   const ids=new Set([...vm.keys(),...dmap.keys()]);
-  const V=JSON.stringify([...ids].map(id=>{ const r=vm.get(id)||[id,0,0,0,null,0]; return [id,n(dmap.get(id)||0),n(r[2]),n(r[3]),n(r[4]),r[5]|0]; }).filter(r=>r[1]>0||r[2]>0));
+  const V=JSON.stringify([...ids].map(id=>{ const r=vm.get(id)||[id,0,0,0,null,0]; return [id,n(dmap.get(id)||0),n(r[2]),n(r[3]),n(r[4]),r[5]|0]; }).filter(r=>r[1]!==0||r[2]>0));
   const sd=new Set(); const S=JSON.stringify((O.S[k]||[]).filter(r=>!sd.has(r[0])&&sd.add(r[0])).map(r=>[r[0],r[1]|0,r[2]|0,n(r[3]),n(r[4]),n(r[5]),r[6]|0,n(r[7]),n(r[8]),r[9]|0,n(r[10]),n(r[11]),n(r[12]),n(r[13]),n(r[14]),n(r[15]),n(r[16]),n(r[17]),n(r[18]),r[19]==null?null:Math.round(+r[19])]));
   return `-- Creator Games ranges · ${k} (${O.W[k][0]} to ${O.W[k][1]}) · Trybe pull ${O.at}
 begin;
